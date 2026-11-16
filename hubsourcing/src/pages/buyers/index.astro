@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { BUYERS } from '../../data/site';
+
+const title = 'فهرست خریداران | خرید عمده کالا از HubSourcing';
+const description = 'فهرست کامل ۱۲ دسته درخواست خرید HubSourcing: سیب، پسته، زعفران، خشکبار، خرما، سنگ، شمش آهن، گریس، صنایع دستی و بیشتر. خرید عمده مستقیم از تولیدکننده.';
+---
+
+<Layout title={title} description={description} canonical="/buyers/">
+  <Breadcrumbs crumbs={[{ label: 'خانه', href: '/' }, { label: 'خریداران' }]} />
+
+  <section class="py-12 lg:py-16">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mx-auto mb-12 max-w-2xl text-center">
+        <h1 class="text-2xl font-bold text-primary lg:text-4xl">درخواست‌های خرید عمده</h1>
+        <p class="mt-4 text-muted-foreground">
+          HubSourcing در ۱۲ دسته کالایی خریدار مستقیم دارد. هر دسته به صفحه اختصاصی آن درخواست متصل می‌شود که شامل مشخصات خرید، شرایط و راه ارتباط مستقیم با واتساپ است. روی هر مورد کلیک کنید تا جزئیات کامل را ببینید.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {BUYERS.map((item) => (
+          <a href={item.href} class="group flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:border-secondary hover:shadow-md">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-secondary group-hover:text-secondary-foreground">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+            </div>
+            <h2 class="mb-2 text-lg font-bold text-foreground transition-colors group-hover:text-secondary">{item.title}</h2>
+            <p class="mb-4 flex-1 text-sm text-muted-foreground">{item.shortDesc}</p>
+            <span class="text-sm font-semibold text-secondary">مشاهده و ارتباط ←</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,134 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'پیدا کردن تامین کننده برای واردات | منبع یابی کالا از ایران';
+const description = 'راهنمای پیدا کردن تامین‌کننده برای واردات از ایران: بررسی اعتبار، Incoterms، شرایط پرداخت و علائم خطر. منبع‌یابی کالا بدون واسطه.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'پیدا کردن تامین کننده برای واردات',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-10-29',
+  image: 'https://images.pexels.com/photos/38422417/pexels-photo-38422417.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/sourcing/find-supplier-for-import/"
+  h1="پیدا کردن تامین کننده برای واردات"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'منبع‌یابی', href: '/sourcing/' }, { label: 'پیدا کردن تامین‌کننده برای واردات' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/38422417/pexels-photo-38422417.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="پیدا کردن تامین‌کننده برای واردات و منبع‌یابی کالا از ایران بدون واسطه"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'ارتباط مستقیم با کارخانه ایرانی', href: '/sourcing/direct-factory-contact/' },
+    { label: 'استعلام قیمت از تولیدکننده ایرانی', href: '/sourcing/price-inquiry-iranian-manufacturer/' },
+    { label: 'فهرست همه موضوعات منبع‌یابی', href: '/sourcing/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    پیدا کردن تامین‌کننده برای واردات از ایران، فرآیندی است که نیازمند بررسی دقیق، شناخت Incoterms و آگاهی از علائم خطر است. به‌عنوان کسی که سال‌ها در منبع‌یابی کالا از ایران برای خریداران خارجی فعال هستم، در این صفحه راهنمای کامل پیدا کردن تامین‌کننده قابل‌اعتماد را ارائه می‌دهم. منبع‌یابی کالا بدون واسطه ممکن است، اما نیازمند مراحلی است که در ادامه توضیح می‌دهم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">منبع یابی کالا از ایران — نقطه شروع</h2>
+  <p>
+    منبع‌یابی کالا از ایران با جستجو در <a href="/sourcing/iranian-manufacturers-directory/" class="font-semibold text-secondary hover:underline">دایرکتوری تولیدکنندگان ایرانی</a> شروع می‌شود. خریدار خارجی باید ابتدا مشخص کند چه کالایی می‌خواهد، با چه مشخصاتی و چه مقدار. سپس در دایرکتوری جستجو می‌کند و ۳ تا ۵ تامین‌کننده候选 پیدا می‌کند. ما در این مرحله کمک می‌کنیم — خریدار درخواست خود را از طریق واتساپ ارسال می‌کند و ما تامین‌کنندگان مناسب را معرفی می‌کنیم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">منبع یابی کالا بدون واسطه</h2>
+  <p>
+    منبع‌یابی کالا بدون واسطه هدف ماست، اما «بدون واسطه» به این معنا نیست که هیچ بررسی‌ای لازم نیست. بلکه به این معناست که خریدار مستقیم با تولیدکننده صحبت می‌کند و قیمت کارخانه را می‌گیرد — بدون چندین واسطه که هر کدام درصدی اضافه می‌کنند. نقش ما در HubSourcing برقراری ارتباط و بررسی اعتبار است، نه اضافه کردن لایه‌های قیمت. برای ارتباط مستقیم با کارخانه، <a href="/sourcing/direct-factory-contact/" class="font-semibold text-secondary hover:underline">راهنمای ارتباط مستقیم با کارخانه ایرانی</a> را مطالعه کنید.
+  </p>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/6585817/pexels-photo-6585817.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="کانتینر صادراتی برای پیدا کردن تامین‌کننده و واردات از ایران" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">کانتینر صادراتی — نتیجه درست پیدا کردن تامین‌کننده قابل‌اعتماد</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">بررسی اعتبار تامین‌کننده (Due Diligence)</h2>
+  <p>
+    بررسی اعتبار تامین‌کننده مهم‌ترین مرحله است. ما قبل از توافق، این موارد را بررسی می‌کنیم:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">وجود واقعی کارخانه:</strong> بازدید حضوری یا درخواست عکس خط تولید و آدرس</li>
+    <li><strong class="text-foreground">گواهی‌نامه‌ها:</strong> بررسی صحت گواهی‌های کیفیت و بهداشت</li>
+    <li><strong class="text-foreground">تجربه صادراتی:</strong> آیا قبلاً صادرات داشته و با فرآیند آشناست؟</li>
+    <li><strong class="text-foreground">ظرفیت تولید:</strong> آیا می‌تواند مقدار مورد نیاز را در زمان مورد نظر تحویل دهد؟</li>
+    <li><strong class="text-foreground">وضعیت مالی:</strong> در صورت ممکن، بررسی اعتبار مالی کارخانه</li>
+    <li><strong class="text-foreground">بازخورد:</strong> صحبت با خریداران قبلی کارخانه</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">Incoterms و شرایط حمل</h2>
+  <p>
+    Incoterms (شرایط بین‌المللی تجارت) تعیین می‌کند چه کسی مسئول هزینه و ریسک حمل در هر مرحله است. مهم‌ترین Incoterms در واردات از ایران:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">EXW (تحویل در کارخانه):</strong> خریدار همه هزینه‌ها و ریسک‌ها را از درب کارخانه به عهده می‌گیرد.</li>
+    <li><strong class="text-foreground">FOB (تحویل روی عرشه):</strong> تامین‌کننده تا بارگیری روی کشتی در گمرک خروج مسئول است. خریدار از آنجا به بعد مسئول است.</li>
+    <li><strong class="text-foreground">CIF (هزینه، بیمه و کرایه):</strong> تامین‌کننده کرایه حمل و بیمه تا گمرک مقصد را می‌پردازد.</li>
+    <li><strong class="text-foreground">DDP (تحویل با پرداخت گمرک):</strong> تامین‌کننده همه هزینه‌ها تا درب خریدار شامل گمرک مقصد را می‌پردازد.</li>
+  </ul>
+  <p>
+    انتخاب Incoterm درست بستگی به تجربه خریدار و توانایی تامین‌کننده دارد. خریداران تازه‌کار معمولاً DDP یا CIF را ترجیح می‌دهند. خریداران باتجربه‌تر EXW یا FOB را انتخاب می‌کنند تا کنترل بیشتری روی حمل داشته باشند.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">شرایط پرداخت</h2>
+  <p>
+    شرایط پرداخت در واردات باید شفاف و امن باشد. رایج‌ترین روش‌ها:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">پیش‌پرداخت ۳۰٪ + ۷۰٪ در بارگیری:</strong> متعادل‌ترین روش برای طرفین.</li>
+    <li><strong class="text-foreground">LC (اعتبارات اسنادی):</strong> امن‌ترین روش برای خریدار — بانک خریدار تضمین می‌کند پس از ارائه اسناد حمل، مبلغ به تامین‌کننده پرداخت شود.</li>
+    <li><strong class="text-foreground">پرداخت کامل پیش‌پرداخت:</strong> ریسک بالا برای خریدار — فقط برای تامین‌کنندگانی که اعتبار کامل ثابت شده.</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">علائم خطر (Red Flags)</h2>
+  <p>
+    در فرآیند پیدا کردن تامین‌کننده، به این علائم خطر توجه کنید:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>قیمت بسیار پایین‌تر از بازار — احتمالاً کیفیت پایین یا تقلب</li>
+    <li>عدم ارائه عکس کارخانه یا خط تولید — احتمالاً واسطه است نه تولیدکننده</li>
+    <li>عدم پاسخ سریع به پیام‌ها — در صورت معامله، مشکل بزرگ‌تر خواهد بود</li>
+    <li>درخواست پیش‌پرداخت کامل بدون قرارداد — ریسک بسیار بالا</li>
+    <li>عدم ارائه گواهی‌نامه‌های کیفیت — کیفیت محصول تضمین نمی‌شود</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">منبع مرجع سفارش دارو از ترکیه</h2>
+  <p>
+    اگر به دنبال منبع‌یابی در حوزه دارو از ترکیه هستید، می‌توانید به <a href="https://www.service-sos.ir/medicine-order-from-turkey/" target="_blank" rel="noopener noreferrer" class="font-semibold text-secondary hover:underline">منبع مرجع سفارش دارو از ترکیه</a> مراجعه کنید. این منبع خارج از حوزه فعالیت HubSourcing است اما برای خریدارانی که به دنبال واردات دارو از ترکیه هستند، مرجع مفیدی است.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول</h2>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه تامین‌کننده قابل‌اعتماد پیدا کنم؟</h3>
+  <p>
+    از دایرکتوری HubSourcing شروع کنید. ما هر تامین‌کننده را قبل از ثبت بررسی می‌کنیم. همچنین بازدید کارخانه و تست نمونه توصیه می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">کدام Incoterm بهتر است؟</h3>
+  <p>
+    برای خریداران تازه‌کار، CIF یا DDP توصیه می‌شود. برای خریداران باتجربه، FOB یا EXW کنترل بیشتری می‌دهد.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا HubSourcing در بررسی اعتبار کمک می‌کند؟</h3>
+  <p>
+    بله، بررسی اعتبار یکی از خدمات اصلی ماست. بازدید کارخانه، بررسی گواهی‌نامه‌ها و صحبت با خریداران قبلی را انجام می‌دهیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">پرداخت چگونه امن انجام شود؟</h3>
+  <p>
+    LC (اعتبارات اسنادی) امن‌ترین روش است. یا پیش‌پرداخت ۳۰٪ + ۷۰٪ در بارگیری با قرارداد رسمی.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">اگر کیفیت بار پایین بود چه کنم؟</h3>
+  <p>
+    به همین دلیل بند ضمانت کیفیت در قرارداد الزامی است. هر بار کنترل کیفیت انجام شود و در صورت عدم تطابق، بار retour شود.
+  </p>
+</ArticleLayout>

@@ -1,0 +1,114 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'خریدار سنگ هستیم | خرید سنگ ساختمانی و تزئینی از معدن';
+const description = 'خریدار سنگ ساختمانی هستیم. خرید کوپ، لاشه و فکی سنگ تزئینی مستقیم از معدن و کارخانه برای بازار داخلی و صادرات.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'خریدار سنگ هستیم',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-10-22',
+  image: 'https://images.pexels.com/photos/37845014/pexels-photo-37845014.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/buyers/stone/"
+  h1="خریدار سنگ هستیم"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'خریداران', href: '/buyers/' }, { label: 'خریدار سنگ' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/37845014/pexels-photo-37845014.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="خریدار سنگ ساختمانی و تزئینی مستقیم از معدن برای خرید عمده"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'خریدار شمش آهن', href: '/buyers/iron-ingot/' },
+    { label: 'خریدار گریس صنعتی', href: '/buyers/grease/' },
+    { label: 'فهرست همه خریداران', href: '/buyers/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    ما به‌عنوان خریدار سنگ ساختمانی و تزئینی، انواع سنگ را مستقیم از معدن و کارخانه‌های سنگ ایرانی خریداری می‌کنیم. سنگ ایرانی — از مرمری تراورتن تا گرانیت و مرمر — در بازار داخلی و صادراتی جایگاه مهمی دارد. خرید سنگ مستقیم از معدن، بدون واسطه‌های متعدد، به ما امکان می‌دهد قیمت معدن را دریافت کنیم و سنگ باکیفیت را به خریدار نهایی برسانیم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خرید سنگ تزئینی از معدن</h2>
+  <p>
+    خرید سنگ تزئینی از معدن مستلزم شناخت دقیق انواع سنگ، کیفیت و ظرفیت معدن است. ما با شبکه‌ای از معدنچیان و کارخانه‌های سنگ در اصفهان، فارس، آذربایجان و کرمان در ارتباط هستیم. هر بار که سنگی خرید می‌کنیم، ابتدا معدن یا کارخانه را بازدید می‌کنیم، نمونه سنگ را بررسی می‌کنیم و پس از توافق روی قیمت، بارگیری انجام می‌شود. خرید مستقیم از معدن، قیمت نهایی را برای خریدار به‌طور قابل‌توجهی کاهش می‌دهد.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">انواع سنگ و فرم‌های مورد خرید</h2>
+  <p>
+    ما خریدار انواع سنگ در فرم‌های مختلف هستیم:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">کوپ سنگ:</strong> بلوک‌های بزرگ سنگ خام برش‌نخورده از معدن، برای کارخانه‌های برش و صادرات.</li>
+    <li><strong class="text-foreground">لاشه سنگ:</strong> بلوک‌های متوسط برش‌خورده، آماده برای اسلب‌بری و فروش به مصرف‌کننده.</li>
+    <li><strong class="text-foreground">فکی سنگ:</strong> قطعات کوچک و نامنظم سنگ، برای مصارف خاص و تولید موزاییک.</li>
+    <li><strong class="text-foreground">اسلب سنگ:</strong> صفحات بزرگ برش‌خورده، آماده برای مصرف نهایی.</li>
+    <li><strong class="text-foreground">تیل و موزاییک:</strong> قطعات کوچک سنگ برای کف‌سازی و تزئین.</li>
+  </ul>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/5827062/pexels-photo-5827062.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="انبار سنگ ساختمانی و لاشه سنگ برای خرید عمده از معدن و کارخانه" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">انبار سنگ — لاشه و اسلب آماده فروش مستقیم از کارخانه</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">خرید کوپ و لاشه سنگ از معدن و کارخانه</h2>
+  <p>
+    کوپ و لاشه سنگ دو فرم اصلی برای خرید عمده هستند. کوپ سنگ (بلوک خام) مستقیم از معدن خریداری می‌شود و برای کارخانه‌های برش یا صادرات به کشورهای همسایه مناسب است. لاشه سنگ (بلوک برش‌خورده) از کارخانه خریداری می‌شود و برای فروش به مصرف‌کنندگان نهایی یا پروژه‌های ساختمانی مناسب است. ما هر دو فرم را خریداری می‌کنیم و بر اساس نیاز خریدار نهایی، سنگ مناسب را از معدن یا کارخانه مناسب تهیه می‌کنیم. برای ارتباط مستقیم با کارخانه سنگ، <a href="/sourcing/direct-factory-contact/" class="font-semibold text-secondary hover:underline">راهنمای ارتباط مستقیم با کارخانه ایرانی</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">انواع سنگ ساختمانی مورد خرید</h2>
+  <p>
+    ما خریدار انواع سنگ ساختمانی و تزئینی ایرانی هستیم:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">تراورتن:</strong> پرکاربردترین سنگ ساختمانی ایران، رنگ‌های سفید، کرم، قرمز و قهوه‌ای.</li>
+    <li><strong class="text-foreground">مرمریت:</strong> سنگ تزئینی با طرح‌های متنوع، مناسب برای نمای ساختمان و دکوراسیون.</li>
+    <li><strong class="text-foreground">گرانیت:</strong> سنگ سخت و مقاوم، مناسب برای کف، پله و نمای ساختمان.</li>
+    <li><strong class="text-foreground">مرمر (اونیکس):</strong> سنگ لوکس و نیمه‌شفاف، برای تزئینات و پروژه‌های خاص.</li>
+    <li><strong class="text-foreground">سنگ‌های آهکی و ماسه‌سنگی:</strong> برای نماهای سنتی و پروژه‌های خاص.</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">صادرات سنگ ساختمانی</h2>
+  <p>
+    صادرات سنگ ساختمانی ایرانی به کشورهای حوزه خلیج فارس، عراق و آسیای میانه پررونق است. بازار عراق به‌ویژه برای تراورتن و مرمریت تقاضای بالایی دارد. برای صادرات، سنگ باید در فرم کوپ یا لاشه با ابعاد استاندارد باشد و بسته‌بندی مناسب حمل (پالت چوبی با فوم محافظ) انجام شود. ما فرآیند صادرات از خرید معدن تا ترخیص گمرک را مدیریت می‌کنیم. برای آشنایی با مدل کمیسیون واسطه‌گری، <a href="/sourcing/export-import-broker/" class="font-semibold text-secondary hover:underline">سایت واسطه صادرات و واردات</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">قیمت سنگ و عوامل مؤثر</h2>
+  <p>
+    قیمت سنگ بسته به نوع (تراورتن، مرمریت، گرانیت)، رنگ و طرح، فرم (کوپ، لاشه، اسلب)، کیفیت و مقدار خرید متغیر است. کوپ سنگ ارزان‌ترین فرم است چون خام و برش‌نخورده است. اسلب گران‌ترین فرم است چون کاملاً پردازش شده. سنگ‌های خاص مثل مرمر قیمت بسیار بالاتری دارند. ما قیمت را بر اساس نرخ روز معدن و کیفیت واقعی تعیین می‌کنیم. برای دریافت قیمت، نوع، فرم و مقدار سنگ خود را از طریق واتساپ ارسال کنید. همچنین اگر به دنبال تامین‌کننده مواد صنعتی هستید، <a href="/sourcing/industrial-suppliers-iran/" class="font-semibold text-secondary hover:underline">پلتفرم تامین‌کنندگان صنعتی ایران</a> را ببینید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول خرید سنگ</h2>
+
+  <h3 class="text-lg font-bold text-foreground">کدام فرم سنگ را می‌خرید؟</h3>
+  <p>
+    کوپ، لاشه، فکی، اسلب و تیل — هر فرم را خریداری می‌کنیم. کوپ از معدن، اسلب از کارخانه.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">حداقل خرید چقدر است؟</h3>
+  <p>
+    حداقل خرید یک کامیون (حدود ۲۰ تن) برای کوپ و لاشه. برای اسلب، حداقل ۱۰۰ متر مربع.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا سنگ را صادرات می‌کنید؟</h3>
+  <p>
+    بله، بخش بزرگی از خرید سنگ ما برای صادرات به عراق و کشورهای حوزه خلیج فارس است.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">قیمت سنگ چطور تعیین می‌شود؟</h3>
+  <p>
+    بر اساس نوع سنگ، رنگ، فرم، کیفیت و مقدار. برای دریافت قیمت، اطلاعات سنگ خود را از طریق واتساپ ارسال کنید.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">کدام مناطق را پوشش می‌دهید؟</h3>
+  <p>
+    اصفهان، فارس، آذربایجان، کرمان و سایر استان‌های دارای معدن سنگ. برای مناطق دور، ارسال نمونه کافی است.
+  </p>
+</ArticleLayout>

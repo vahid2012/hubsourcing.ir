@@ -1,0 +1,119 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'منبع یابی برای فروشگاه‌های اینترنتی | تامین کالا آنلاین';
+const description = 'راهنمای منبع‌یابی برای فروشگاه‌های اینترنتی. تامین کالا برای فروشگاه آنلاین، عمده‌فروشی آنلاین، dropshipping vs عمده و کنترل کیفیت.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'منبع یابی برای فروشگاه‌های اینترنتی',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-11-03',
+  image: 'https://images.pexels.com/photos/34577/pexels-photo.jpg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/sourcing/sourcing-for-online-shops/"
+  h1="منبع یابی برای فروشگاه‌های اینترنتی"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'منبع‌یابی', href: '/sourcing/' }, { label: 'منبع‌یابی برای فروشگاه‌های اینترنتی' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/34577/pexels-photo.jpg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="منبع‌یابی برای فروشگاه‌های اینترنتی و تامین کالا برای فروشگاه آنلاین"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'تامین‌کننده عمده کالا در ایران', href: '/sourcing/bulk-supplier-iran/' },
+    { label: 'استعلام قیمت از تولیدکننده ایرانی', href: '/sourcing/price-inquiry-iranian-manufacturer/' },
+    { label: 'فهرست همه موضوعات منبع‌یابی', href: '/sourcing/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    منبع‌یابی برای فروشگاه‌های اینترنتی، یکی از حوزه‌های در حال رشد HubSourcing است. فروشگاه‌های آنلاین به دنبال تامین‌کنندگان قابل‌اعتماد هستند که کیفیت یکنواخت، قیمت رقابتی و تحویل به‌موقع ارائه می‌دهند. به‌عنوان کسی که با فروشگاه‌های اینترنتی و تولیدکنندگان همکاری می‌کنم، در این صفحه راهنمای تامین کالا برای فروشگاه آنلاین، تفاوت عمده‌فروشی و dropshipping، و نکات کنترل کیفیت را ارائه می‌دهم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">تامین کالا برای فروشگاه اینترنتی</h2>
+  <p>
+    تامین کالا برای فروشگاه اینترنتی با تامین برای فروشگاه فیزیکی تفاوت‌هایی دارد. فروشگاه اینترنتی معمولاً به تنوع محصول بالاتر، بسته‌بندی کوچک‌تر و تحویل سریع‌تر نیاز دارد. همچنین، فروشگاه اینترنتی معمولاً موجودی کمتری نگه می‌دارد و به تامین‌کننده‌ای نیاز دارد که بتواند سریع تامین کند. ما با تولیدکنندگانی در ارتباط هستیم که ظرفیت تامین برای فروشگاه‌های آنلاین را دارند — چه به‌صورت عمده و چه به‌صورت dropshipping.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">عمده فروشی آنلاین</h2>
+  <p>
+    عمده‌فروشی آنلاین به این معناست که فروشگاه اینترنتی کالا را به‌صورت عمده از تولیدکننده می‌خرد، در انبار خود نگه می‌دارد و به مشتری نهایی می‌فروشد. این مدل برای فروشگاه‌هایی مناسب است که حجم فروش بالا دارند و امکان نگهداری موجودی دارند. مزیت: قیمت پایین‌تر به دلیل خرید عمده. معیب: نیاز به انبار و سرمایه برای خرید موجودی. برای پیدا کردن تامین‌کننده عمده، <a href="/sourcing/bulk-supplier-iran/" class="font-semibold text-secondary hover:underline">راهنمای تامین‌کننده عمده کالا</a> را مطالعه کنید.
+  </p>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/6956903/pexels-photo-6956903.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="فروشگاه اینترنتی و خرید آنلاین برای تامین کالا و عمده‌فروشی آنلاین" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">فروشگاه اینترنتی — تامین کالا با مدل عمده یا dropshipping</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">عمده vs Dropshipping</h2>
+  <p>
+    دو مدل اصلی تامین برای فروشگاه‌های اینترنتی:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">عمده (Bulk):</strong> فروشگاه کالا را عمده می‌خرد، در انبار نگه می‌دارد، و خودش بسته‌بندی و ارسال می‌کند. قیمت پایین‌تر، اما نیاز به انبار و سرمایه.</li>
+    <li><strong class="text-foreground">Dropshipping:</strong> فروشگاه کالا را نمی‌خرد؛ وقتی مشتری سفارش می‌دهد، تامین‌کننده مستقیم به مشتری ارسال می‌کند. نیاز به انبار نیست، اما قیمت واحد بالاتر است و کنترل کیفیت سخت‌تر است.</li>
+  </ul>
+  <p>
+    انتخاب مدل بستگی به حجم فروش، سرمایه و توانایی انبارداری دارد. برای فروشگاه‌های تازه‌کار، dropshipping ریسک کمتری دارد. برای فروشگاه‌های با حجم بالا، عمده‌فروشی صرفه‌جویی بیشتری ایجاد می‌کند.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">کنترل کیفیت برای فروشگاه اینترنتی</h2>
+  <p>
+    کنترل کیفیت برای فروشگاه اینترنتی حیاتی است، چون بازخورد مشتری به‌سرعت در نظرات محصول ظاهر می‌شود و فروش را تحت تأثیر قرار می‌دهد. روش‌های کنترل کیفیت:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">تست نمونه اولیه:</strong> قبل از شروع همکاری، نمونه را سفارش و بررسی کنید</li>
+    <li><strong class="text-foreground">بازدید دوره‌ای:</strong> هر ۳-۶ ماه از تامین‌کننده بازدید کنید یا ما را بفرستید</li>
+    <li><strong class="text-foreground">سیستم بازخورد:</strong> نظرات منفی مشتریان را پیگیری و به تامین‌کننده اطلاع دهید</li>
+    <li><strong class="text-foreground">استاندارد مکتوب:</strong> استاندارد کیفیت را مکتوب کنید و از تامین‌کننده بخواهید رعایت کند</li>
+    <li><strong class="text-foreground">بند قرارداد:</strong> بند retour در صورت کیفیت پایین در قرارداد ذکر شود</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">انتخاب تامین‌کننده برای فروشگاه اینترنتی</h2>
+  <p>
+    در انتخاب تامین‌کننده برای فروشگاه اینترنتی، به این معیارها توجه کنید:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>کیفیت یکنواخت — هر بار بار باید همان کیفیت باشد</li>
+    <li>زمان تحویل کوتاه — برای فروشگاه آنلاین، سرعت تامین حیاتی است</li>
+    <li>قیمت رقابتی — حاشیه سود فروشگاه اینترنتی باید کافی باشد</li>
+    <li>توانایی dropshipping (در صورت نیاز) — تامین‌کننده باید بتواند مستقیم به مشتری ارسال کند</li>
+    <li>پاسخ‌گویی سریع — در صورت مشکل، تامین‌کننده باید سریع پاسخ دهد</li>
+  </ul>
+  <p>
+    برای استعلام قیمت از تولیدکنندگان، <a href="/sourcing/price-inquiry-iranian-manufacturer/" class="font-semibold text-secondary hover:underline">راهنمای استعلام قیمت از تولیدکننده ایرانی</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول</h2>
+
+  <h3 class="text-lg font-bold text-foreground">کدام مدل بهتر است: عمده یا dropshipping؟</h3>
+  <p>
+    برای فروشگاه‌های تازه‌کار با حجم پایین، dropshipping ریسک کمتر. برای فروشگاه‌های با حجم بالا، عمده صرفه‌جویی بیشتر.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا HubSourcing تامین‌کننده برای فروشگاه اینترنتی پیدا می‌کند؟</h3>
+  <p>
+    بله. ما تولیدکنندگانی که ظرفیت تامین برای فروشگاه‌های آنلاین دارند را معرفی می‌کنیم و در تنظیم شرایط همکاری کمک می‌کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">حداقل سفارش چقدر است؟</h3>
+  <p>
+    بسته به تامین‌کننده متفاوت است. برای dropshipping، حداقل معمولاً یک واحد است. برای عمده، MOQ تامین‌کننده اعمال می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه کیفیت تامین‌کننده را کنترل کنم؟</h3>
+  <p>
+    تست نمونه اولیه، بازدید دوره‌ای، پیگیری نظرات مشتری، و بند retour در قرارداد. ما کنترل کیفیت را نیز برای شما انجام می‌دهیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا تامین‌کننده مستقیم به مشتری ارسال می‌کند؟</h3>
+  <p>
+    برخی تامین‌کنندگان امکان dropshipping دارند. ما تامین‌کننده‌ای را معرفی می‌کنیم که با مدل همکاری شما متناسب است.
+  </p>
+</ArticleLayout>

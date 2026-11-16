@@ -1,0 +1,59 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingContactBar from '../components/FloatingContactBar.astro';
+import { ORG_JSONLD, SITE } from '../data/site';
+import '../styles/globals.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  jsonld?: object;
+}
+
+const { title, description, canonical, jsonld } = Astro.props;
+const canonicalUrl = canonical
+  ? `https://hubsourcing.ir${canonical}`
+  : `https://hubsourcing.ir${Astro.url.pathname}`;
+
+const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="HubSourcing" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+    />
+    {allJsonld.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
+  </head>
+  <body class="min-h-screen bg-gray-50 font-vazir text-foreground antialiased">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <FloatingContactBar />
+  </body>
+</html>

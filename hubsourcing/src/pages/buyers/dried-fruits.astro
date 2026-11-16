@@ -1,0 +1,100 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'خریدار خشکبار هستیم | خرید عمده خشکبار و مغزها';
+const description = 'خریدار خشکبار و مغزها هستیم. خرید عمده پسته، بادام، گردو و خشکبار برای صادرات و بازار داخلی مستقیم از تولیدکننده.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'خریدار خشکبار هستیم',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-10-23',
+  image: 'https://images.pexels.com/photos/32282191/pexels-photo-32282191.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/buyers/dried-fruits/"
+  h1="خریدار خشکبار هستیم"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'خریداران', href: '/buyers/' }, { label: 'خریدار خشکبار' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/32282191/pexels-photo-32282191.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="خریدار خشکبار و مغزها برای خرید عمده پسته بادام گردو"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'خریدار پسته', href: '/buyers/pistachio/' },
+    { label: 'خریدار زعفران', href: '/buyers/saffron/' },
+    { label: 'فهرست همه خریداران', href: '/buyers/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    ما به‌عنوان خریدار خشکبار و مغزها، پسته، بادام، گردو و سایر خشکبارهای ایرانی را مستقیم از باغداران و تولیدکنندگان خریداری می‌کنیم. خشکبار ایرانی در بازار داخلی و صادراتی تقاضای بالایی دارد و ما با حذف واسطه‌های متعدد، قیمت منصفانه به باغدار و خشکبار باکیفیت به خریدار نهایی می‌دهیم. خرید عمده خشکبار شامل پسته، بادام، گردو، فندق و مخلوط خشکبار است.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خرید عمده خشکبار و مغزها</h2>
+  <p>
+    خرید عمده خشکبار و مغزها یکی از حوزه‌های اصلی HubSourcing است. ما با شبکه‌ای از باغداران و کارگاه‌های فرآوری در کرمان (پسته)، آذربایجان (بادام و گردو)، خراسان (زعفران و خشکبار) و فارس در ارتباط هستیم. خرید عمده به معنای خرید حداقل ۵۰۰ کیلوگرم از هر نوع خشکبار است. برای خریداران صادراتی، حداقل ۵ تن توصیه می‌شود تا هزینه حمل به صرفه باشد. برای آشنایی با نکات عمده‌فروشی، <a href="/sourcing/bulk-supplier-iran/" class="font-semibold text-secondary hover:underline">راهنمای تامین‌کننده عمده کالا</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خرید پسته، بادام و گردو</h2>
+  <p>
+    سه محصول اصلی خشکبار که خرید می‌کنیم:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">پسته:</strong> انواع اکبری، احمدآقایی و کله‌قوچی از باغات کرمان و یزد. برای اطلاعات بیشتر به صفحه <a href="/buyers/pistachio/" class="font-semibold text-secondary hover:underline">خریدار پسته</a> مراجعه کنید.</li>
+    <li><strong class="text-foreground">بادام:</strong> انواع مغز، کاغذی و سنگی از باغات آذربایجان و فارس. بادام خام و بو داده هر دو خریداری می‌شود.</li>
+    <li><strong class="text-foreground">گردو:</strong> گردو مغز و گردو با پوست از باغات آذربایجان، کرمان و خراسان. گردو مغز برای صادرات تقاضای بالایی دارد.</li>
+  </ul>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/37978583/pexels-photo-37978583.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="مخلوط خشکبار و مغزها برای خرید عمده پسته بادام گردو" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">مخلوط خشکبار و مغزها — خرید عمده مستقیم از باغدار</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">معیارهای کیفیت خشکبار</h2>
+  <p>
+    برای هر نوع خشکبار، معیارهای کیفیت متفاوت است. برای پسته: درصد خالی، سایز، رطوبت و تست افلاتوکسین. برای بادام: سایز، درصد دو قلو، رطوبت و سلامت مغز. برای گردو: درصد پر بودن، رنگ مغز (روشن یا تیره)، رطوبت و عاری بودن از آلودگی. ما قبل از خرید، نمونه را بررسی می‌کنیم و در صورت نیاز تست آزمایشگاهی انجام می‌دهیم. خشکبار صادراتی باید استانداردهای کشور مقصد را داشته باشد.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خرید خشکبار برای صادرات</h2>
+  <p>
+    بخش بزرگی از خرید خشکبار ما برای صادرات به عراق، امارات، روسیه و اروپا است. برای صادرات، خشکبار باید بسته‌بندی صادراتی داشته باشد (کرتون یا پلاستیک شیرین)، تست افلاتوکسین انجام شود و گواهی بهداشت همراه بار باشد. ما فرآیند صادرات از خرید باغ تا بسته‌بندی و ترخیص گمرک را مدیریت می‌کنیم. اگر به دنبال راهنمای کامل پیدا کردن تولیدکننده هستید، <a href="/sourcing/find-manufacturer-for-export/" class="font-semibold text-secondary hover:underline">راهنمای پیدا کردن تولیدکننده برای صادرات</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">قیمت خشکبار و عوامل مؤثر</h2>
+  <p>
+    قیمت خشکبار بسته به نوع، سایز، کیفیت و فصل متغیر است. در فصل برداشت، قیمت از باغ پایین‌ترین است. در طول سال با هزینه انبارش، قیمت بالاتر می‌رود. پسته اکبری بالاترین قیمت و فندقی پایین‌ترین قیمت را در میان پسته‌ها دارد. گردو مغز روشن گران‌تر از گردو مغز تیره است. ما قیمت را بر اساس نرخ روز بازار و کیفیت واقعی تعیین می‌کنیم. برای دریافت قیمت، نوع، سایز و مقدار خشکبار خود را از طریق واتساپ ارسال کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول خرید خشکبار</h2>
+
+  <h3 class="text-lg font-bold text-foreground">کدام خشکبار را می‌خرید؟</h3>
+  <p>
+    پسته، بادام، گردو، فندق، مخلوط خشکبار و سایر مغزها. اگر محصول خاصی دارید، از طریق واتساپ اطلاع دهید.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">حداقل خرید چقدر است؟</h3>
+  <p>
+    حداقل ۵۰۰ کیلوگرم از هر نوع. برای صادرات، حداقل ۵ تن توصیه می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا خشکبار خام و بو داده هر دو را می‌خرید؟</h3>
+  <p>
+    بله، هر دو حالت خام و بو داده خریداری می‌شود، بسته به تقاضای خریدار نهایی.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">قیمت خشکبار چطور تعیین می‌شود؟</h3>
+  <p>
+    بر اساس نوع، سایز، کیفیت و نرخ روز بازار. برای دریافت قیمت، اطلاعات خود را از طریق واتساپ ارسال کنید.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا خشکبار را برای صادرات می‌خرید؟</h3>
+  <p>
+    بله، بخش عمده خرید ما برای صادرات به عراق، امارات، روسیه و اروپا است. تست افلاتوکسین و بسته‌بندی صادراتی انجام می‌شود.
+  </p>
+</ArticleLayout>

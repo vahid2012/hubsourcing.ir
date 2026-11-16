@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { SITE } from '../data/site';
+
+const title = 'درباره HubSourcing | وحید قلی پور، اتاق بازرگانی ارومیه';
+const description = 'درباره وحید قلی پور، عضو اتاق بازرگانی ارومیه و مدیر HubSourcing. تجربه منبع‌یابی، خرید عمده و صادرات از آذربایجان غربی.';
+
+const personJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'درباره HubSourcing',
+  url: 'https://hubsourcing.ir/about/',
+};
+---
+
+<Layout title={title} description={description} canonical="/about/" jsonld={personJsonld}>
+  <Breadcrumbs crumbs={[{ label: 'خانه', href: '/' }, { label: 'درباره ما' }]} />
+
+  <section class="py-12 lg:py-16">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="text-2xl font-bold text-primary lg:text-4xl">درباره HubSourcing</h1>
+
+        <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start">
+          <div class="flex shrink-0 flex-col items-center gap-3">
+            <div class="flex h-32 w-32 items-center justify-center rounded-full bg-primary text-4xl font-bold text-primary-foreground shadow-lg">
+              و.ق
+            </div>
+            <span class="rounded-full bg-secondary/10 px-3 py-1 text-xs font-medium text-secondary">عضو اتاق بازرگانی ارومیه</span>
+          </div>
+
+          <div class="prose-fa flex-1 text-sm leading-relaxed text-muted-foreground lg:text-base">
+            <p>
+              HubSourcing پلتفرم منبع‌یابی و واسطه‌گری صنعتی ابر است که توسط <strong class="text-foreground">{SITE.owner}</strong>، <strong class="text-foreground">{SITE.ownerRole}</strong> راه‌اندازی شده است. هدف این پلتفرم ایجاد ارتباط مستقیم، شفاف و بدون واسطه‌های اضافی میان تولیدکنندگان ایرانی و خریداران داخلی و خارجی است.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10 space-y-6 prose-fa text-sm leading-relaxed text-muted-foreground lg:text-base">
+          <h2 class="text-xl font-bold text-primary">تجربه و تخصص</h2>
+          <p>
+            من، وحید قلی پور، بیش از یک دهه در زمینه منبع‌یابی، خرید عمده و صادرات از استان آذربایجان غربی فعال هستم. عضویت در اتاق بازرگانی ارومیه به من امکان دسترسی مستقیم به شبکه تولیدکنندگان، کشاورزان و کارخانه‌های منطقه را داده است. از سیب باغات ارومیه و خوی تا پسته کرمان و زعفران خراسان، شبکه تامین‌کنندگان HubSourcing سراسر ایران را پوشش می‌دهد.
+          </p>
+          <p>
+            تجربه عملی در صادرات به کشورهای همسایه، به‌ویژه عراق، باعث شده است که فرآیند کامل از پیدا کردن تولیدکننده تا بارگیری، ترخیص و تحویل بار در مقصد را به‌صورت یکپارچه مدیریت کنم. تخصص اصلی من حذف واسطه‌های متعدد و رساندن کالا با قیمت منصفانه به خریدار نهایی است.
+          </p>
+
+          <h2 class="text-xl font-bold text-primary">عضویت اتاق بازرگانی</h2>
+          <p>
+            عضویت رسمی در اتاق بازرگانی ارومیه، استان آذربایجان غربی، اعتبار و شفافیت فعالیت‌های HubSourcing را تضمین می‌کند. این عضویت به معنای ثبت رسمی فعالیت تجاری، دسترسی به خدمات گمرکی و بازرگانی، و پایبندی به اصول اخلاقی تجارت است.
+          </p>
+
+          <div class="not-prose rounded-xl border-2 border-dashed border-border bg-muted/30 p-8 text-center">
+            <div class="mb-2 flex justify-center">
+              <svg class="h-12 w-12 text-muted-foreground/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <p class="text-sm font-medium text-muted-foreground">مدرک عضویت اتاق بازرگانی ارومیه</p>
+            <p class="mt-1 text-xs text-muted-foreground/70">تصویر مدرک به‌زودی در این بخش قرار خواهد گرفت</p>
+          </div>
+
+          <h2 class="text-xl font-bold text-primary">خدمات اصلی</h2>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۱</span>
+              <span><strong class="text-foreground">منبع‌یابی تولیدکننده:</strong> پیدا کردن کارخانه یا باغدار مناسب برای محصول مورد نظر خریدار، با بررسی کیفیت، ظرفیت تولید و قیمت کارخانه.</span>
+            </li>
+            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۲</span>
+              <span><strong class="text-foreground">خرید عمده:</strong> خرید مستقیم از تولیدکننده با حذف واسطه‌های اضافی، برای ۱۲ دسته کالایی شامل محصولات کشاورزی، صنعتی و ساختمانی.</span>
+            </li>
+            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۳</span>
+              <span><strong class="text-foreground">واسطه‌گری صادرات:</strong> مدیریت فرآیند صادرات با مدل کمیسیون شفاف، شامل بارگیری، گمرک، ترخیص و تحویل در مقصد.</span>
+            </li>
+            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۴</span>
+              <span><strong class="text-foreground">جذب خریدار خارجی:</strong> پیدا کردن خریدار در بازارهای هدف، به‌ویژه عراق، برای تولیدکنندگان ایرانی.</span>
+            </li>
+          </ul>
+
+          <h2 class="text-xl font-bold text-primary">مزیت اصلی HubSourcing</h2>
+          <p>
+            مزیت اصلی کار ما در یک کلام: <strong class="text-foreground">حذف واسطه‌های غیرضروری</strong>. در بازار سنتی ایران، بین تولیدکننده و خریدار نهایی چندین واسطه وجود دارد که هر کدام درصدی به قیمت اضافه می‌کنند. HubSourcing با ایجاد ارتباط مستقیم بین تولیدکننده و خریدار، قیمت نهایی را کاهش و حاشیه سود طرفین را افزایش می‌دهد. مدل درآمدی ما شفاف و مبتنی بر کمیسیون توافقی است که قبل از شروع همکاری مشخص می‌شود.
+          </p>
+          <p>
+            اگر تولیدکننده هستید و می‌خواهید محصولتان را برای فروش عمده و صادرات معرفی کنید، از صفحه <a href="/sourcing/register-manufacturer-and-product/" class="font-semibold text-secondary hover:underline">ثبت نام تولیدکننده و ثبت محصول</a> اقدام کنید. اگر خریدار هستید، <a href="/buyers/" class="font-semibold text-secondary hover:underline">فهرست درخواست‌های خرید</a> را بررسی کنید یا مستقیم با واتساپ تماس بگیرید.
+          </p>
+        </div>
+
+        <div class="mt-12">
+          <InquiryForm
+            formTitle="شروع همکاری"
+            formDescription="برای همکاری با HubSourcing فرم زیر را تکمیل کنید."
+            buttonLabel="ارسال درخواست همکاری"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

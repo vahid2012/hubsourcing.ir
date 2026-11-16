@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { BUYERS, SOURCING, SITE } from '../data/site';
+
+const title = 'HubSourcing | منبع‌یابی و واسطه‌گری صادرات و واردات ایران';
+const description = 'پلتفرم منبع‌یابی صنعتی ابر برای ارتباط مستقیم تولیدکننده و خریدار. خرید عمده سیب، پسته، زعفران، خشکبار، سنگ، شمش آهن و صادرات به عراق.';
+---
+
+<Layout title={title} description={description}>
+  <Breadcrumbs crumbs={[{ label: 'خانه' }]} />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-bl from-primary via-primary to-primary/80 text-primary-foreground">
+    <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.4%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    <div class="container relative mx-auto px-4 py-16 lg:px-6 lg:py-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-block rounded-full bg-secondary/20 px-4 py-1.5 text-sm font-medium text-secondary ring-1 ring-secondary/30">
+          عضو اتاق بازرگانی ارومیه
+        </span>
+        <h1 class="mt-6 text-3xl font-bold leading-tight text-balance lg:text-5xl">
+          منبع‌یابی و واسطه‌گری صادرات و واردات ایران
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-primary-foreground/80">
+          پلتفرم HubSourcing با مدیریت {SITE.owner}، ارتباط مستقیم بین تولیدکنندگان ایرانی و خریداران داخلی و خارجی را فراهم می‌کند. از سیب آذربایجان غربی تا شمش آهن کارخانه‌ها، خرید عمده و صادرات بدون واسطه‌های اضافی.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-secondary px-6 py-3 text-sm font-semibold text-secondary-foreground transition-transform hover:scale-105">
+            <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.582 0 11.94-5.359 11.944-11.893a11.821 11.821 0 00-3.495-8.453"/></svg>
+            تماس واتساپ: {SITE.whatsapp}
+          </a>
+          <a href="/buyers/" class="inline-flex items-center gap-2 rounded-lg border border-primary-foreground/30 px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10">
+            مشاهده خریداران
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-16 lg:py-20">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mx-auto mb-12 max-w-2xl text-center">
+        <h2 class="text-2xl font-bold text-primary lg:text-3xl">خدمات HubSourcing</h2>
+        <p class="mt-4 text-muted-foreground">چهار خدمت اصلی برای اتصال تولیدکننده به خریدار و تسهیل تجارت</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="group rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <h3 class="mb-2 text-lg font-bold text-foreground">منبع‌یابی تولیدکننده</h3>
+          <p class="text-sm text-muted-foreground">پیدا کردن تولیدکننده مناسب برای محصول مورد نظر شما با بررسی کیفیت، ظرفیت و قیمت کارخانه.</p>
+          <a href="/sourcing/" class="mt-4 inline-block text-sm font-semibold text-secondary transition-colors hover:text-secondary/80">اطلاعات بیشتر ←</a>
+        </div>
+        <div class="group rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+          </div>
+          <h3 class="mb-2 text-lg font-bold text-foreground">خرید عمده کالا</h3>
+          <p class="text-sm text-muted-foreground">خرید عمده مستقیم از تولیدکننده یا باغدار، بدون واسطه‌های متعدد، با قیمت توافقی شفاف.</p>
+          <a href="/buyers/" class="mt-4 inline-block text-sm font-semibold text-secondary transition-colors hover:text-secondary/80">اطلاعات بیشتر ←</a>
+        </div>
+        <div class="group rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="mb-2 text-lg font-bold text-foreground">واسطه‌گری صادرات</h3>
+          <p class="text-sm text-muted-foreground">کارگزاری صادرات و واردات با مدل کمیسیون شفاف و بند حفظ حقوق طرفین در قرارداد.</p>
+          <a href="/sourcing/export-import-broker/" class="mt-4 inline-block text-sm font-semibold text-secondary transition-colors hover:text-secondary/80">اطلاعات بیشتر ←</a>
+        </div>
+        <div class="group rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md">
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <h3 class="mb-2 text-lg font-bold text-foreground">پیدا کردن خریدار خارجی</h3>
+          <p class="text-sm text-muted-foreground">جذب خریداران خارجی، به‌ویژه بازار عراق، برای تولیدکنندگان ایرانی و تسهیل صادرات.</p>
+          <a href="/sourcing/find-foreign-buyer-iraq/" class="mt-4 inline-block text-sm font-semibold text-secondary transition-colors hover:text-secondary/80">اطلاعات بیشتر ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buyer Requests -->
+  <section class="bg-muted/30 py-16 lg:py-20">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mb-12 text-center">
+        <h2 class="text-2xl font-bold text-primary lg:text-3xl">درخواست‌های خرید</h2>
+        <p class="mt-4 text-muted-foreground">۱۲ دسته کالایی که در حال حاضر خریدار مستقیم داریم — برای ارتباط فوری کلیک کنید</p>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {BUYERS.map((item) => (
+          <a href={item.href} class="group flex items-start gap-4 rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:border-secondary hover:shadow-md">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-secondary group-hover:text-secondary-foreground">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-foreground transition-colors group-hover:text-secondary">{item.title}</h3>
+              <p class="mt-1 text-sm text-muted-foreground">{item.shortDesc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="mt-10 text-center">
+        <a href="/buyers/" class="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105">
+          مشاهده همه درخواست‌های خرید
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sourcing Topics -->
+  <section class="py-16 lg:py-20">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mb-12 text-center">
+        <h2 class="text-2xl font-bold text-primary lg:text-3xl">موضوعات منبع‌یابی</h2>
+        <p class="mt-4 text-muted-foreground">راهنمای جامع پیدا کردن تولیدکننده، ثبت محصول، استعلام قیمت و صادرات</p>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SOURCING.map((item) => (
+          <a href={item.href} class="group flex items-start gap-4 rounded-xl border border-border bg-card p-5 shadow-sm transition-all hover:border-secondary hover:shadow-md">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-foreground transition-colors group-hover:text-secondary">{item.title}</h3>
+              <p class="mt-1 text-sm text-muted-foreground">{item.shortDesc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="mt-10 text-center">
+        <a href="/sourcing/" class="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105">
+          مشاهده همه موضوعات منبع‌یابی
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inquiry Form -->
+  <section class="bg-muted/30 py-16 lg:py-20">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mx-auto max-w-2xl">
+        <InquiryForm
+          formTitle="فرم درخواست همکاری"
+          formDescription="برای شروع همکاری، فرم زیر را تکمیل کنید. درخواست شما مستقیماً بررسی و پاسخ داده می‌شود."
+          buttonLabel="ارسال درخواست"
+        />
+      </div>
+    </div>
+  </section>
+</Layout>

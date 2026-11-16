@@ -1,0 +1,133 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'سایت واسطه صادرات و واردات | کارگزار صادرات و واردات';
+const description = 'سایت واسطه صادرات و واردات HubSourcing. مدل کمیسیون واسطه‌گری، بند حفظ حقوق طرفین و قرارداد کارگزاری صادرات و واردات.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'سایت واسطه صادرات و واردات',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-11-01',
+  image: 'https://images.pexels.com/photos/33175650/pexels-photo-33175650.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/sourcing/export-import-broker/"
+  h1="سایت واسطه صادرات و واردات"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'منبع‌یابی', href: '/sourcing/' }, { label: 'سایت واسطه صادرات و واردات' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/33175650/pexels-photo-33175650.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="سایت واسطه صادرات و واردات و کارگزار صادرات با مدل کمیسیون شفاف"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'پیدا کردن خریدار خارجی برای تولیدکننده', href: '/sourcing/find-foreign-buyer-iraq/' },
+    { label: 'پلتفرم ارتباط تولیدکننده و خریدار', href: '/sourcing/manufacturer-buyer-platform/' },
+    { label: 'فهرست همه موضوعات منبع‌یابی', href: '/sourcing/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    سایت واسطه صادرات و واردات HubSourcing، با مدیریت وحید قلی پور، عضو اتاق بازرگانی ارومیه، خدمات کارگزاری صادرات و واردات را با مدل کمیسیون شفاف ارائه می‌دهد. به‌عنوان کارگزار صادرات و واردات، ما فرآیند کامل از پیدا کردن تولیدکننده یا خریدار تا بارگیری، گمرک و تحویل در مقصد را مدیریت می‌کنیم. در این صفحه، مدل کمیسیون واسطه‌گری، بند حفظ حقوق طرفین و ساختار قرارداد را توضیح می‌دهم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">کارگزار صادرات و واردات</h2>
+  <p>
+    کارگزار صادرات و واردات، نقشی متفاوت از واسطه سنتی دارد. واسطه سنتی کالای را می‌خرد و با حاشیه سود می‌فروشد — قیمت نهایی را بالا می‌برد. اما کارگزار، کالا را نمی‌خرد؛ بلکه فرآیند صادرات یا واردات را برای طرفین مدیریت می‌کند و در ازای آن کمیسیون توافقی دریافت می‌کند. این یعنی قیمت نهایی برای خریدار پایین‌تر است و تولیدکننده نیز قیمت بهتری می‌گیرد. نقش ما ارزش‌آفرین است: پیدا کردن طرف مناسب، بررسی اعتبار، مدیریت فرآیند، و حل مشکلات.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">مدل کمیسیون واسطه‌گری</h2>
+  <p>
+    مدل کمیسیون واسطه‌گری در HubSourcing شفاف است. قبل از شروع همکاری، نرخ کمیسیون را با طرفین توافق می‌کنیم. کمیسیون معمولاً درصدی از مبلغ معامله است (۱ تا ۵ درصد بسته به نوع محصول و پیچیدگی فرآیند) و در مواردی می‌تواند مبلغ ثابت باشد. نکته مهم: کمیسیون ما طوری تعیین می‌شود که همچنان قیمت نهایی برای خریدار پایین‌تر از بازار سنتی باشد. به عبارت دیگر، حذف واسطه‌های متعدد صرفه‌جویی ایجاد می‌کند که بخشی از آن کمیسیون ما و بخش دیگر به نفع طرفین است.
+  </p>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/4963359/pexels-photo-4963359.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="قرارداد و توافق واسطه‌گری صادرات و واردات با بند حفظ حقوق طرفین" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">توافق و قرارداد — بند حفظ حقوق طرفین در واسطه‌گری صادرات</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">بند حفظ حقوق طرفین</h2>
+  <p>
+    در قرارداد کارگزاری HubSourcing، بند حفظ حقوق طرفین گنجانده می‌شود. این بند شامل موارد زیر است:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">شفافیت قیمت:</strong> تولیدکننده و خریدار هر دو قیمت واقعی کارخانه و کمیسیون را می‌دانند — هیچ قیمت پنهانی نیست</li>
+    <li><strong class="text-foreground">حق مذاکره مستقیم:</strong> طرفین می‌توانند مستقیم با هم صحبت کنند — نقش ما تسهیل است، نه مانع</li>
+    <li><strong class="text-foreground">ضمانت کیفیت:</strong> بند کنترل کیفیت و retour در صورت عدم تطابق</li>
+    <li><strong class="text-foreground">ضمانت تحویل:</strong> بند جریمه تأخیر برای تولیدکننده و تعهد زمان تحویل</li>
+    <li><strong class="text-foreground">حل اختلاف:</strong> روش مشخص برای حل اختلافات — معمولاً داوری اتاق بازرگانی</li>
+    <li><strong class="text-foreground">محرمانگی:</strong> اطلاعات طرفین بدون اجازه به شخص ثالث داده نمی‌شود</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">ساختار قرارداد کارگزاری</h2>
+  <p>
+    قرارداد کارگزاری HubSourcing شامل این بخش‌هاست:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>هویت طرفین (تولیدکننده، خریدار، کارگزار)</li>
+    <li>مشخصات محصول و مقدار</li>
+    <li>قیمت واحد و کل مبلغ</li>
+    <li>نرخ و نحوه پرداخت کمیسیون کارگزار</li>
+    <li>زمان‌بندی تحویل و شرایط حمل (Incoterms)</li>
+    <li>شرایط پرداخت بین طرفین</li>
+    <li>بندهای ضمانت کیفیت و تحویل</li>
+    <li>بند حفظ حقوق طرفین</li>
+    <li>بند محرمانگی</li>
+    <li>بند حل اختلاف</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">کارگزار رسمی گمرک آذربایجان غربی</h2>
+  <p>
+    در حوزه گمرک و ترخیص، می‌توانید به <a href="https://www.service-sos.ir/کارگزار-رسمی-گمرک-استان-آذربایجان-غربی/" target="_blank" rel="noopener noreferrer" class="font-semibold text-secondary hover:underline">کارگزار رسمی گمرک آذربایجان غربی</a> مراجعه کنید. این مرجع برای ترخیص کالا از گمرک استان آذربایجان غربی مفید است و در کنار خدمات HubSourcing، فرآیند صادرات و واردات را کامل می‌کند.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">فرآیند کارگزاری صادرات</h2>
+  <p>
+    فرآیند کارگزاری صادرات در HubSourcing شامل این مراحل است:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>۱. پیدا کردن تولیدکننده مناسب (یا معرفی توسط خریدار)</li>
+    <li>۲. بررسی اعتبار و تست نمونه</li>
+    <li>۳. توافق قیمت و شرایط با طرفین</li>
+    <li>۴. تنظیم قرارداد</li>
+    <li>۵. نظارت بر تولید و کنترل کیفیت</li>
+    <li>۶. بارگیری و حمل به گمرک</li>
+    <li>۷. ترخیص صادراتی</li>
+    <li>۸. تحویل در مقصد (در صورت DDP یا DAP)</li>
+  </ul>
+  <p>
+    برای پیدا کردن خریدار خارجی، <a href="/sourcing/find-foreign-buyer-iraq/" class="font-semibold text-secondary hover:underline">راهنمای پیدا کردن خریدار خارجی برای تولیدکننده</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول</h2>
+
+  <h3 class="text-lg font-bold text-foreground">کمیسیون کارگزاری چقدر است؟</h3>
+  <p>
+    ۱ تا ۵ درصد از مبلغ معامله، بسته به نوع محصول و پیچیدگی فرآیند. قبل از شروع همکاری توافق می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا طرفین می‌توانند مستقیم صحبت کنند؟</h3>
+  <p>
+    بله. بند حفظ حقوق طرفین شامل حق مذاکره مستقیم است. نقش ما تسهیل است، نه مانع.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا کیفیت بار تضمین می‌شود؟</h3>
+  <p>
+    بله، قرارداد شامل بند ضمانت کیفیت است. کنترل کیفیت قبل از بارگیری انجام می‌شود و در صورت عدم تطابق، بار retour می‌گردد.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">اگر بین طرفین اختلاف پیش بیاید چه می‌شود؟</h3>
+  <p>
+    قرارداد شامل بند حل اختلاف است — معمولاً داوری اتاق بازرگانی. ما در مرحله حل اختلاف نیز کمک می‌کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا فقط صادرات انجام می‌دهید یا واردات هم؟</h3>
+  <p>
+    هر دو. کارگزاری صادرات از ایران و کارگزاری واردات به ایران. برای واردات، <a href="/sourcing/find-supplier-for-import/" class="font-semibold text-secondary hover:underline">راهنمای پیدا کردن تامین‌کننده برای واردات</a> را ببینید.
+  </p>
+</ArticleLayout>

@@ -1,0 +1,58 @@
+---
+import { NAV_LINKS, SITE, BUYERS, SOURCING } from '../data/site';
+
+const year = new Date().getFullYear();
+const faYear = year - 621;
+---
+
+<footer class="border-t border-border bg-primary text-primary-foreground">
+  <div class="container mx-auto px-4 py-12 lg:px-6">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="mb-4 text-lg font-bold">HubSourcing</h3>
+        <p class="text-sm text-primary-foreground/70 leading-relaxed">
+          پلتفرم منبع‌یابی و واسطه‌گری صنعتی ابر، متعلق به {SITE.owner}، {SITE.ownerRole}. ارتباط مستقیم تولیدکننده و خریدار برای صادرات و واردات.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-bold text-primary-foreground">دسترسی سریع</h3>
+        <ul class="space-y-2">
+          {NAV_LINKS.map((item) => (
+            <li><a href={item.href} class="text-sm text-primary-foreground/70 transition-colors hover:text-secondary">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-bold text-primary-foreground">خریداران</h3>
+        <ul class="space-y-1.5">
+          {BUYERS.slice(0, 6).map((item) => (
+            <li><a href={item.href} class="text-sm text-primary-foreground/70 transition-colors hover:text-secondary">{item.title}</a></li>
+          ))}
+          <li><a href="/buyers/" class="text-sm font-semibold text-secondary">همه خریداران ←</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-bold text-primary-foreground">تماس</h3>
+        <ul class="space-y-2 text-sm text-primary-foreground/70">
+          <li class="flex items-start gap-2">
+            <span class="text-secondary">آدرس:</span>
+            <span>{SITE.address}</span>
+          </li>
+          <li>تلفن دفتر: <a href={`tel:${SITE.officePhone}`} class="transition-colors hover:text-secondary" dir="ltr">{SITE.officePhone}</a></li>
+          <li>موبایل: <a href={`tel:${SITE.mobilePhone}`} class="transition-colors hover:text-secondary" dir="ltr">{SITE.mobilePhone}</a></li>
+          <li>ایمیل: <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-secondary" dir="ltr">{SITE.email}</a></li>
+          <li>ساعات کاری: {SITE.hours}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-primary-foreground/10 pt-6">
+      <p class="text-center text-xs text-primary-foreground/50">
+        © {year} / {faYear} HubSourcing — همه حقوق محفوظ است. | طراح و مدیر: {SITE.owner}
+      </p>
+    </div>
+  </div>
+</footer>

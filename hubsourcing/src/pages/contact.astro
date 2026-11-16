@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { SITE } from '../data/site';
+
+const title = 'تماس با HubSourcing | واتساپ، تلفن و آدرس ارومیه';
+const description = 'راه‌های ارتباطی HubSourcing: واتساپ 09143403431، تلفن دفتر 04433465524، آدرس ارومیه خیابان آزادگان. ساعات کاری شنبه تا چهارشنبه ۹ تا ۱۷.';
+
+const localBusinessJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'HubSourcing',
+  image: 'https://hubsourcing.ir/favicon.svg',
+  '@id': 'https://hubsourcing.ir/contact/',
+  url: 'https://hubsourcing.ir/contact/',
+  telephone: '+984433465524',
+  email: 'sanat.abr@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'خیابان آزادگان، خیابان تیلا',
+    addressLocality: 'ارومیه',
+    addressRegion: 'آذربایجان غربی',
+    addressCountry: 'IR',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'],
+    opens: '09:00',
+    closes: '17:00',
+  },
+};
+---
+
+<Layout title={title} description={description} canonical="/contact/" jsonld={localBusinessJsonld}>
+  <Breadcrumbs crumbs={[{ label: 'خانه', href: '/' }, { label: 'تماس' }]} />
+
+  <section class="py-12 lg:py-16">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mx-auto mb-12 max-w-2xl text-center">
+        <h1 class="text-2xl font-bold text-primary lg:text-4xl">تماس با HubSourcing</h1>
+        <p class="mt-4 text-muted-foreground">برای همکاری، درخواست خرید یا منبع‌یابی، از راه‌های زیر با ما در ارتباط باشید. سریع‌ترین پاسخ از طریق واتساپ است.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <!-- Contact info -->
+        <div class="space-y-6">
+          <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
+            <h2 class="mb-4 text-lg font-bold text-primary">اطلاعات تماس</h2>
+            <dl class="space-y-4 text-sm">
+              <div class="flex flex-col gap-1 border-b border-border pb-4">
+                <dt class="font-semibold text-foreground">موبایل / واتساپ</dt>
+                <dd><a href={`tel:${SITE.mobilePhone}`} class="text-secondary hover:underline" dir="ltr">{SITE.mobilePhone}</a> — <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="text-green-600 hover:underline">چت واتساپ</a></dd>
+              </div>
+              <div class="flex flex-col gap-1 border-b border-border pb-4">
+                <dt class="font-semibold text-foreground">تلفن دفتر</dt>
+                <dd><a href={`tel:${SITE.officePhone}`} class="text-secondary hover:underline" dir="ltr">{SITE.officePhone}</a></dd>
+              </div>
+              <div class="flex flex-col gap-1 border-b border-border pb-4">
+                <dt class="font-semibold text-foreground">اینستاگرام</dt>
+                <dd><a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="text-secondary hover:underline">{SITE.instagram}</a></dd>
+              </div>
+              <div class="flex flex-col gap-1 border-b border-border pb-4">
+                <dt class="font-semibold text-foreground">ایمیل</dt>
+                <dd><a href={`mailto:${SITE.email}`} class="text-secondary hover:underline" dir="ltr">{SITE.email}</a></dd>
+              </div>
+              <div class="flex flex-col gap-1 border-b border-border pb-4">
+                <dt class="font-semibold text-foreground">آدرس</dt>
+                <dd class="text-muted-foreground">{SITE.address}</dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt class="font-semibold text-foreground">ساعات کاری</dt>
+                <dd class="text-muted-foreground">{SITE.hours}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="rounded-xl border border-border bg-primary p-6 text-primary-foreground shadow-sm">
+            <h2 class="mb-2 text-lg font-bold">پاسخ‌گویی سریع</h2>
+            <p class="text-sm text-primary-foreground/80">برای درخواست‌های فوری، پیام واتساپ ارسال کنید. معمولاً کمتر از یک ساعت پاسخ می‌دهیم. در ساعات کاری تلفن دفتر نیز مستقیم پاسخگو است.</p>
+            <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+              شروع گفتگو در واتساپ
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div>
+          <InquiryForm
+            formTitle="فرم تماس"
+            formDescription="فرم زیر را تکمیل کنید تا درخواست شما بررسی شود."
+            buttonLabel="ارسال پیام"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

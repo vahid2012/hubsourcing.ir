@@ -1,0 +1,109 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'تامین کننده عمده کالا در ایران | خرید عمده از تولیدکننده';
+const description = 'راهنمای پیدا کردن تامین‌کننده عمده کالا در ایران. MOQ، lead time، کنترل کیفیت و قیمت عمده — همه چیز درباره خرید عمده از تولیدکننده.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'تامین کننده عمده کالا در ایران',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-10-31',
+  image: 'https://images.pexels.com/photos/4487383/pexels-photo-4487383.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/sourcing/bulk-supplier-iran/"
+  h1="تامین کننده عمده کالا در ایران"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'منبع‌یابی', href: '/sourcing/' }, { label: 'تامین‌کننده عمده کالا در ایران' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/4487383/pexels-photo-4487383.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="تامین‌کننده عمده کالا در ایران برای پیدا کردن تولیدکننده و خرید عمده"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'استعلام قیمت از تولیدکننده ایرانی', href: '/sourcing/price-inquiry-iranian-manufacturer/' },
+    { label: 'ارتباط مستقیم با کارخانه ایرانی', href: '/sourcing/direct-factory-contact/' },
+    { label: 'فهرست همه موضوعات منبع‌یابی', href: '/sourcing/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    تامین‌کننده عمده کالا در ایران، حلقه ارتباطی بین تولیدکننده و خریدار عمده است. به‌عنوان کسی که سال‌ها در پیدا کردن تولیدکننده برای عمده‌فروشی فعال هستم، در این صفحه راهنمای کامل پیدا کردن تامین‌کننده مناسب، درک MOQ، lead time، کنترل کیفیت و قیمت عمده را ارائه می‌دهم. خرید عمده از تولیدکننده مستقیم، قیمت نهایی را به‌طور قابل‌توجهی کاهش می‌دهد.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">پیدا کردن تولیدکننده برای عمده فروشی</h2>
+  <p>
+    پیدا کردن تولیدکننده برای عمده‌فروشی با پیدا کردن یک فروشنده عادی متفاوت است. تامین‌کننده عمده باید ظرفیت تولید پایدار، کیفیت یکنواخت و توانایی تحویل مقدار بالا در زمان مناسب داشته باشد. ما با شبکه‌ای از تولیدکنندگان در سراسر ایران در ارتباط هستیم و بر اساس نیاز خریدار، تامین‌کننده مناسب را پیدا می‌کنیم. برای شروع جستجو، <a href="/sourcing/iranian-manufacturers-directory/" class="font-semibold text-secondary hover:underline">دایرکتوری تولیدکنندگان ایرانی</a> را ببینید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خرید عمده از تولیدکننده</h2>
+  <p>
+    خرید عمده از تولیدکننده چند مزیت دارد نسبت به خرید از توزیع‌کننده یا واسطه. اول، قیمت پایین‌تر — هرچه لایه واسطه کمتر، قیمت پایین‌تر. دوم، کیفیت قابل‌پیگیری — شما می‌دانید بار از کدام خط تولید آمده. سوم، امکان سفارش با مشخصات خاص — تولیدکننده می‌تواند محصول را طبق نیاز شما تنظیم کند. ما در HubSourcing ارتباط مستقیم بین خریدار و تولیدکننده را برقرار می‌کنیم. برای نکات ارتباط، <a href="/sourcing/direct-factory-contact/" class="font-semibold text-secondary hover:underline">راهنمای ارتباط مستقیم با کارخانه ایرانی</a> را ببینید.
+  </p>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/10834810/pexels-photo-10834810.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="انبار عمده و بسته‌بندی برای خرید عمده از تولیدکننده در ایران" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">انبار عمده — خرید مستقیم از تولیدکننده با MOQ و کنترل کیفیت</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">MOQ (حداقل سفارش) چیست؟</h2>
+  <p>
+    MOQ یا Minimum Order Quantity، حداقل مقداری است که تولیدکننده حاضر است بفروشد. هر کارخانه MOQ متفاوتی دارد. مثلاً کارخانه پسته ممکن است MOQ ۵۰۰ کیلوگرم داشته باشد، در حالی که کارخانه شمش آهن MOQ یک کامیون (۲۰ تن) دارد. دلیل MOQ این است که تولیدکننده برای مقادیر کم، هزینه تولید و بارگیری بالا است و صرفه ندارد. وقتی با تامین‌کننده صحبت می‌کنید، اول MOQ را بپرسید تا بدانید آیا با نیاز شما متناسب است یا خیر.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">Lead Time (زمان تحویل)</h2>
+  <p>
+    Lead Time، مدت زمانی است که از سفارش تا تحویل بار طول می‌کشد. برای محصول موجود در انبار، lead time ممکن است ۲ تا ۵ روز باشد. برای محصول که باید تولید شود، lead time ممکن است ۲ تا ۸ هفته باشد. در مذاکره با تامین‌کننده، lead time را دقیق بپرسید و در قرارداد ذکر کنید. تأخیر در تحویل، به‌ویژه در صادرات، می‌تواند باعث لغو سفارش خریدار خارجی شود.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">کنترل کیفیت (QC) در خرید عمده</h2>
+  <p>
+    کنترل کیفیت در خرید عمده بسیار مهم‌تر از خرید خرد است، چون مقدار بالاتر است و ضرر در صورت کیفیت پایین بیشتر است. روش‌های کنترل کیفیت:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">تست نمونه قبل از سفارش:</strong> نمونه در آزمایشگاه بررسی شود</li>
+    <li><strong class="text-foreground">کنترل حین تولید:</strong> برای سفارش‌های بزرگ، در حین تولید از کارخانه بازدید و نمونه‌برداری شود</li>
+    <li><strong class="text-foreground">کنترل قبل از بارگیری:</strong> قبل از بارگیری، بار را از نزدیک بررسی کنید</li>
+    <li><strong class="text-foreground">کنترل پس از تحویل:</strong> پس از تحویل، نمونه‌برداری تصادفی و تست</li>
+  </ul>
+  <p>
+    ما در HubSourcing کنترل کیفیت را در هر مرحله برای خریداران انجام می‌دهیم. برای راهنمای کامل پیدا کردن تولیدکننده، <a href="/sourcing/find-manufacturer-for-export/" class="font-semibold text-secondary hover:underline">راهنمای پیدا کردن تولیدکننده برای صادرات</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">قیمت عمده و تخفیف حجم</h2>
+  <p>
+    قیمت عمده از تولیدکننده معمولاً ۱۰ تا ۳۰ درصد پایین‌تر از قیمت توزیع‌کننده است. علاوه بر این، برای مقادیر بالا، تخفیف حجم دریافت می‌شود. مثلاً اگر MOQ ۵۰۰ کیلوگرم باشد و شما ۵ تن بخواهید، قیمت واحد کاهش می‌یابد. برای دریافت قیمت دقیق، باید استعلام قیمت با مشخصات و مقدار دقیق ارسال کنید. برای راهنمای نوشتن درخواست قیمت، <a href="/sourcing/price-inquiry-iranian-manufacturer/" class="font-semibold text-secondary hover:underline">راهنمای استعلام قیمت از تولیدکننده ایرانی</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول</h2>
+
+  <h3 class="text-lg font-bold text-foreground">MOQ معمول چقدر است؟</h3>
+  <p>
+    بسته به نوع محصول متفاوت است. برای محصولات کشاورزی ۵۰۰ کیلوگرم، برای محصولات صنعتی یک کامیون (۲۰ تن). در دایرکتوری HubSourcing، MOQ هر تولیدکننده ذکر شده است.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا می‌توانم کمتر از MOQ خرید کنم؟</h3>
+  <p>
+    معمولاً خیر. اما در مواردی، اگر محصول در انبار موجود باشد، امکان خرید کمتر از MOQ وجود دارد. ما می‌توانیم با تولیدکننده مذاکره کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">Lead Time معمول چقدر است؟</h3>
+  <p>
+    برای محصول موجود: ۲-۵ روز. برای محصول که باید تولید شود: ۲-۸ هفته. در قرارداد باید دقیق ذکر شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه کنترل کیفیت انجام دهم؟</h3>
+  <p>
+    تست نمونه قبل از سفارش، کنترل قبل از بارگیری، و تست پس از تحویل. ما در HubSourcing این مراحل را برای شما انجام می‌دهیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">تخفیف حجم چقدر است؟</h3>
+  <p>
+    بسته به نوع محصول و مقدار، ۵ تا ۲۰ درصد تخفیف برای مقادیر بالا رایج است. برای دریافت تخفیف، مقدار دقیق را در استعلام قیمت ذکر کنید.
+  </p>
+</ArticleLayout>

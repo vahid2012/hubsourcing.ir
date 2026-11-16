@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { SITE } from '../data/site';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  h1: string;
+  crumbs: Crumb[];
+  jsonld?: object;
+  featuredImage?: string;
+  featuredImageAlt?: string;
+  articleDate?: string;
+  articleAuthor?: string;
+  relatedLinks?: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  canonical,
+  h1,
+  crumbs,
+  jsonld,
+  featuredImage,
+  featuredImageAlt,
+  articleDate,
+  articleAuthor,
+  relatedLinks,
+} = Astro.props;
+---
+
+<Layout title={title} description={description} canonical={canonical} jsonld={jsonld}>
+  <Breadcrumbs crumbs={crumbs} />
+
+  <article class="py-8 lg:py-12">
+    <div class="container mx-auto px-4 lg:px-6">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="text-2xl font-bold text-primary lg:text-4xl text-balance">{h1}</h1>
+
+        {(articleDate || articleAuthor) && (
+          <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            {articleAuthor && <span>نوشته: <strong class="text-foreground">{articleAuthor}</strong></span>}
+            {articleDate && <span>•</span>}
+            {articleDate && <span>{articleDate}</span>}
+          </div>
+        )}
+
+        {featuredImage && (
+          <figure class="mt-8 overflow-hidden rounded-xl shadow-md">
+            <img src={featuredImage} alt={featuredImageAlt || h1} class="w-full object-cover" loading="eager" width="940" height="650" />
+          </figure>
+        )}
+
+        <div class="prose-fa mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground lg:text-base">
+          <slot />
+        </div>
+
+        {relatedLinks && relatedLinks.length > 0 && (
+          <div class="mt-12 rounded-xl border border-border bg-muted/30 p-6">
+            <h2 class="mb-4 text-lg font-bold text-primary">صفحات مرتبط</h2>
+            <ul class="space-y-2">
+              {relatedLinks.map((link) => (
+                <li>
+                  <a href={link.href} class="text-sm font-semibold text-secondary transition-colors hover:text-secondary/80">→ {link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="mt-12 rounded-xl bg-primary p-6 text-center text-primary-foreground">
+          <h2 class="mb-2 text-lg font-bold">برای شروع خرید یا همکاری تماس بگیرید</h2>
+          <p class="mb-4 text-sm text-primary-foreground/80">سریع‌ترین راه: پیام واتساپ به شماره {SITE.whatsapp}</p>
+          <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-105">
+            <svg class="h-5 w-5" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+            تماس واتساپ
+          </a>
+        </div>
+
+        <div class="mt-12">
+          <InquiryForm
+            formTitle="فرم درخواست"
+            formDescription="فرم زیر را تکمیل کنید تا درخواست شما بررسی شود."
+            buttonLabel="ارسال درخواست"
+          />
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

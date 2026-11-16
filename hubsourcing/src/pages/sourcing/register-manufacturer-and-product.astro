@@ -1,0 +1,122 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'ثبت نام تولیدکننده و ثبت محصول برای فروش عمده | HubSourcing';
+const description = 'راهنمای ثبت نام تولیدکننده در سایت منبع‌یابی و ثبت محصول برای فروش عمده و صادرات. مراحل ساخت پروفایل، افزودن محصول و جذب خریدار.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'ثبت نام تولیدکننده و ثبت محصول برای فروش عمده',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-10-28',
+  image: 'https://images.pexels.com/photos/7178310/pexels-photo-7178310.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/sourcing/register-manufacturer-and-product/"
+  h1="ثبت نام تولیدکننده و ثبت محصول برای فروش عمده"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'منبع‌یابی', href: '/sourcing/' }, { label: 'ثبت نام تولیدکننده و ثبت محصول' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/7178310/pexels-photo-7178310.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="ثبت نام تولیدکننده در سایت منبع‌یابی و ثبت محصول برای فروش عمده و صادرات"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'پلتفرم ارتباط تولیدکننده و خریدار', href: '/sourcing/manufacturer-buyer-platform/' },
+    { label: 'دایرکتوری تولیدکنندگان ایرانی', href: '/sourcing/iranian-manufacturers-directory/' },
+    { label: 'فهرست همه موضوعات منبع‌یابی', href: '/sourcing/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    ثبت نام تولیدکننده در سایت منبع‌یابی HubSourcing و ثبت محصول برای فروش عمده، اولین قدم برای دسترسی به خریداران داخلی و خارجی است. به‌عنوان کسی که این پلتفرم را مدیریت می‌کنم، در این صفحه مراحل کامل ثبت‌نام، ساخت پروفایل و افزودن محصول را توضیح می‌دهم. اگر تولیدکننده هستید و می‌خواهید محصولاتتان را به خریداران برسانید، این راهنما دقیقاً برای شماست.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">ثبت نام تولیدکننده در سایت منبع‌یابی</h2>
+  <p>
+    ثبت نام تولیدکننده در سایت منبع‌یابی HubSourcing کاملاً رایگان است. فرآیند ثبت شامل دو بخش است: اول، ثبت اطلاعات کارخانه یا کارگاه تولیدی. دوم، ثبت محصولات. برای شروع، از طریق واتساپ با ما تماس بگیرید و اطلاعاتی شامل نام کارخانه، آدرس، نوع محصول و ظرفیت تولید را ارسال کنید. ما پس از بررسی و تأیید، پروفایل شما را در <a href="/sourcing/iranian-manufacturers-directory/" class="font-semibold text-secondary hover:underline">دایرکتوری تولیدکنندگان ایرانی</a> ایجاد می‌کنیم. برای راهنمای کامل ساخت پروفایل، مقاله <a href="/blog/register-manufacturer-profile-guide/" class="font-semibold text-secondary hover:underline">راهنمای ثبت پروفایل تولیدکننده</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">ثبت محصول برای فروش عمده</h2>
+  <p>
+    پس از ثبت پروفایل، مرحله بعد ثبت محصول برای فروش عمده است. برای هر محصول اطلاعات زیر را وارد می‌کنیم:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>نام محصول و مدل/رقم دقیق</li>
+    <li>درجه کیفیت و استاندارد</li>
+    <li>حداقل سفارش (MOQ) — مهم‌ترین اطلاعات برای خریدار</li>
+    <li>ظرفیت تولید ماهانه</li>
+    <li>زمان تولید و تحویل (lead time)</li>
+    <li>گواهی‌نامه‌های کیفیت</li>
+    <li>عکس‌های محصول و کارخانه</li>
+    <li>قیمت تخمینی یا آمادگی برای استعلام قیمت</li>
+  </ul>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/6937714/pexels-photo-6937714.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="ثبت محصول تولیدکننده در پلتفرم برای فروش عمده و صادرات" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">کارخانه تولیدی — ثبت محصول و پروفایل برای دسترسی خریداران</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">پروفایل تولیدکننده برای صادرات</h2>
+  <p>
+    پروفایل تولیدکننده برای صادرات باید اطلاعاتی فراتر از پروفایل عادی داشته باشد. خریداران خارجی به چند مورد خاص توجه می‌کنند:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">تجربه صادراتی:</strong> آیا قبلاً به کدام کشورها صادرات داشته‌اید؟</li>
+    <li><strong class="text-foreground">گواهی‌نامه‌ها:</strong> گواهی بهداشت، ISO، حلال، تست افلاتوکسین (در صورت applicable)</li>
+    <li><strong class="text-foreground">بسته‌بندی صادراتی:</strong> توانایی بسته‌بندی مناسب حمل صادراتی</li>
+    <li><strong class="text-foreground">گواهی مبدا:</strong> توانایی صدور Certificate of Origin</li>
+    <li><strong class="text-foreground">زمان تحویل:</strong> ظرفیت تناژ ماهانه و زمان تولید</li>
+  </ul>
+  <p>
+    اگر تجربه صادرات ندارید، مشکلی نیست — ما در <a href="/sourcing/export-import-broker/" class="font-semibold text-secondary hover:underline">واسطه‌گری صادرات</a> کمک می‌کنیم تا اولین صادرات را انجام دهید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">فرآیند ثبت و تأیید</h2>
+  <p>
+    فرآیند ثبت و تأیید شامل این مراحل است: اول، تولیدکننده اطلاعات را از طریق واتساپ ارسال می‌کند. دوم، ما تماس می‌گیریم و صحت اطلاعات را بررسی می‌کنیم. سوم، در صورت امکان از کارخانه بازدید می‌کنیم. چهارم، پروفایل و محصولات در دایرکتوری ثبت می‌شود. کل فرآیند معمولاً ۳ تا ۷ روز طول می‌کشد. پس از ثبت، پروفایل در <a href="/sourcing/manufacturer-buyer-platform/" class="font-semibold text-secondary hover:underline">پلتفرم ارتباط تولیدکننده و خریدار</a> قرار می‌گیرد و خریداران می‌توانند شما را پیدا کنند.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">نکات کلیدی برای جذب خریدار</h2>
+  <p>
+    برای اینکه پروفایل شما خریداران را جذب کند، به این نکات توجه کنید:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>عکس‌های باکیفیت از محصول و کارخانه — حداقل ۳ عکس برای هر محصول</li>
+    <li>MOQ واقع‌بینانه — نه خیلی بالا (خریداران کوچک عبور می‌کنند) نه خیلی پایین</li>
+    <li>پاسخ سریع به درخواست‌ها — خریداران به تولیدکننده‌ای که سریع پاسخ می‌دهد اعتماد می‌کنند</li>
+    <li>گواهی‌نامه‌ها را حتماً ذکر و عکس آنها را آپلود کنید</li>
+    <li>هر ۳ ماه پروفایل را به‌روزرسانی کنید — عکس‌های جدید، قیمت به‌روز، ظرفیت جدید</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول</h2>
+
+  <h3 class="text-lg font-bold text-foreground">ثبت‌نام رایگان است؟</h3>
+  <p>
+    بله، ثبت‌نام و ثبت محصول کاملاً رایگان است. در صورت معامله، کمیسیون توافقی دریافت می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چقدر طول می‌کشد تا پروفایل تأیید شود؟</h3>
+  <p>
+    معمولاً ۳ تا ۷ روز کاری. ما تماس می‌گیریم و صحت اطلاعات را بررسی می‌کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا باید کارخانه داشته باشم؟</h3>
+  <p>
+    بله، دایرکتوری مخصوص تولیدکنندگان است. کارگاه‌های تولیدی (حتی کوچک) نیز قابل ثبت هستند. واسطه‌ها پذیرفته نمی‌شوند.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه محصول اضافه کنم؟</h3>
+  <p>
+    از طریق واتساپ اطلاعات محصول جدید را ارسال کنید. ما آن را به پروفایل شما اضافه می‌کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه پروفایل را به‌روز کنم؟</h3>
+  <p>
+    از طریق واتساپ با ما تماس بگیرید و اطلاعات جدید را ارسال کنید. ما پروفایل را به‌روزرسانی می‌کنیم.
+  </p>
+</ArticleLayout>

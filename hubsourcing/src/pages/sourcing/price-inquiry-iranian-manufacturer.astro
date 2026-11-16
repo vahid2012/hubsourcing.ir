@@ -1,0 +1,133 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'استعلام قیمت از تولیدکننده ایرانی | دریافت قیمت عمده از کارخانه';
+const description = 'راهنمای استعلام قیمت از تولیدکننده ایرانی. نحوه نوشتن RFQ، چه اطلاعاتی باید بگنجانید، و روش مقایسه استعلام‌های صادراتی.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'استعلام قیمت از تولیدکننده ایرانی',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-11-05',
+  image: 'https://images.pexels.com/photos/7688524/pexels-photo-7688524.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/sourcing/price-inquiry-iranian-manufacturer/"
+  h1="استعلام قیمت از تولیدکننده ایرانی"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'منبع‌یابی', href: '/sourcing/' }, { label: 'استعلام قیمت از تولیدکننده ایرانی' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/7688524/pexels-photo-7688524.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="استعلام قیمت از تولیدکننده ایرانی و دریافت قیمت عمده از کارخانه"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'تامین‌کننده عمده کالا در ایران', href: '/sourcing/bulk-supplier-iran/' },
+    { label: 'ارتباط مستقیم با کارخانه ایرانی', href: '/sourcing/direct-factory-contact/' },
+    { label: 'فهرست همه موضوعات منبع‌یابی', href: '/sourcing/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    استعلام قیمت از تولیدکننده ایرانی، مهارتی است که هر خریدار عمده و صادرکننده باید داشته باشد. به‌عنوان کسی که روزانه استعلام‌های متعدد با کارخانه‌ها انجام می‌دهم، می‌دانم که تفاوت بین یک استعلام خوب و یک استعلام بد، می‌تواند تفاوت بین قیمت واقعی و قیمت بالای غیرضروری باشد. در این صفحه، نحوه نوشتن RFQ، چه اطلاعاتی باید بگنجانید، و روش مقایسه استعلام‌های صادراتی را توضیح می‌دهم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">دریافت قیمت عمده از کارخانه</h2>
+  <p>
+    دریافت قیمت عمده از کارخانه با دریافت قیمت از توزیع‌کننده متفاوت است. کارخانه برای قیمت دادن نیاز به اطلاعات دقیق دارد — نوع محصول، مشخصات فنی، مقدار و زمان تحویل. اگر درخواست کلی بدهید (مثلاً «قیمت پسته چقدر است؟»)، کارخانه نمی‌تواند قیمت دقیق بدهد و یا قیمت تخمینی بالایی می‌گوید یا اصلاً پاسخ نمی‌دهد. یک استعلام دقیق و حرفه‌ای، احترام کارخانه را جلب می‌کند و قیمت واقعی دریافت می‌کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">نحوه نوشتن RFQ</h2>
+  <p>
+    RFQ یا Request for Quotation، درخواست رسمی قیمت است. یک RFQ خوب شامل این بخش‌هاست:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">معرفی خریدار:</strong> نام شرکت یا فرد، فعالیت و کشور (در صورت خارجی بودن)</li>
+    <li><strong class="text-foreground">نام محصول:</strong> نام دقیق محصول و مدل/رقم</li>
+    <li><strong class="text-foreground">مشخصات فنی:</strong> کیفیت، درجه، سایز، استاندارد</li>
+    <li><strong class="text-foreground">مقدار:</strong> مقدار کل سفارش و تناژ ماهانه</li>
+    <li><strong class="text-foreground">زمان تحویل:</strong> زمان مورد نظر تحویل اولین بار</li>
+    <li><strong class="text-foreground">شرایط حمل:</strong> Incoterm مورد نظر (EXW، FOB، CIF و...)</li>
+    <li><strong class="text-foreground">بسته‌بندی:</strong> نوع بسته‌بندی مورد نظر</li>
+    <li><strong class="text-foreground">پرداخت:</strong> روش پرداخت پیشنهادی</li>
+    <li><strong class="text-foreground">سایر نیازمندی‌ها:</strong> گواهی‌نامه‌های لازم، تست کیفیت و...</li>
+  </ul>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/7680696/pexels-photo-7680696.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="محاسبه و مقایسه استعلام قیمت از تولیدکننده ایرانی" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">محاسبه و مقایسه استعلام‌ها — دریافت قیمت واقعی کارخانه</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">استعلام قیمت صادراتی</h2>
+  <p>
+    استعلام قیمت صادراتی با استعلام داخلی تفاوت دارد. در استعلام صادراتی، باید موارد زیر را مشخص کنید:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>کشور مقصد و گمرک ورودی</li>
+    <li>Incoterm صادراتی (FOB، CIF، DDP)</li>
+    <li>گواهی‌نامه‌های مورد نیاز کشور مقصد</li>
+    <li>نوع ارز و نرخ تبدیل (در صورت پرداخت ارزی)</li>
+    <li>بسته‌بندی صادراتی</li>
+    <li>گواهی مبدا (Certificate of Origin)</li>
+  </ul>
+  <p>
+    ما در نوشتن استعلام صادراتی و ارتباط با کارخانه کمک می‌کنیم. برای ارتباط مستقیم با کارخانه، <a href="/sourcing/direct-factory-contact/" class="font-semibold text-secondary hover:underline">راهنمای ارتباط مستقیم با کارخانه ایرانی</a> را ببینید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">مقایسه استعلام‌ها</h2>
+  <p>
+    وقتی از ۳ تا ۵ کارخانه استعلام گرفتید، باید قیمت‌ها را مقایسه کنید. اما مقایسه فقط قیمت نیست — باید این موارد را هم در نظر بگیرید:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">قیمت واحد:</strong> پایین‌ترین قیمت همیشه بهترین نیست — کیفیت را مقایسه کنید</li>
+    <li><strong class="text-foreground">کیفیت:</strong> نمونه هر کارخانه را تست و مقایسه کنید</li>
+    <li><strong class="text-foreground">زمان تحویل:</strong> کارخانه‌ای که قیمت پایین اما زمان تحویل طولانی دارد، ممکن است مناسب نباشد</li>
+    <li><strong class="text-foreground">MOQ:</strong> اگر MOQ یک کارخانه بالاتر از نیاز شماست، قیمت آن قابل‌مقایسه نیست</li>
+    <li><strong class="text-foreground">شرایط پرداخت:</strong> کارخانه‌ای که پیش‌پرداخت کامل می‌خواهد، ریسک بالاتری دارد</li>
+    <li><strong class="text-foreground">گواهی‌نامه‌ها:</strong> کارخانه‌ای که گواهی‌نامه‌های لازم را دارد، ارزش بالاتری دارد</li>
+    <li><strong class="text-foreground">تجربه صادراتی:</strong> کارخانه‌ای که قبلاً صادرات داشته، در فرآیند صادراتی راحت‌تر است</li>
+  </ul>
+  <p>
+    ما در HubSourcing استعلام‌ها را از چند کارخانه جمع‌آوری و مقایسه می‌کنیم و به خریدار پیشنهاد می‌دهیم. برای پیدا کردن کارخانه مناسب، <a href="/sourcing/bulk-supplier-iran/" class="font-semibold text-secondary hover:underline">راهنمای تامین‌کننده عمده کالا</a> را ببینید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خطاهای رایج در استعلام قیمت</h2>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">استعلام کلی بدون مشخصات:</strong> «قیمت پسته چقدر است؟» — کارخانه نمی‌تواند پاسخ دقیق بدهد</li>
+    <li><strong class="text-foreground">عدم ذکر مقدار:</strong> بدون مقدار، کارخانه نمی‌تواند تخفیف حجم را محاسبه کند</li>
+    <li><strong class="text-foreground">عدم ذکر Incoterm:</strong> قیمت FOB با CIF متفاوت است — باید مشخص کنید</li>
+    <li><strong class="text-foreground">مقایسه فقط قیمت:</strong> بدون در نظر گرفتن کیفیت، زمان تحویل و شرایط پرداخت</li>
+    <li><strong class="text-foreground">استعلام از یک کارخانه:</strong> همیشه از ۳ تا ۵ کارخانه استعلام بگیرید</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول</h2>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه استعلام قیمت بگیرم؟</h3>
+  <p>
+    از طریق واتساپ با ما تماس بگیرید. ما RFQ را برای شما نوشته و به ۳-۵ کارخانه ارسال می‌کنیم و قیمت‌ها را جمع‌آوری و مقایسه می‌کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چقدر طول می‌کشد تا قیمت دریافت کنم؟</h3>
+  <p>
+    معمولاً ۲ تا ۵ روز کاری. برخی کارخانه‌ها سریع پاسخ می‌دهند، برخی نیاز به محاسبه زمان تولید دارند.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا قیمت کارخانه پایین‌تر از توزیع‌کننده است؟</h3>
+  <p>
+    بله، معمولاً ۱۰ تا ۳۰ درصد پایین‌تر، چون لایه واسطه حذف می‌شود. برای مقادیر بالا، تخفیف حجم نیز دریافت می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه استعلام‌ها را مقایسه کنم؟</h3>
+  <p>
+    فقط قیمت را مقایسه نکنید — کیفیت، زمان تحویل، MOQ، شرایط پرداخت و گواهی‌نامه‌ها را هم در نظر بگیرید. ما در مقایسه کمک می‌کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا استعلام صادراتی متفاوت است؟</h3>
+  <p>
+    بله. استعلام صادراتی باید شامل کشور مقصد، Incoterm، گواهی‌نامه‌های لازم و بسته‌بندی صادراتی باشد. ما در نوشتن استعلام صادراتی کمک می‌کنیم.
+  </p>
+</ArticleLayout>

@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* HubSourcing brand: #1a365d deep navy, #dd6b20 amber-orange */
+    --background: 0 0% 100%;
+    --foreground: 215 40% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 40% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 40% 18%;
+    --primary: 215 54% 23%;
+    --primary-foreground: 40 93% 96%;
+    --secondary: 28 76% 49%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 28 76% 49%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 215 54% 23%;
+    --chart-1: 215 54% 23%;
+    --chart-2: 28 76% 49%;
+    --chart-3: 160 60% 40%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 340 60% 55%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-vazir;
+    font-family: 'Vazirmatn', system-ui, sans-serif;
+    font-feature-settings: "ss01";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-vazir font-bold;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .prose-fa p {
+    line-height: 1.85;
+  }
+  .prose-fa h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .prose-fa h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+}

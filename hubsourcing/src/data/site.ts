@@ -1,0 +1,105 @@
+export const SITE = {
+  name: 'HubSourcing',
+  url: 'https://hubsourcing.ir',
+  sameAs: ['https://instagram.com/Iran.sourcing.hub'],
+  email: 'sanat.abr@gmail.com',
+  telephone: '+989143403431',
+  office: '+984433465524',
+  owner: 'وحید قلی پور',
+  ownerRole: 'عضو اتاق بازرگانی ارومیه، استان آذربایجان غربی',
+  address: 'ایران، استان آذربایجان غربی، ارومیه، خیابان آزادگان، خیابان تیلا',
+  hours: 'شنبه تا چهارشنبه ۹ تا ۱۷، پنجشنبه ۹ تا ۱۳',
+  whatsapp: '09143403431',
+  whatsappUrl: 'https://wa.me/989143403431',
+  instagram: '@Iran.sourcing.hub',
+  instagramUrl: 'https://instagram.com/Iran.sourcing.hub',
+  officePhone: '04433465524',
+  mobilePhone: '09143403431',
+};
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export const NAV_LINKS: NavItem[] = [
+  { label: 'خانه', href: '/' },
+  { label: 'خریداران', href: '/buyers/' },
+  { label: 'منبع‌یابی', href: '/sourcing/' },
+  { label: 'بلاگ', href: '/blog/' },
+  { label: 'درباره ما', href: '/about/' },
+  { label: 'تماس', href: '/contact/' },
+];
+
+export interface BuyerItem {
+  slug: string;
+  title: string;
+  h1: string;
+  shortDesc: string;
+  icon: string;
+  href: string;
+}
+
+export const BUYERS: BuyerItem[] = [
+  { slug: 'apple', title: 'خریدار سیب', h1: 'خریدار سیب هستیم', shortDesc: 'خرید عمده سیب قرمز و زرد از باغات آذربایجان غربی', icon: 'Apple', href: '/buyers/apple/' },
+  { slug: 'pistachio', title: 'خریدار پسته', h1: 'خریدار پسته هستیم', shortDesc: 'خرید عمده پسته اکبری و احمدآقایی برای صادرات', icon: 'Leaf', href: '/buyers/pistachio/' },
+  { slug: 'denbalan', title: 'خریدار دنبالان', h1: 'خریدار دنبالان هستیم', shortDesc: 'خرید عمده دنبالان با قیمت توافقی از تولیدکنندگان', icon: 'Sprout', href: '/buyers/denbalan/' },
+  { slug: 'iron-ingot', title: 'خریدار شمش آهن', h1: 'خریدار شمش آهن هستیم', shortDesc: 'خرید شمش فولادی ۱۲۰، ۱۲۵ و ۱۵۰ از کارخانه', icon: 'Factory', href: '/buyers/iron-ingot/' },
+  { slug: 'tobacco-waste', title: 'خریدار خاک توتون و ضایعات توتون', h1: 'خریدار خاک توتون و ضایعات توتون هستیم', shortDesc: 'خرید ضایعات توتون با رعایت الزامات قانونی HS 2401.30', icon: 'AlertTriangle', href: '/buyers/tobacco-waste/' },
+  { slug: 'saffron', title: 'خریدار زعفران', h1: 'خریدار زعفران هستیم', shortDesc: 'خرید عمده زعفران نگین و سرگل مستقیم از کشاورز', icon: 'Flower2', href: '/buyers/saffron/' },
+  { slug: 'handicrafts', title: 'خریدار صنایع دستی', h1: 'خریدار صنایع دستی هستیم', shortDesc: 'خرید عمده صنایع دستی ایرانی شامل پته کرمان و میناکاری', icon: 'Palette', href: '/buyers/handicrafts/' },
+  { slug: 'stone', title: 'خریدار سنگ ساختمانی', h1: 'خریدار سنگ هستیم', shortDesc: 'خرید کوپ و لاشه سنگ تزئینی مستقیم از معدن', icon: 'Mountain', href: '/buyers/stone/' },
+  { slug: 'dried-fruits', title: 'خریدار خشکبار', h1: 'خریدار خشکبار هستیم', shortDesc: 'خرید عمده خشکبار و مغزها شامل پسته، بادام و گردو', icon: 'Cherry', href: '/buyers/dried-fruits/' },
+  { slug: 'dates', title: 'خریدار خرما', h1: 'خریدار خرما هستیم', shortDesc: 'خرید عمده خرما مضافتی و پیارم برای صادرات', icon: 'CircleDot', href: '/buyers/dates/' },
+  { slug: 'grease', title: 'خریدار گریس صنعتی', h1: 'خریدار گریس هستیم', shortDesc: 'خرید عمده گریس لیتیوم و کلسیم صنعتی', icon: 'Droplets', href: '/buyers/grease/' },
+  { slug: 'dried-fruit', title: 'خریدار میوه خشک', h1: 'خریدار میوه خشک هستیم', shortDesc: 'خرید عمده میوه خشک صادراتی شامل سیب خشک و هلو خشک', icon: 'Sun', href: '/buyers/dried-fruit/' },
+];
+
+export interface SourcingItem {
+  slug: string;
+  title: string;
+  h1: string;
+  shortDesc: string;
+  icon: string;
+  href: string;
+}
+
+export const SOURCING: SourcingItem[] = [
+  { slug: 'iranian-manufacturers-directory', title: 'دایرکتوری تولیدکنندگان ایرانی', h1: 'دایرکتوری تولیدکنندگان ایرانی', shortDesc: 'فهرست جامع تولیدکنندگان ایرانی برای ارتباط مستقیم و صادرات', icon: 'BookOpen', href: '/sourcing/iranian-manufacturers-directory/' },
+  { slug: 'find-manufacturer-for-export', title: 'پیدا کردن تولیدکننده برای صادرات', h1: 'پیدا کردن تولیدکننده برای صادرات', shortDesc: 'راهنمای گام‌به‌گام پیدا کردن تولیدکننده مناسب برای صادرات', icon: 'Search', href: '/sourcing/find-manufacturer-for-export/' },
+  { slug: 'manufacturer-buyer-platform', title: 'پلتفرم ارتباط تولیدکننده و خریدار', h1: 'پلتفرم ارتباط تولیدکننده و خریدار', shortDesc: 'پلتفرم B2B ایران برای ارتباط مستقیم تولیدکننده و خریدار', icon: 'Network', href: '/sourcing/manufacturer-buyer-platform/' },
+  { slug: 'register-manufacturer-and-product', title: 'ثبت نام تولیدکننده و ثبت محصول', h1: 'ثبت نام تولیدکننده و ثبت محصول برای فروش عمده', shortDesc: 'ثبت پروفایل تولیدکننده و محصول برای فروش عمده و صادرات', icon: 'FilePlus', href: '/sourcing/register-manufacturer-and-product/' },
+  { slug: 'find-supplier-for-import', title: 'پیدا کردن تامین‌کننده برای واردات', h1: 'پیدا کردن تامین کننده برای واردات', shortDesc: 'منبع‌یابی کالا از ایران بدون واسطه با بررسی Incoterms', icon: 'Ship', href: '/sourcing/find-supplier-for-import/' },
+  { slug: 'direct-factory-contact', title: 'ارتباط مستقیم با کارخانه ایرانی', h1: 'ارتباط مستقیم با کارخانه ایرانی', shortDesc: 'تماس مستقیم با تولیدکننده ایرانی و حذف واسطه در تجارت', icon: 'PhoneCall', href: '/sourcing/direct-factory-contact/' },
+  { slug: 'bulk-supplier-iran', title: 'تامین‌کننده عمده کالا در ایران', h1: 'تامین کننده عمده کالا در ایران', shortDesc: 'پیدا کردن تولیدکننده برای عمده‌فروشی با MOQ و کنترل کیفیت', icon: 'Package', href: '/sourcing/bulk-supplier-iran/' },
+  { slug: 'export-import-broker', title: 'سایت واسطه صادرات و واردات', h1: 'سایت واسطه صادرات و واردات', shortDesc: 'کارگزار صادرات و واردات با مدل کمیسیون و حفظ حقوق طرفین', icon: 'Handshake', href: '/sourcing/export-import-broker/' },
+  { slug: 'find-foreign-buyer-iraq', title: 'پیدا کردن خریدار خارجی', h1: 'پیدا کردن خریدار خارجی برای تولیدکننده', shortDesc: 'جذب خریدار عراقی و پیدا کردن تولیدکننده برای صادرات به عراق', icon: 'Globe', href: '/sourcing/find-foreign-buyer-iraq/' },
+  { slug: 'sourcing-for-online-shops', title: 'منبع‌یابی برای فروشگاه‌های اینترنتی', h1: 'منبع‌یابی برای فروشگاه‌های اینترنتی', shortDesc: 'تامین کالا برای فروشگاه اینترنتی و عمده‌فروشی آنلاین', icon: 'ShoppingCart', href: '/sourcing/sourcing-for-online-shops/' },
+  { slug: 'industrial-suppliers-iran', title: 'تامین‌کنندگان صنعتی ایران', h1: 'پلتفرم تامین کنندگان صنعتی ایران', shortDesc: 'منبع‌یابی قطعات صنعتی و تامین‌کنندگان صنعتی ایران', icon: 'Settings', href: '/sourcing/industrial-suppliers-iran/' },
+  { slug: 'price-inquiry-iranian-manufacturer', title: 'استعلام قیمت از تولیدکننده', h1: 'استعلام قیمت از تولیدکننده ایرانی', shortDesc: 'دریافت قیمت عمده از کارخانه و مقایسه استعلام‌های صادراتی', icon: 'Calculator', href: '/sourcing/price-inquiry-iranian-manufacturer/' },
+];
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  h1: string;
+  shortDesc: string;
+  datePublished: string;
+  dateDisplay: string;
+  href: string;
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  { slug: 'find-manufacturer-for-export-checklist', title: 'چک‌لیست پیدا کردن تولیدکننده برای صادرات', h1: 'چک‌لیست کامل پیدا کردن تولیدکننده برای صادرات', shortDesc: 'چک‌لیست گام‌به‌گام برای پیدا کردن تولیدکننده قابل‌اعتماد برای صادرات', datePublished: '2025-10-15', dateDisplay: '۱۵ مهر ۱۴۰۴', href: '/blog/find-manufacturer-for-export-checklist/' },
+  { slug: 'register-manufacturer-profile-guide', title: 'راهنمای ثبت پروفایل تولیدکننده', h1: 'راهنمای ثبت پروفایل تولیدکننده در پلتفرم منبع‌یابی', shortDesc: 'آموزش کامل ثبت‌نام تولیدکننده و ثبت محصول برای فروش عمده و صادرات', datePublished: '2025-10-20', dateDisplay: '۲۰ مهر ۱۴۰۴', href: '/blog/register-manufacturer-profile-guide/' },
+];
+
+export const ORG_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'HubSourcing',
+  url: 'https://hubsourcing.ir',
+  sameAs: ['https://instagram.com/Iran.sourcing.hub'],
+  email: 'sanat.abr@gmail.com',
+  telephone: '+989143403431',
+};

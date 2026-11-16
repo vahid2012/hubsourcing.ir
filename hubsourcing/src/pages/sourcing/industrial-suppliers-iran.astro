@@ -1,0 +1,125 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'پلتفرم تامین کنندگان صنعتی ایران | منبع یابی قطعات صنعتی';
+const description = 'پلتفرم تامین‌کنندگان صنعتی ایران. منبع‌یابی قطعات صنعتی، مشخصات فنی، RFQ و پیدا کردن تامین‌کننده صنعتی در ایران.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'پلتفرم تامین کنندگان صنعتی ایران',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-11-04',
+  image: 'https://images.pexels.com/photos/36522041/pexels-photo-36522041.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/sourcing/industrial-suppliers-iran/"
+  h1="پلتفرم تامین کنندگان صنعتی ایران"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'منبع‌یابی', href: '/sourcing/' }, { label: 'پلتفرم تامین‌کنندگان صنعتی ایران' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/36522041/pexels-photo-36522041.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="پلتفرم تامین‌کنندگان صنعتی ایران و منبع‌یابی قطعات صنعتی"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'استعلام قیمت از تولیدکننده ایرانی', href: '/sourcing/price-inquiry-iranian-manufacturer/' },
+    { label: 'ارتباط مستقیم با کارخانه ایرانی', href: '/sourcing/direct-factory-contact/' },
+    { label: 'فهرست همه موضوعات منبع‌یابی', href: '/sourcing/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    پلتفرم تامین‌کنندگان صنعتی ایران HubSourcing، فهرستی تخصصی از کارخانه‌ها و تامین‌کنندگان قطعات و مواد صنعتی است. به‌عنوان کسی که در منبع‌یابی صنعتی از آذربایجان غربی فعال هستم، می‌دانم که پیدا کردن تامین‌کننده قطعات صنعتی با مشخصات فنی دقیق، چالش بزرگی برای خریداران صنعتی است. در این صفحه، دسته‌بندی تامین‌کنندگان صنعتی، روش RFQ و نکات منبع‌یابی قطعات صنعتی را توضیح می‌دهم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">تامین کنندگان صنعتی ایران</h2>
+  <p>
+    تامین‌کنندگان صنعتی ایران شامل کارخانه‌ها و تولیدکنندگانی هستند که مواد اولیه، قطعات و محصولات صنعتی تولید می‌کنند. این گروه با تولیدکنندگان مصرفی متفاوت است — محصول صنعتی معمولاً نیازمند مشخصات فنی دقیق، استانداردهای خاص و تست‌های تخصصی است. ما با شبکه‌ای از تامین‌کنندگان صنعتی در اصفهان، تهران، تبریز و یزد در ارتباط هستیم. برای جستجوی تامین‌کننده، <a href="/sourcing/iranian-manufacturers-directory/" class="font-semibold text-secondary hover:underline">دایرکتوری تولیدکنندگان ایرانی</a> را ببینید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">دسته‌بندی تامین‌کنندگان صنعتی</h2>
+  <p>
+    تامین‌کنندگان صنعتی در پلتفرم HubSourcing در این دسته‌ها قرار می‌گیرند:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">فولاد و فلزات:</strong> شمش آهن، میلگرد، ورق فولادی، آلومینیوم، مس</li>
+    <li><strong class="text-foreground">روانکار و گریس:</strong> گریس لیتیوم، کلسیم، روغن صنعتی</li>
+    <li><strong class="text-foreground">سنگ و مصالح:</strong> سنگ ساختمانی، تزئینی، مصالح صنعتی</li>
+    <li><strong class="text-foreground">قطعات ماشینی:</strong> قطعات CNC، ریخته‌گری، آهنگری</li>
+    <li><strong class="text-foreground">شیمیایی:</strong> مواد شیمیایی صنعتی، رنگ، رزین</li>
+    <li><strong class="text-foreground">پلیمر و پلاستیک:</strong> قطعات پلاستیکی، لوله، ورق پلیمری</li>
+    <li><strong class="text-foreground">برق و الکترونیک:</strong> قطعات برقی، موتور، کنترل‌پنل</li>
+  </ul>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/36003992/pexels-photo-36003992.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="قطعات صنعتی و میلگرد فولادی برای منبع‌یابی قطعات صنعتی در ایران" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">قطعات فلزی صنعتی — منبع‌یابی با مشخصات فنی دقیق</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">مشخصات فنی در منبع‌یابی صنعتی</h2>
+  <p>
+    در منبع‌یابی قطعات صنعتی، مشخصات فنی حیاتی است. برخلاف محصولات مصرفی که کیفیت کلی مهم است، در قطعات صنعتی هر میلیمتر و هر درجه حرارت اهمیت دارد. ما در فرآیند منبع‌یابی صنعتی، این مشخصات را با تامین‌کننده تأیید می‌کنیم:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">ابعاد و تلرانس:</strong> ابعاد دقیق و تلرانس مجاز</li>
+    <li><strong class="text-foreground">جنس ماده:</strong> نوع آلیاژ، گرید و استاندارد ماده</li>
+    <li><strong class="text-foreground">استاندارد:</strong> استاندارد ملی، ISO، DIN یا ASTM</li>
+    <li><strong class="text-foreground">تست مکانیکی:</strong> تست کشش، سختی، خستگی</li>
+    <li><strong class="text-foreground">تست سطح:</strong> کیفیت سطح، پوشش، رنگ</li>
+    <li><strong class="text-foreground">گواهی کیفیت:</strong> Certificate of Conformity با هر بار</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">RFQ (درخواست قیمت) صنعتی</h2>
+  <p>
+    RFQ یا Request for Quotation، درخواست رسمی قیمت از تامین‌کننده است. در حوزه صنعتی، RFQ باید شامل مشخصات فنی کامل باشد. ما در نوشتن RFQ صنعتی کمک می‌کنیم. یک RFQ صنعتی شامل:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li>نام قطعه و شماره فنی (در صورت وجود)</li>
+    <li>مشخصات ابعادی و تلرانس</li>
+    <li>جنس ماده و گرید</li>
+    <li>استاندارد مورد نظر</li>
+    <li>مقدار سفارش و تناژ ماهانه</li>
+    <li>زمان تحویل مورد نظر</li>
+    <li>شرایط بسته‌بندی و حمل</li>
+    <li>نوع پرداخت</li>
+  </ul>
+  <p>
+    برای راهنمای کامل نوشتن RFQ و مقایسه استعلام‌ها، <a href="/sourcing/price-inquiry-iranian-manufacturer/" class="font-semibold text-secondary hover:underline">راهنمای استعلام قیمت از تولیدکننده ایرانی</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">پیدا کردن تامین‌کننده صنعتی</h2>
+  <p>
+    برای پیدا کردن تامین‌کننده صنعتی، از طریق واتساپ درخواست خود را ارسال کنید. ما در دایرکتوری جستجو می‌کنیم و ۳ تا ۵ تامین‌کننده مناسب را معرفی می‌کنیم. سپس RFQ را به آن‌ها ارسال می‌کنیم و قیمت‌ها را جمع‌آوری و مقایسه می‌کنیم. برای ارتباط مستقیم با کارخانه، <a href="/sourcing/direct-factory-contact/" class="font-semibold text-secondary hover:underline">راهنمای ارتباط مستقیم با کارخانه ایرانی</a> را ببینید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول</h2>
+
+  <h3 class="text-lg font-bold text-foreground">کدام قطعات صنعتی را پوشش می‌دهید؟</h3>
+  <p>
+    فولاد، فلزات، گریس، سنگ، قطعات ماشینی، مواد شیمیایی، پلیمر و قطعات برقی. اگر قطعه خاصی نیاز دارید، از طریق واتساپ اطلاع دهید.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا RFQ صنعتی را برای من نوشته می‌کنید؟</h3>
+  <p>
+    بله. ما RFQ را با مشخصات فنی کامل نوشته و به تامین‌کنندگان مناسب ارسال می‌کنیم.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">چگونه کیفیت قطعه صنعتی را کنترل کنید؟</h3>
+  <p>
+    تست ابعادی، تست مکانیکی، بررسی گواهی کیفیت و در صورت نیاز تست آزمایشگاهی. هر بار گواهی کیفیت با بار ارسال می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">حداقل سفارش صنعتی چقدر است؟</h3>
+  <p>
+    بسته به نوع قطعه متفاوت است. برای قطعات ماشینی معمولاً حداقل ۱۰۰ عدد، برای مواد فلزی حداقل یک کامیون.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا می‌توانید قطعه با طرح خاص تولید کنید؟</h3>
+  <p>
+    بله، ما با کارگاه‌های CNC و ریخته‌گری در ارتباط هستیم که قطعات سفارشی طبق نقشه شما تولید می‌کنند.
+  </p>
+</ArticleLayout>

@@ -1,0 +1,42 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: `https://hubsourcing.ir${c.href}` } : {}),
+  })),
+};
+---
+
+<nav aria-label="مسیر راهنما" class="border-b border-border bg-muted/30">
+  <div class="container mx-auto px-4 py-3 lg:px-6">
+    <ol class="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
+      {crumbs.map((crumb, i) => (
+        <li class="flex items-center gap-1">
+          {i > 0 && <span class="text-muted-foreground/40">/</span>}
+          {crumb.href ? (
+            <a href={crumb.href} class="transition-colors hover:text-secondary">{crumb.label}</a>
+          ) : (
+            <span class="font-medium text-foreground">{crumb.label}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonld)} />

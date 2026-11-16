@@ -1,0 +1,105 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'خریدار گریس هستیم | خرید عمده گریس صنعتی لیتیوم و کلسیم';
+const description = 'خریدار گریس صنعتی هستیم. خرید عمده گریس لیتیوم، کلسیم و روانکار از تولیدکننده برای مصرف صنعتی و صادرات.';
+
+const articleJsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'خریدار گریس هستیم',
+  author: { '@type': 'Person', name: 'وحید قلی پور' },
+  datePublished: '2025-10-25',
+  image: 'https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg',
+};
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  canonical="/buyers/grease/"
+  h1="خریدار گریس هستیم"
+  crumbs={[{ label: 'خانه', href: '/' }, { label: 'خریداران', href: '/buyers/' }, { label: 'خریدار گریس' }]}
+  jsonld={articleJsonld}
+  featuredImage="https://images.pexels.com/photos/14637831/pexels-photo-14637831.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+  featuredImageAlt="خریدار گریس صنعتی لیتیوم و کلسیم برای خرید عمده از تولیدکننده"
+  articleAuthor={SITE.owner}
+  relatedLinks={[
+    { label: 'خریدار شمش آهن', href: '/buyers/iron-ingot/' },
+    { label: 'خریدار سنگ ساختمانی', href: '/buyers/stone/' },
+    { label: 'فهرست همه خریداران', href: '/buyers/' },
+    { label: 'تماس با HubSourcing', href: '/contact/' },
+  ]}
+>
+  <p>
+    ما به‌عنوان خریدار گریس صنعتی، انواع گریس لیتیوم، کلسیم و روانکار را مستقیم از تولیدکنندگان و کارخانه‌های روانکار ایرانی خریداری می‌کنیم. گریس صنعتی، ماده مصرفی حیاتی برای کارخانه‌ها، معادن و خطوط تولید است و خرید عمده آن با قیمت کارخانه، هزینه مصرف صنعتی را به‌طور قابل‌توجهی کاهش می‌دهد. ما با حذف واسطه‌های متعدد، گریس باکیفیت را مستقیم از تولیدکننده به مصرف‌کننده نهایی می‌رسانیم.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خرید عمده گریس و روانکار</h2>
+  <p>
+    خرید عمده گریس و روانکار یکی از حوزه‌های صنعتی HubSourcing است. ما با شبکه‌ای از تولیدکنندگان گریس و روانکار در تهران، اصفهان و تبریز در ارتباط هستیم. خرید عمده به معنای خرید حداقل یک پالت (معمولاً ۴۸ تا ۶۰ بشکه یا گالن) است. برای مصرف‌کنندگان بزرگ، خرید با مقدار بالاتر (کامیون کامل) تخفیف حجم به همراه دارد. برای نکات خرید عمده از تولیدکننده، <a href="/sourcing/bulk-supplier-iran/" class="font-semibold text-secondary hover:underline">راهنمای تامین‌کننده عمده کالا</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">خرید گریس لیتیوم و کلسیم</h2>
+  <p>
+    دو نوع اصلی گریس که خرید می‌کنیم:
+  </p>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">گریس لیتیوم:</strong> پرکاربردترین نوع گریس صنعتی، مقاوم در برابر آب و دما، مناسب برای یاتاقان‌ها و قطعات متحرک. در NLGI 2 و NLGI 3 موجود است.</li>
+    <li><strong class="text-foreground">گریس کلسیم:</strong> مقاوم در برابر آب، مناسب برای کاربردهای مرطوب و دمای پایین. بیشتر برای ماشین‌آلات کشاورزی و دریایی.</li>
+    <li><strong class="text-foreground">گریس سدیم:</strong> مقاوم در برابر دمای بالا، مناسب برای یاتاقان‌های پرسرعت.</li>
+    <li><strong class="text-foreground">گریس پلی‌اوره:</strong> گریس صنعتی پیشرفته، مقاوم در دمای بسیار بالا، برای کاربردهای خاص صنعتی.</li>
+  </ul>
+
+  <figure class="not-prose my-8 overflow-hidden rounded-xl shadow-md">
+    <img src="https://images.pexels.com/photos/4116171/pexels-photo-4116171.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="گریس صنعتی و روانکار در کارگاه برای خرید عمده گریس لیتیوم و کلسیم" class="w-full object-cover" loading="lazy" width="940" height="650" />
+    <figcaption class="mt-2 text-center text-xs text-muted-foreground">گریس و روانکار صنعتی — خرید مستقیم از تولیدکننده</figcaption>
+  </figure>
+
+  <h2 class="text-xl font-bold text-primary">خرید گریس برای مصرف صنعتی</h2>
+  <p>
+    خرید گریس برای مصرف صنعتی نیازمند شناخت دقیق نیاز مصرف‌کننده است. هر کارخانه یا خط تولید، گریس با مشخصات خاصی نیاز دارد — درجه NLGI، روانه پایه (معدنی یا سنتتیک)، درجه دمایی و درجه EP (فشار بالا). ما بر اساس نیاز مصرف‌کننده، گریس مناسب را از تولیدکننده تهیه می‌کنیم. برای ارتباط مستقیم با کارخانه، <a href="/sourcing/direct-factory-contact/" class="font-semibold text-secondary hover:underline">راهنمای ارتباط مستقیم با کارخانه ایرانی</a> را مطالعه کنید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">مشخصات خرید گریس</h2>
+  <ul class="list-disc space-y-2 ps-5">
+    <li><strong class="text-foreground">نوع گریس:</strong> لیتیوم، کلسیم، سدیم، پلی‌اوره</li>
+    <li><strong class="text-foreground">درجه NLGI:</strong> ۰۰، ۰، ۱، ۲، ۳ (۲ پرکاربردترین)</li>
+    <li><strong class="text-foreground">بسته‌بندی:</strong> بشکه ۱۸ کیلو، گالن ۶ کیلو، تااب ۹۰۰ گرم، یا فله</li>
+    <li><strong class="text-foreground">حداقل خرید:</strong> یک پالت (۴۸-۶۰ واحد)</li>
+    <li><strong class="text-foreground">کیفیت:</strong> با گواهی کیفیت تولیدکننده و مطابق استاندارد</li>
+  </ul>
+
+  <h2 class="text-xl font-bold text-primary">قیمت گریس و عوامل مؤثر</h2>
+  <p>
+    قیمت گریس بسته به نوع (لیتیوم، کلسیم، پلی‌اوره)، درجه NLGI، روانه پایه، بسته‌بندی و مقدار خرید متغیر است. گریس پلی‌اوره بالاترین قیمت و گریس کلسیم پایین‌ترین قیمت را دارد. گریس با روانه سنتتیک گران‌تر از گریس با روانه معدنی است. خرید با مقدار بالا (کامیون کامل) تخفیف حجم دارد. ما قیمت را بر اساس نرخ روز تولیدکننده و مذاکره مستقیم تعیین می‌کنیم. برای دریافت قیمت، نوع، درجه و مقدار گریس خود را از طریق واتساپ ارسال کنید. برای راهنمای استعلام قیمت، <a href="/sourcing/price-inquiry-iranian-manufacturer/" class="font-semibold text-secondary hover:underline">راهنمای استعلام قیمت از تولیدکننده ایرانی</a> را ببینید.
+  </p>
+
+  <h2 class="text-xl font-bold text-primary">سوالات متداول خرید گریس</h2>
+
+  <h3 class="text-lg font-bold text-foreground">کدام نوع گریس را می‌خرید؟</h3>
+  <p>
+    لیتیوم، کلسیم، سدیم و پلی‌اوره. لیتیوم پرکاربردترین و پرتقاضاترین نوع است.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">حداقل خرید چقدر است؟</h3>
+  <p>
+    حداقل خرید یک پالت (۴۸-۶۰ واحد). برای خرید با کامیون، تخفیف حجم دریافت می‌شود.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">آیا گریس را برای صادرات می‌خرید؟</h3>
+  <p>
+    در صورت تقاضای صادراتی و داشتن مجوزهای لازم، امکان صادرات گریس وجود دارد. بیشتر خرید ما برای مصرف داخلی است.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">قیمت گریس چقدر است؟</h3>
+  <p>
+    بر اساس نوع، درجه، بسته‌بندی و مقدار متغیر است. برای دریافت قیمت، اطلاعات خود را از طریق واتساپ ارسال کنید.
+  </p>
+
+  <h3 class="text-lg font-bold text-foreground">بسته‌بندی‌های موجود چیست؟</h3>
+  <p>
+    بشکه ۱۸ کیلو، گالن ۶ کیلو، تیوب ۹۰۰ گرم، و فله در بسته‌بندی‌های بزرگ‌تر.
+  </p>
+</ArticleLayout>
