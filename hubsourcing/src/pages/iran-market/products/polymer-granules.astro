@@ -1,0 +1,212 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید و فروش عمده گرانول پلاستیک و مواد اولیه پلیمری | HubSourcing';
+const description = 'درخواست خرید و فروش عمده گرانول پلاستیک، مواد پلیمری نو و بازیافتی، پلی‌اتیلن، پلی‌پروپیلن و مواد اولیه تولید محصولات پلاستیکی در ایران.';
+
+const products = [
+  {
+    name: 'گرانول پلی‌اتیلن (PE)',
+    description: 'مواد اولیه مورد استفاده در تولید فیلم، کیسه، لوله و انواع محصولات پلاستیکی.',
+  },
+  {
+    name: 'گرانول پلی‌پروپیلن (PP)',
+    description: 'مناسب برای تولید قطعات تزریقی، الیاف، بسته‌بندی و محصولات صنعتی.',
+  },
+  {
+    name: 'گرانول پلی‌استایرن (PS)',
+    description: 'ماده اولیه مورد استفاده در برخی محصولات تزریقی، بسته‌بندی و قطعات پلاستیکی.',
+  },
+  {
+    name: 'گرانول PET',
+    description: 'مورد استفاده در زنجیره تولید بسته‌بندی و محصولات مرتبط با پلی‌اتیلن ترفتالات.',
+  },
+  {
+    name: 'گرانول بازیافتی',
+    description: 'مواد پلیمری بازیافتی با گریدها و کیفیت‌های مختلف، متناسب با کاربرد تولیدکننده.',
+  },
+];
+
+const requirements = [
+  'نوع پلیمر و گرید مورد نیاز',
+  'مواد نو یا بازیافتی بودن محصول',
+  'میزان سفارش به کیلوگرم یا تن',
+  'مشخصات فنی و کاربرد نهایی',
+  'شهر محل تحویل و شرایط حمل',
+  'نمونه، برگه آنالیز یا مشخصات کیفی مورد انتظار',
+];
+
+const faqs = [
+  {
+    q: 'آیا امکان تأمین گرانول پلاستیک به‌صورت عمده وجود دارد؟',
+    a: 'در HubSourcing درخواست خرید عمده ثبت و برای بررسی امکان تأمین به شبکه تأمین‌کنندگان ارجاع می‌شود. موجودی و ظرفیت عرضه باید برای هر سفارش تأیید شود.',
+  },
+  {
+    q: 'آیا گرانول نو و بازیافتی هر دو قابل درخواست هستند؟',
+    a: 'بله. در درخواست باید مشخص شود مواد اولیه نو، بازیافتی یا ترکیبی مورد نیاز است. نوع مواد و کاربرد نهایی در انتخاب تأمین‌کننده اهمیت دارد.',
+  },
+  {
+    q: 'برای استعلام قیمت چه اطلاعاتی لازم است؟',
+    a: 'نوع پلیمر، گرید، مقدار سفارش، مشخصات فنی، شهر مقصد و شرایط تحویل را اعلام کنید تا امکان بررسی پیشنهاد تأمین فراهم شود.',
+  },
+  {
+    q: 'آیا قبل از خرید می‌توان مشخصات فنی را بررسی کرد؟',
+    a: 'خریدار می‌تواند برگه آنالیز، مشخصات فنی و در صورت توافق نمونه محصول را از فروشنده درخواست کند. تطبیق مشخصات باید پیش از نهایی‌کردن معامله انجام شود.',
+  },
+];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'گرانول پلاستیک و مواد اولیه پلیمری',
+  description,
+  category: 'Plastic raw materials',
+  brand: {
+    '@type': 'Brand',
+    name: 'HubSourcing',
+  },
+  url: 'https://hubsourcing.ir/iran-market/products/polymer-granules/',
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Layout title={title} description={description} canonical="https://hubsourcing.ir/iran-market/products/polymer-granules/" jsonld={[jsonld, faqJsonLd]}>
+  <main class="mx-auto max-w-6xl px-4 py-8 md:py-12">
+    <Breadcrumbs crumbs={[
+      { label: 'خانه', href: '/' },
+      { label: 'بازار داخلی ایران', href: '/iran-market/' },
+      { label: 'محصولات', href: '/iran-market/products/' },
+      { label: 'گرانول پلاستیک' },
+    ]} />
+
+    <section class="mt-8 rounded-3xl bg-slate-900 px-6 py-10 text-white md:px-12 md:py-14">
+      <span class="text-sm font-semibold text-emerald-300">بازار عمده مواد اولیه صنعتی</span>
+      <h1 class="mt-4 text-3xl font-extrabold leading-relaxed md:text-5xl">
+        خرید و فروش عمده گرانول پلاستیک و مواد اولیه پلیمری
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-8 text-slate-200">
+        ارتباط میان خریداران عمده و تأمین‌کنندگان گرانول پلی‌اتیلن، پلی‌پروپیلن،
+        PET، پلی‌استایرن و مواد پلیمری بازیافتی در بازار ایران.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای خرید عمده گرانول پلاستیک درخواست استعلام دارم.')}`}
+          class="rounded-xl bg-emerald-500 px-6 py-3 font-bold text-white hover:bg-emerald-600">
+          درخواست خرید عمده
+        </a>
+        <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای عرضه و فروش عمده گرانول پلاستیک می‌خواهم همکاری کنم.')}`}
+          class="rounded-xl border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">
+          معرفی محصول برای فروش
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-slate-900">انواع گرانول و مواد پلیمری قابل درخواست</h2>
+      <p class="mt-3 leading-8 text-slate-600">
+        انتخاب مواد پلیمری به نوع دستگاه، فرآیند تولید، کاربرد محصول نهایی و مشخصات فنی مورد نیاز بستگی دارد.
+      </p>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        {products.map((product) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900">{product.name}</h3>
+            <p class="mt-3 leading-7 text-slate-600">{product.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-2xl bg-slate-50 p-6 md:p-8">
+      <h2 class="text-2xl font-bold text-slate-900">خریداران عمده گرانول پلاستیک چه کسانی هستند؟</h2>
+      <ul class="mt-5 grid gap-3 text-slate-700 md:grid-cols-2">
+        <li>• کارخانه‌های تولید محصولات پلاستیکی</li>
+        <li>• تولیدکنندگان لوله و اتصالات پلیمری</li>
+        <li>• تولیدکنندگان ظروف و قطعات تزریقی</li>
+        <li>• صنایع بسته‌بندی و تولید فیلم پلاستیکی</li>
+        <li>• تولیدکنندگان محصولات پلیمری ساختمانی</li>
+        <li>• واحدهای بازیافت و فرآوری پلاستیک</li>
+      </ul>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-slate-900">اطلاعات لازم برای استعلام خرید</h2>
+      <p class="mt-3 leading-8 text-slate-600">
+        برای اینکه درخواست شما به تأمین‌کننده مناسب ارجاع شود، اطلاعات زیر را آماده کنید:
+      </p>
+      <ul class="mt-5 space-y-3">
+        {requirements.map((item) => (
+          <li class="flex gap-3 rounded-xl border border-slate-200 p-4">
+            <span class="font-bold text-emerald-600">✓</span>
+            <span class="text-slate-700">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-slate-900">فرآیند همکاری با HubSourcing</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-4">
+        {[
+          ['۱', 'ثبت درخواست', 'اعلام نوع مواد، مقدار و مشخصات مورد نیاز.'],
+          ['۲', 'بررسی تأمین', 'بررسی درخواست و امکان معرفی عرضه‌کننده.'],
+          ['۳', 'دریافت پیشنهاد', 'بررسی قیمت، مشخصات و شرایط تحویل.'],
+          ['۴', 'هماهنگی معامله', 'ارتباط خریدار و فروشنده برای ادامه مذاکره.'],
+        ].map(([number, heading, body]) => (
+          <div class="rounded-2xl border border-slate-200 p-5">
+            <span class="text-2xl font-extrabold text-emerald-600">{number}</span>
+            <h3 class="mt-3 font-bold text-slate-900">{heading}</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-600">{body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-slate-900">سؤالات متداول خرید گرانول پلاستیک</h2>
+      <div class="mt-5 space-y-4">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-200 p-5">
+            <summary class="cursor-pointer font-bold text-slate-900">{faq.q}</summary>
+            <p class="mt-4 leading-8 text-slate-600">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-emerald-50 p-7 text-center md:p-10">
+      <h2 class="text-2xl font-extrabold text-slate-900">درخواست خرید یا فروش عمده گرانول پلاستیک</h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-8 text-slate-700">
+        نوع مواد، مقدار سفارش و شهر مقصد را ارسال کنید تا امکان تأمین یا معرفی خریدار بررسی شود.
+      </p>
+      <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای خرید یا فروش عمده گرانول پلاستیک در HubSourcing درخواست دارم.')}`}
+        class="mt-6 inline-flex rounded-xl bg-emerald-600 px-7 py-3 font-bold text-white hover:bg-emerald-700">
+        ثبت درخواست در واتساپ
+      </a>
+    </section>
+
+    <section class="mt-12 border-t border-slate-200 pt-8">
+      <h2 class="text-xl font-bold text-slate-900">محصولات مرتبط در بازار داخلی ایران</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a class="rounded-lg bg-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-200" href="/iran-market/products/">مشاهده همه محصولات</a>
+        <a class="rounded-lg bg-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-200" href="/iran-market/">بازار داخلی ایران</a>
+        <a class="rounded-lg bg-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-200" href="/sourcing/">خدمات منبع‌یابی</a>
+        <a class="rounded-lg bg-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-200" href="/contact/">تماس با ما</a>
+      </div>
+    </section>
+  </main>
+</Layout>
