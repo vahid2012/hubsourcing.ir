@@ -1,3 +1,4 @@
+
 export const SITE = {
   name: 'HubSourcing',
   url: 'https://hubsourcing.ir',
@@ -9,7 +10,7 @@ export const SITE = {
   ownerRole: 'عضو اتاق بازرگانی ارومیه، استان آذربایجان غربی',
   address: 'ایران، استان آذربایجان غربی، ارومیه، خیابان آزادگان، خیابان تیلا',
   hours: 'شنبه تا چهارشنبه ۹ تا ۱۷، پنجشنبه ۹ تا ۱۳',
-  whatsapp: '09143403431',
+  whatsapp: 'https://wa.me/989143403431',
   whatsappUrl: 'https://wa.me/989143403431',
   instagram: '@Iran.sourcing.hub',
   instagramUrl: 'https://instagram.com/Iran.sourcing.hub',
@@ -22,13 +23,39 @@ export interface NavItem {
   href: string;
 }
 
+export interface NavGroup {
+  label: string;
+  href: string;
+  children: NavItem[];
+}
+
+export const IRAN_MARKET_LINKS: NavItem[] = [
+  { label: 'همه محصولات بازار ایران', href: '/iran-market/' },
+  { label: 'قرص فیتو اصل', href: '/iran-market/products/phyto-original/' },
+  { label: 'محصولات بایوکسین ترکیه', href: '/iran-market/products/bioxin-products/' },
+  { label: 'پشم گوسفندی', href: '/iran-market/products/sheep-wool/' },
+  { label: 'سیب خشک', href: '/iran-market/products/dried-apples/' },
+  { label: 'پی‌سی‌پیت گلخانه‌ای', href: '/iran-market/products/pc-peat/' },
+  { label: 'کوکوپیت', href: '/iran-market/products/cocopeat/' },
+  { label: 'ضایعات توتون', href: '/iran-market/products/tobacco-waste/' },
+];
+
 export const NAV_LINKS: NavItem[] = [
   { label: 'خانه', href: '/' },
   { label: 'خریداران', href: '/buyers/' },
   { label: 'منبع‌یابی', href: '/sourcing/' },
+  { label: 'بازار داخلی ایران', href: '/iran-market/' },
   { label: 'بلاگ', href: '/blog/' },
   { label: 'درباره ما', href: '/about/' },
   { label: 'تماس', href: '/contact/' },
+];
+
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    label: 'بازار داخلی ایران',
+    href: '/iran-market/',
+    children: IRAN_MARKET_LINKS,
+  },
 ];
 
 export interface BuyerItem {
