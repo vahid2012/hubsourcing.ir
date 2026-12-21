@@ -1,0 +1,204 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید شامپو بیوکسین اصل ترکیه | تأمین عمده محصولات Bioxcin';
+const description = 'استعلام قیمت و تأمین عمده شامپو بیوکسین اصل ترکیه؛ بررسی انواع شامپو، محصولات مراقبت مو، اصالت کالا و شرایط خرید عمده در ایران.';
+const canonical = '/iran-market/products/bioxin-products/';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `https://hubsourcing.ir${canonical}`,
+  inLanguage: 'fa-IR',
+  about: {
+    '@type': 'Brand',
+    name: 'Bioxcin'
+  }
+};
+
+const faqs = [
+  {
+    q: 'بیوکسین چیست؟',
+    a: 'Bioxcin برند محصولات مراقبت مو متعلق به بازار ترکیه است که محصولاتی مانند شامپو و محصولات مراقبتی مو عرضه می‌کند.'
+  },
+  {
+    q: 'آیا شامپو بیوکسین اصل ساخت ترکیه است؟',
+    a: 'محصولات این برند با بازار ترکیه شناخته می‌شوند. برای هر محموله باید کشور سازنده و اطلاعات تولیدکننده روی بسته‌بندی همان محصول بررسی شود.'
+  },
+  {
+    q: 'کدام مدل شامپو بیوکسین برای خرید عمده مناسب است؟',
+    a: 'انتخاب مدل به نوع محصول، ترکیبات، نیاز مشتری و تقاضای بازار بستگی دارد. مدل‌های مختلف باید جداگانه بررسی شوند.'
+  },
+  {
+    q: 'قیمت شامپو بیوکسین چگونه تعیین می‌شود؟',
+    a: 'قیمت به مدل، حجم بسته‌بندی، تعداد سفارش، هزینه تأمین، حمل و شرایط قانونی واردات بستگی دارد.'
+  },
+  {
+    q: 'آیا امکان تأمین عمده محصولات بیوکسین وجود دارد؟',
+    a: 'درخواست تأمین عمده قابل بررسی است. امکان تأمین، اصالت و مجوزهای لازم برای عرضه در ایران باید پیش از معامله تأیید شوند.'
+  },
+  {
+    q: 'چگونه سفارش عمده محصولات بیوکسین ثبت کنیم؟',
+    a: 'مدل محصول، تعداد موردنیاز، شهر مقصد و تصویر نمونه موردنظر را از طریق واتساپ ارسال کنید.'
+  }
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} jsonld={jsonld}>
+  <Breadcrumbs crumbs={[
+    { label: 'خانه', href: '/' },
+    { label: 'بازار داخلی ایران', href: '/iran-market/' },
+    { label: 'محصولات', href: '/iran-market/' },
+    { label: 'محصولات بیوکسین' }
+  ]} />
+
+  <section class="bg-gradient-to-br from-primary to-primary/85 py-16 text-primary-foreground lg:py-20">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <span class="rounded-full bg-secondary/20 px-4 py-2 text-sm font-semibold text-secondary">
+        تأمین محصولات مراقبت مو ترکیه
+      </span>
+      <h1 class="mt-6 text-3xl font-extrabold leading-relaxed lg:text-5xl">
+        خرید شامپو بیوکسین اصل ترکیه و تأمین عمده محصولات Bioxcin
+      </h1>
+      <p class="mt-6 max-w-3xl text-base leading-9 text-white/80 lg:text-lg">
+        شامپو بیوکسین یکی از نام‌های شناخته‌شده در بازار محصولات مراقبت مو است. اگر فروشگاه آرایشی و بهداشتی، داروخانه یا شبکه توزیع دارید، می‌توانید درخواست خود را برای تأمین عمده شامپو و سایر محصولات این برند در HubSourcing ثبت کنید.
+      </p>
+      <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای تأمین عمده محصولات Bioxcin ترکیه درخواست قیمت دارم.')}`}
+        target="_blank" rel="noopener noreferrer"
+        class="mt-8 inline-flex rounded-lg bg-secondary px-7 py-3 font-bold text-secondary-foreground">
+        استعلام قیمت محصولات بیوکسین
+      </a>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">معرفی برند بیوکسین (Bioxcin)</h2>
+      <p class="mt-5 leading-9 text-muted-foreground">
+        Bioxcin نام برندی در حوزه محصولات مراقبت از مو است که در بازار ترکیه شناخته می‌شود. محصولات این برند شامل انواع شامپو و محصولات مراقبتی با فرمولاسیون‌های متفاوت است. هنگام خرید، انتخاب محصول باید بر اساس مدل دقیق، ترکیبات و اطلاعات درج‌شده توسط سازنده انجام شود.
+      </p>
+      <p class="mt-4 leading-9 text-muted-foreground">
+        تقاضا برای محصولات مراقبت مو در ایران از سوی فروشگاه‌های آرایشی، فروشگاه‌های اینترنتی و مراکز عرضه محصولات بهداشتی ایجاد می‌شود. برای فعالیت عمده‌فروشی، بررسی قیمت تمام‌شده، اصالت کالا و امکان عرضه قانونی اهمیت بیشتری از صرفاً پایین بودن قیمت خرید دارد.
+      </p>
+
+      <div class="mt-8 rounded-xl border border-border bg-muted/30 p-6">
+        <h3 class="font-bold text-primary">محصولاتی که می‌توانید استعلام کنید</h3>
+        <ul class="mt-4 list-inside list-disc space-y-3 text-sm leading-8 text-muted-foreground">
+          <li>شامپوهای مختلف Bioxcin</li>
+          <li>شامپوهای مخصوص موهای خشک و آسیب‌دیده، در صورت عرضه در سبد رسمی برند</li>
+          <li>محصولات مراقبت از پوست سر</li>
+          <li>محصولات مکمل مراقبت مو</li>
+          <li>سایر محصولات دارای بسته‌بندی و مشخصات رسمی Bioxcin</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-muted/30 py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">راهنمای انتخاب شامپو بیوکسین</h2>
+      <p class="mt-5 leading-9 text-muted-foreground">
+        محصولات مختلف این برند ممکن است برای نیازهای متفاوت مراقبت مو طراحی شده باشند. پیش از ثبت سفارش عمده، مدل دقیق شامپو و نوع موی مصرف‌کننده هدف را مشخص کنید. از نسبت دادن خواص درمانی قطعی به محصولات آرایشی و بهداشتی بدون شواهد معتبر خودداری کنید.
+      </p>
+
+      <div class="mt-7 grid gap-5 sm:grid-cols-2">
+        {[
+          ['مدل و ترکیبات', 'نام دقیق محصول و ترکیبات درج‌شده روی بسته‌بندی را بررسی کنید.'],
+          ['حجم و بسته‌بندی', 'حجم هر بطری، تعداد در کارتن و سلامت بسته‌بندی را مشخص کنید.'],
+          ['اصالت و مبدأ', 'اطلاعات تولیدکننده، شماره سری ساخت و کشور سازنده را بررسی کنید.'],
+          ['تاریخ انقضا', 'تاریخ تولید، انقضا و شرایط نگهداری محموله را کنترل کنید.']
+        ].map((item) => (
+          <div class="rounded-xl border border-border bg-card p-6">
+            <h3 class="font-bold text-foreground">{item[0]}</h3>
+            <p class="mt-3 text-sm leading-8 text-muted-foreground">{item[1]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">قیمت شامپو بیوکسین و خرید عمده در ایران</h2>
+      <p class="mt-5 leading-9 text-muted-foreground">
+        قیمت محصولات Bioxcin به مدل، حجم، تعداد سفارش، مسیر تأمین، هزینه حمل و شرایط قانونی واردات وابسته است. بنابراین اعلام یک قیمت ثابت برای تمام محصولات این برند دقیق نیست.
+      </p>
+      <p class="mt-4 leading-9 text-muted-foreground">
+        برای خرید عمده بهتر است قیمت هر واحد، تعداد در کارتن، حداقل تعداد سفارش، تاریخ انقضا، هزینه حمل تا شهر مقصد و مدارک عرضه را به‌صورت یکجا دریافت کنید.
+      </p>
+
+      <h2 class="mt-10 text-2xl font-bold text-primary">مراحل درخواست تأمین</h2>
+      <ol class="mt-6 space-y-4">
+        {[
+          'انتخاب مدل و حجم شامپو یا محصول موردنظر',
+          'اعلام تعداد سفارش و شهر مقصد',
+          'بررسی امکان تأمین و مدارک محصول',
+          'دریافت پیشنهاد قیمت و شرایط تحویل',
+          'توافق نهایی درباره سفارش و پرداخت'
+        ].map((step, index) => (
+          <li class="flex items-start gap-4 rounded-lg border border-border p-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{index + 1}</span>
+            <span class="pt-1 leading-7 text-foreground">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-muted/30 py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">محصولات و صفحات مرتبط</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <a href="/iran-market/products/phyto-original/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">خرید قرص فیتو اصل</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">اطلاعات تأمین و استعلام مکمل‌های مراقبت مو.</p>
+        </a>
+        <a href="/iran-market/products/sheep-wool/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">خرید و فروش پشم گوسفندی</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">تأمین پشم خام و شسته‌شده به‌صورت عمده.</p>
+        </a>
+        <a href="/iran-market/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">بازار داخلی ایران</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">مشاهده محصولات و فرصت‌های خرید و فروش داخلی.</p>
+        </a>
+        <a href="/sourcing/bulk-supplier-iran/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">تأمین‌کننده عمده کالا در ایران</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">خدمات منبع‌یابی و ارتباط با تأمین‌کنندگان.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-primary py-14 text-center text-primary-foreground">
+    <div class="container mx-auto max-w-3xl px-4">
+      <h2 class="text-2xl font-bold">درخواست قیمت عمده محصولات Bioxcin</h2>
+      <p class="mt-4 leading-8 text-white/75">
+        مدل محصول، تعداد موردنیاز و شهر تحویل را ارسال کنید تا درخواست شما بررسی شود.
+      </p>
+      <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای خرید عمده محصولات Bioxcin ترکیه درخواست تأمین و قیمت دارم.')}`}
+        target="_blank" rel="noopener noreferrer"
+        class="mt-7 inline-flex rounded-lg bg-secondary px-8 py-3 font-bold text-secondary-foreground">
+        ارسال درخواست در واتساپ
+      </a>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container mx-auto max-w-4xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">سؤالات متداول محصولات بیوکسین</h2>
+      <div class="mt-7 space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-border bg-card p-5">
+            <summary class="cursor-pointer font-bold leading-8 text-foreground">{faq.q}</summary>
+            <p class="mt-4 border-t border-border pt-4 text-sm leading-8 text-muted-foreground">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
