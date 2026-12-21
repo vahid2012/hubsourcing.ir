@@ -1,0 +1,222 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید قرص فیتو اصل | استعلام قیمت و تأمین عمده';
+const description = 'راهنمای خرید و تأمین قرص فیتو اصل؛ بررسی اصالت کالا، بسته‌بندی، مشخصات محصول، شرایط واردات و ارتباط با عرضه‌کنندگان.';
+
+const canonical = '/iran-market/products/phyto-original/';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `https://hubsourcing.ir${canonical}`,
+  inLanguage: 'fa-IR',
+  about: {
+    '@type': 'Product',
+    name: 'Phyto Phytophanere',
+    category: 'مکمل غذایی و مراقبت از مو'
+  }
+};
+
+const faqs = [
+  {
+    q: 'قرص فیتو اصل چیست؟',
+    a: 'فیتوفانر (Phytophanere) یکی از محصولات شناخته‌شده برند فرانسوی Phyto است که به‌عنوان مکمل غذایی مرتبط با مراقبت از مو و ناخن عرضه می‌شود. مشخصات دقیق هر محصول باید از روی بسته‌بندی و اطلاعات رسمی سازنده بررسی شود.'
+  },
+  {
+    q: 'چگونه قرص فیتو اصل را از نمونه تقلبی تشخیص دهیم؟',
+    a: 'بررسی بسته‌بندی، کیفیت چاپ، شماره سری ساخت، تاریخ تولید و انقضا، مشخصات واردکننده و مدارک اصالت کالا اهمیت دارد. ظاهر بسته به‌تنهایی تضمین‌کننده اصالت نیست.'
+  },
+  {
+    q: 'برای خرید عمده قرص فیتو چه اطلاعاتی لازم است؟',
+    a: 'تعداد موردنیاز، نوع و نسخه دقیق محصول، کشور مبدأ، شرایط تحویل، تاریخ انقضای مورد انتظار و مدارک اصالت باید مشخص شوند.'
+  },
+  {
+    q: 'آیا امکان تأمین قرص فیتو برای داروخانه‌ها وجود دارد؟',
+    a: 'درخواست داروخانه‌ها و توزیع‌کنندگان قابل بررسی است؛ اما عرضه تجاری باید مطابق مقررات جاری واردات، ثبت و توزیع مکمل‌ها در ایران انجام شود.'
+  },
+  {
+    q: 'آیا قرص فیتو دارو محسوب می‌شود؟',
+    a: 'این محصول در گروه مکمل‌های غذایی عرضه می‌شود و نباید آن را جایگزین تشخیص یا درمان پزشکی دانست. وضعیت مجاز عرضه آن در ایران باید از مراجع رسمی بررسی شود.'
+  }
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} jsonld={jsonld}>
+  <Breadcrumbs crumbs={[
+    { label: 'خانه', href: '/' },
+    { label: 'بازار داخلی ایران', href: '/iran-market/' },
+    { label: 'محصولات', href: '/iran-market/' },
+    { label: 'قرص فیتو اصل' }
+  ]} />
+
+  <section class="bg-gradient-to-br from-primary to-primary/85 py-14 text-primary-foreground lg:py-20">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <span class="rounded-full bg-secondary/20 px-4 py-2 text-sm font-semibold text-secondary">
+        تأمین محصولات آرایشی و مکمل
+      </span>
+
+      <h1 class="mt-6 text-3xl font-extrabold leading-relaxed lg:text-5xl">
+        خرید قرص فیتو اصل؛ بررسی شرایط تأمین و خرید عمده
+      </h1>
+
+      <p class="mt-6 max-w-3xl text-base leading-9 text-white/80 lg:text-lg">
+        اگر برای داروخانه، فروشگاه محصولات مراقبت مو یا شبکه توزیع خود به دنبال تأمین قرص فیتو اصل هستید، پیش از خرید باید مشخصات محصول، اصالت، مدارک قانونی عرضه و شرایط تأمین را بررسی کنید. HubSourcing امکان ثبت درخواست و پیگیری ارتباط با عرضه‌کنندگان را فراهم می‌کند.
+      </p>
+
+      <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer"
+        class="mt-8 inline-flex rounded-lg bg-secondary px-7 py-3 font-bold text-secondary-foreground">
+        استعلام تأمین قرص فیتو
+      </a>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">قرص فیتو چیست و چه محصولی باید خریداری شود؟</h2>
+
+      <p class="mt-5 leading-9 text-muted-foreground">
+        نام فیتو در بازار محصولات مراقبت مو برای چند محصول مختلف استفاده می‌شود. یکی از محصولات شناخته‌شده این برند، Phytophanere است که در قالب مکمل غذایی عرضه می‌شود. هنگام ثبت سفارش باید نام دقیق محصول، تعداد کپسول، ترکیبات درج‌شده روی بسته‌بندی و نسخه تولیدی مشخص باشد.
+      </p>
+
+      <p class="mt-4 leading-9 text-muted-foreground">
+        استفاده از عنوان عمومی «قرص فیتو» برای سفارش عمده کافی نیست؛ زیرا ممکن است خریدار و فروشنده درباره دو محصول متفاوت صحبت کنند. تصویر بسته‌بندی و مشخصات رسمی سازنده باید مبنای تطبیق سفارش قرار گیرد.
+      </p>
+
+      <div class="mt-8 rounded-xl border border-border bg-muted/30 p-6">
+        <h3 class="font-bold text-primary">اطلاعات لازم برای استعلام</h3>
+        <ul class="mt-4 list-inside list-disc space-y-3 text-sm leading-7 text-muted-foreground">
+          <li>نام دقیق و مدل محصول</li>
+          <li>تعداد بسته و تعداد کپسول در هر بسته</li>
+          <li>کشور سازنده و مشخصات تولیدکننده</li>
+          <li>شماره سری ساخت و تاریخ انقضا</li>
+          <li>مدارک اصالت و مجوزهای عرضه در ایران</li>
+          <li>تعداد سفارش و شهر محل تحویل</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-muted/30 py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">راهنمای بررسی اصالت قرص فیتو اصل</h2>
+
+      <p class="mt-5 leading-9 text-muted-foreground">
+        در بازار مکمل‌ها، صرفاً مشابه بودن جعبه یا درج عبارت Original روی آگهی فروش، دلیل اصالت محصول نیست. برای خرید تجاری باید چند مورد را هم‌زمان بررسی کرد.
+      </p>
+
+      <div class="mt-7 grid gap-5 sm:grid-cols-2">
+        {[
+          ['بسته‌بندی و مشخصات سازنده', 'نام برند، مدل، ترکیبات، اطلاعات تولیدکننده و تطابق آن‌ها با اطلاعات رسمی محصول.'],
+          ['سری ساخت و تاریخ انقضا', 'بررسی شماره بچ، تاریخ تولید و انقضا و سلامت پلمب بسته‌بندی.'],
+          ['مدارک واردات و عرضه', 'بررسی مجوزها، اطلاعات واردکننده و وضعیت قانونی عرضه مکمل در بازار ایران.'],
+          ['شرایط نگهداری و حمل', 'اطمینان از رعایت شرایط نگهداری اعلام‌شده توسط سازنده و جلوگیری از آسیب به بسته‌بندی.']
+        ].map((item) => (
+          <div class="rounded-xl border border-border bg-card p-6">
+            <h3 class="font-bold text-foreground">{item[0]}</h3>
+            <p class="mt-3 text-sm leading-8 text-muted-foreground">{item[1]}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-7 text-sm leading-8 text-muted-foreground">
+        توجه: برای عرضه مکمل در ایران، الزامات قانونی و مجوزهای مرتبط باید از مراجع رسمی سازمان غذا و دارو بررسی شوند. HubSourcing جایگزین مرجع تأیید اصالت یا صادرکننده مجوز نیست.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">چه عواملی بر قیمت قرص فیتو تأثیر می‌گذارند؟</h2>
+
+      <p class="mt-5 leading-9 text-muted-foreground">
+        قیمت خرید قرص فیتو به نسخه محصول، تعداد بسته، کشور مبدأ، مسیر تأمین، هزینه‌های قانونی واردات و توزیع و تاریخ انقضا بستگی دارد. قیمت عمده نیز ممکن است با قیمت خرده‌فروشی تفاوت داشته باشد.
+      </p>
+
+      <p class="mt-4 leading-9 text-muted-foreground">
+        برای مقایسه پیشنهادهای فروشندگان، فقط قیمت هر بسته را در نظر نگیرید. مدارک اصالت، شرایط پرداخت، امکان ارائه فاکتور معتبر، تاریخ انقضا و مسئولیت تأمین‌کننده در برابر مغایرت سفارش نیز اهمیت دارند.
+      </p>
+
+      <h2 class="mt-10 text-2xl font-bold text-primary">فرآیند درخواست تأمین عمده</h2>
+
+      <ol class="mt-6 space-y-4">
+        {[
+          'ارسال نام دقیق محصول و تعداد موردنیاز',
+          'مشخص کردن شهر مقصد و شرایط تحویل',
+          'بررسی امکان تأمین و مدارک عرضه',
+          'دریافت پیشنهاد قیمت و شرایط همکاری',
+          'توافق نهایی خریدار و فروشنده درباره معامله'
+        ].map((step, index) => (
+          <li class="flex items-start gap-4 rounded-lg border border-border p-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{index + 1}</span>
+            <span class="pt-1 leading-7 text-foreground">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-muted/30 py-14">
+    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">محصولات و خدمات مرتبط</h2>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <a href="/iran-market/products/bioxin-products/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">تأمین محصولات Bioxin ترکیه</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">بررسی تأمین شامپو و محصولات مراقبت مو.</p>
+        </a>
+
+        <a href="/iran-market/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">بازار داخلی ایران</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">مشاهده محصولات و خدمات منبع‌یابی عمده.</p>
+        </a>
+
+        <a href="/sourcing/bulk-supplier-iran/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">تأمین‌کننده عمده کالا در ایران</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">آشنایی با خدمات شناسایی منابع تأمین.</p>
+        </a>
+
+        <a href="/sourcing/price-inquiry-iranian-manufacturer/" class="rounded-xl border border-border bg-card p-5 hover:border-secondary">
+          <h3 class="font-bold text-foreground">استعلام قیمت از تأمین‌کننده</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">اطلاعات لازم برای دریافت پیشنهاد قیمت.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-primary py-14 text-center text-primary-foreground">
+    <div class="container mx-auto max-w-3xl px-4">
+      <h2 class="text-2xl font-bold">درخواست تأمین قرص فیتو اصل</h2>
+      <p class="mt-4 leading-8 text-white/75">
+        نام محصول، تعداد بسته و شهر تحویل را ارسال کنید تا امکان بررسی درخواست شما فراهم شود.
+      </p>
+      <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer"
+        class="mt-7 inline-flex rounded-lg bg-secondary px-8 py-3 font-bold text-secondary-foreground">
+        ارسال درخواست در واتساپ
+      </a>
+    </div>
+  </section>
+
+  <section class="py-14">
+    <div class="container mx-auto max-w-4xl px-4 lg:px-6">
+      <h2 class="text-2xl font-bold text-primary">سؤالات متداول خرید قرص فیتو</h2>
+      <div class="mt-7 space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-border bg-card p-5">
+            <summary class="cursor-pointer font-bold leading-8 text-foreground">
+              {faq.q}
+            </summary>
+            <p class="mt-4 border-t border-border pt-4 text-sm leading-8 text-muted-foreground">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
