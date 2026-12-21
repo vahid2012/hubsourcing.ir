@@ -1,0 +1,298 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید عمده ضایعات توتون و خاک توتون | تأمین و فروش در ایران';
+const description =
+  'منبع‌یابی و تأمین عمده ضایعات توتون، خاک توتون و بقایای فرآوری تنباکو برای خریداران صنعتی و متقاضیان واجد شرایط؛ استعلام مشخصات، آنالیز، حجم و شرایط تحویل.';
+
+const whatsappMessage = encodeURIComponent(
+  'سلام، برای خرید یا فروش عمده ضایعات توتون و خاک توتون درخواست بررسی مشخصات، حجم موجود و شرایط همکاری دارم.'
+);
+const whatsappUrl = `${SITE.whatsappUrl}?text=${whatsappMessage}`;
+
+const faqs = [
+  {
+    q: 'ضایعات توتون شامل چه موادی می‌شود؟',
+    a: 'این عنوان می‌تواند شامل بخش‌های جداشده از برگ توتون، ریزدانه‌ها، بقایای فرآوری و مواد جمع‌آوری‌شده در مراحل پاک‌سازی و آماده‌سازی باشد. نوع دقیق محصول باید مشخص شود.',
+  },
+  {
+    q: 'خاک توتون چیست؟',
+    a: 'خاک توتون معمولاً به ذرات ریز و پودرمانند حاصل از خردایش، غربالگری یا فرآوری توتون گفته می‌شود. ترکیب و کیفیت آن به منبع تولید و روش جمع‌آوری بستگی دارد.',
+  },
+  {
+    q: 'برای خرید عمده چه اطلاعاتی لازم است؟',
+    a: 'نوع ضایعات، میزان رطوبت، درصد مواد خارجی، حجم قابل عرضه، محل بارگیری، نوع بسته‌بندی و نتایج آزمایش‌های مرتبط باید مشخص شود.',
+  },
+  {
+    q: 'آیا ضایعات توتون برای مصرف کشاورزی مناسب است؟',
+    a: 'نمی‌توان همه انواع ضایعات توتون را بدون آزمایش برای مصرف کشاورزی مناسب دانست. وجود نیکوتین، بقایای مواد شیمیایی، آلودگی و ویژگی‌های شیمیایی باید بررسی شود و مصرف باید با مقررات مربوط سازگار باشد.',
+  },
+  {
+    q: 'قیمت ضایعات توتون چگونه تعیین می‌شود؟',
+    a: 'قیمت به نوع و خلوص ضایعات، رطوبت، حجم، بسته‌بندی، محل بارگیری و هزینه حمل وابسته است. قیمت قطعی پس از بررسی مشخصات و تأیید موجودی قابل اعلام است.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'ضایعات توتون و خاک توتون',
+  description,
+  category: 'مواد اولیه و ضایعات فرآوری صنعتی',
+  offers: {
+    '@type': 'Offer',
+    url: 'https://hubsourcing.ir/iran-market/products/tobacco-waste/',
+    priceCurrency: 'IRR',
+    description: 'قیمت و شرایط عرضه بر اساس نوع محصول و استعلام از تأمین‌کننده',
+  },
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical="https://hubsourcing.ir/iran-market/products/tobacco-waste/"
+  jsonld={jsonLd}
+>
+  <main class="bg-white text-slate-800">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        crumbs={[
+          { label: 'خانه', href: '/' },
+          { label: 'بازار داخلی ایران', href: '/iran-market/' },
+          { label: 'محصولات', href: '/iran-market/products/' },
+          { label: 'ضایعات توتون و خاک توتون' },
+        ]}
+      />
+
+      <section class="mt-8 grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
+        <div>
+          <span class="inline-flex rounded-full bg-amber-50 px-4 py-2 text-sm font-bold text-amber-800">
+            منبع‌یابی و تأمین مواد اولیه
+          </span>
+
+          <h1 class="mt-5 text-3xl font-black leading-relaxed text-slate-900 md:text-4xl">
+            خرید و فروش عمده ضایعات توتون و خاک توتون
+          </h1>
+
+          <p class="mt-5 text-lg leading-9 text-slate-600">
+            بررسی درخواست خرید و فروش عمده ضایعات توتون، خاک توتون و بقایای
+            فرآوری. امکان پیگیری مشخصات محموله، حجم قابل عرضه، محل بارگیری،
+            بسته‌بندی و شرایط همکاری برای خریداران و تأمین‌کنندگان وجود دارد.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-green-600 px-6 py-4 font-bold text-white transition hover:bg-green-700"
+            >
+              استعلام و ثبت درخواست
+            </a>
+            <a
+              href="#specifications"
+              class="rounded-xl border border-slate-300 px-6 py-4 font-bold text-slate-700 transition hover:bg-slate-50"
+            >
+              مشخصات موردنیاز
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-amber-100 bg-amber-50 p-6">
+          <h2 class="text-xl font-extrabold text-slate-900">اطلاعات محصول</h2>
+          <ul class="mt-5 space-y-4 text-base leading-8 text-slate-700">
+            <li><strong>نام محصول:</strong> ضایعات توتون و خاک توتون</li>
+            <li><strong>شکل عرضه:</strong> ریزدانه، پودر یا ضایعات برگ</li>
+            <li><strong>نوع همکاری:</strong> خرید و فروش عمده</li>
+            <li><strong>خریداران:</strong> واحدهای صنعتی واجد شرایط</li>
+            <li><strong>قیمت:</strong> پس از بررسی مشخصات و حجم</li>
+          </ul>
+          <p class="mt-5 rounded-xl bg-white p-4 text-sm leading-7 text-slate-600">
+            پذیرش سفارش منوط به احراز مشخصات محموله و رعایت مقررات قانونی مربوط است.
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">ضایعات توتون و خاک توتون چیست؟</h2>
+        <div class="mt-5 space-y-4 text-base leading-9 text-slate-700">
+          <p>
+            در مراحل جمع‌آوری، پاک‌سازی، جداسازی، خردایش و فرآوری برگ توتون،
+            ممکن است مواد جانبی و ضایعاتی با اندازه و ترکیب متفاوت ایجاد شود.
+            این مواد می‌توانند شامل ریزدانه‌ها، قطعات برگ و ذرات پودرمانند باشند.
+          </p>
+          <p>
+            خاک توتون نیز معمولاً به بخش ریزتر این مواد گفته می‌شود. از آنجا که
+            شرایط تولید و جمع‌آوری در منابع مختلف متفاوت است، عنوان عمومی
+            «ضایعات توتون» برای تعیین کیفیت یا ارزش اقتصادی یک محموله کافی نیست.
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">انواع قابل بررسی برای تأمین</h2>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۱. ضایعات برگ توتون</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              قطعات و بخش‌های جداشده برگ که در فرآیند پاک‌سازی یا آماده‌سازی
+              جمع‌آوری می‌شوند. میزان ناخالصی و رطوبت باید مشخص باشد.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۲. خاک توتون</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              ذرات ریز و پودرمانند حاصل از فرآوری یا غربالگری. دانه‌بندی،
+              رطوبت و ترکیب آن برای ارزیابی تجاری اهمیت دارد.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۳. ریزدانه‌های فرآوری</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              مواد ریز جداشده در مراحل مختلف فرآوری که باید بر اساس منشأ،
+              ترکیب و میزان مواد خارجی طبقه‌بندی شوند.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۴. بقایای گیاهی توتون</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              بقایای گیاهی جمع‌آوری‌شده از زنجیره تولید یا فرآوری که ارزیابی
+              جداگانه از نظر آلودگی و شرایط نگهداری نیاز دارند.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="specifications" class="mt-14 scroll-mt-24">
+        <h2 class="text-2xl font-extrabold text-slate-900">مشخصات ضروری برای خرید و فروش عمده</h2>
+        <p class="mt-4 text-base leading-9 text-slate-700">
+          برای جلوگیری از اختلاف در معامله، مشخصات زیر باید پیش از توافق
+          تجاری دریافت و ثبت شود.
+        </p>
+
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full min-w-[520px] text-right text-sm sm:text-base">
+            <thead class="bg-slate-100">
+              <tr>
+                <th class="p-4 font-extrabold">مشخصه</th>
+                <th class="p-4 font-extrabold">هدف بررسی</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="p-4 font-bold">منشأ و نوع ضایعات</td>
+                <td class="p-4">تشخیص نوع و یکنواختی محموله</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">میزان رطوبت</td>
+                <td class="p-4">ارزیابی وزن واقعی و شرایط نگهداری</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">درصد مواد خارجی</td>
+                <td class="p-4">بررسی خاک، پلاستیک و سایر ناخالصی‌ها</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">دانه‌بندی</td>
+                <td class="p-4">تعیین اندازه ذرات و یکنواختی</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">نتایج آزمایشگاهی</td>
+                <td class="p-4">بررسی ترکیب شیمیایی و آلاینده‌های احتمالی</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">وزن و بسته‌بندی</td>
+                <td class="p-4">محاسبه هزینه حمل و شرایط تخلیه</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">محل بارگیری</td>
+                <td class="p-4">برآورد هزینه و امکان حمل</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">نکات قانونی و ایمنی معامله</h2>
+        <div class="mt-5 space-y-4 text-base leading-9 text-slate-700">
+          <p>
+            توتون و ضایعات حاصل از آن ممکن است مشمول مقررات خاص مربوط به تولید،
+            نگهداری، حمل، خریدوفروش و مصرف باشند. پیش از هر معامله باید وضعیت
+            قانونی محصول، مجوزهای لازم و صلاحیت خریدار و فروشنده بررسی شود.
+          </p>
+          <p>
+            ضایعات توتون را نباید بدون آزمایش و بررسی مقررات، به‌عنوان کود،
+            خوراک دام، ماده اولیه غذایی یا نهاده کشاورزی معرفی کرد. وجود نیکوتین
+            و سایر ترکیبات می‌تواند محدودیت‌های ایمنی و کاربردی ایجاد کند.
+          </p>
+          <p>
+            در معاملات عمده، نمونه‌برداری، ثبت مشخصات محموله، فاکتور معتبر و
+            تعیین مسئولیت حمل و تحویل اهمیت دارد.
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-14 rounded-3xl bg-slate-900 p-7 text-white md:p-10">
+        <h2 class="text-2xl font-extrabold">درخواست خرید یا فروش عمده ضایعات توتون</h2>
+        <p class="mt-4 text-base leading-9 text-slate-200">
+          اگر تأمین‌کننده یا خریدار عمده هستید، نوع محصول، مقدار موجود یا موردنیاز،
+          شهر محل بارگیری یا تحویل، تصاویر محموله و مشخصات آزمایشگاهی را ارسال کنید.
+          درخواست پس از بررسی اولیه قابل پیگیری خواهد بود.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex rounded-xl bg-green-500 px-7 py-4 font-extrabold text-white transition hover:bg-green-600"
+        >
+          ثبت درخواست در واتساپ
+        </a>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">سؤالات متداول ضایعات توتون</h2>
+        <div class="mt-5 space-y-4">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-slate-200 p-5">
+              <summary class="cursor-pointer list-none font-extrabold leading-8 text-slate-800">
+                <span class="flex items-center justify-between gap-4">
+                  {faq.q}
+                  <span class="text-xl text-green-700">+</span>
+                </span>
+              </summary>
+              <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14 border-t border-slate-200 pt-8">
+        <h2 class="text-xl font-extrabold text-slate-900">سایر محصولات بازار داخلی ایران</h2>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/iran-market/products/pc-peat/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            PC Peat
+          </a>
+          <a href="/iran-market/products/cocopeat/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            کوکوپیت
+          </a>
+          <a href="/iran-market/products/sheep-wool/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            پشم گوسفندی
+          </a>
+          <a href="/iran-market/products/dried-apples/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            سیب خشک
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
