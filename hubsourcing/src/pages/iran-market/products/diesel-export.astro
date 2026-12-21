@@ -1,0 +1,412 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'تأمین گازوئیل صادراتی | منبع‌یابی و همکاری تجاری فرآورده‌های نفتی';
+
+const description =
+  'خدمات منبع‌یابی و بررسی امکان تأمین گازوئیل برای خریداران عمده و صادرکنندگان؛ بررسی مشخصات فنی، حجم سفارش، اسناد، مجوزهای قانونی و شرایط تحویل فرآورده‌های نفتی.';
+
+const buyerMessage =
+  'سلام، برای تأمین گازوئیل با هدف صادرات درخواست بررسی دارم. لطفاً شرایط همکاری را اعلام کنید.';
+
+const supplierMessage =
+  'سلام، تأمین‌کننده یا عرضه‌کننده گازوئیل هستم و برای همکاری تجاری درخواست دارم.';
+
+const buyerUrl = `${SITE.whatsappUrl}?text=${encodeURIComponent(buyerMessage)}`;
+const supplierUrl = `${SITE.whatsappUrl}?text=${encodeURIComponent(supplierMessage)}`;
+
+const specifications = [
+  ['نوع فرآورده', 'گازوئیل مطابق مشخصات فنی و استاندارد مورد توافق'],
+  ['مشخصات کیفی', 'گوگرد، چگالی، عدد ستان، نقطه اشتعال و سایر شاخص‌های فنی'],
+  ['حجم سفارش', 'مقدار مورد نیاز و تناوب خرید یا تحویل'],
+  ['محل تحویل', 'مبدأ، مقصد و شرایط حمل مورد توافق طرفین'],
+  ['مدارک فنی', 'گواهی آنالیز (COA) و اسناد معتبر کیفیت در صورت وجود'],
+  ['شرایط معامله', 'قیمت، شیوه پرداخت، زمان‌بندی و تعهدات قراردادی'],
+];
+
+const process = [
+  ['ثبت درخواست', 'خریدار نوع فرآورده، حجم، مقصد و مشخصات مورد نیاز را اعلام می‌کند.'],
+  ['بررسی امکان تأمین', 'ظرفیت عرضه، مشخصات فنی و اعتبار عرضه‌کننده بررسی می‌شود.'],
+  ['ارزیابی قانونی', 'مجوزهای صادراتی، مقررات گمرکی، محدودیت‌های تجاری و احراز طرفین بررسی می‌شود.'],
+  ['مذاکره و قرارداد', 'در صورت امکان قانونی معامله، شرایط قیمت، تحویل و اسناد در قرارداد مشخص می‌شود.'],
+];
+
+const faqs = [
+  {
+    q: 'آیا HubSourcing امکان منبع‌یابی گازوئیل صادراتی را بررسی می‌کند؟',
+    a: 'بله. درخواست خریداران و اطلاعات عرضه‌کنندگان برای بررسی امکان تأمین و همکاری تجاری دریافت می‌شود. انجام معامله منوط به احراز شرایط قانونی، مجوزها و امکان واقعی عرضه است.',
+  },
+  {
+    q: 'برای استعلام گازوئیل چه اطلاعاتی لازم است؟',
+    a: 'نوع و مشخصات فرآورده، حجم مورد نیاز، مقصد، زمان‌بندی، شرایط تحویل و مدارک مورد انتظار باید اعلام شود.',
+  },
+  {
+    q: 'آیا مشخصات گوگرد و کیفیت گازوئیل قابل انتخاب است؟',
+    a: 'مشخصات کیفی باید در درخواست خریدار تعیین و با عرضه‌کننده تطبیق داده شود. هرگونه ادعای کیفیت باید با اسناد آزمایشگاهی معتبر و گواهی آنالیز پشتیبانی شود.',
+  },
+  {
+    q: 'آیا امکان صادرات گازوئیل به کشورهای مختلف وجود دارد؟',
+    a: 'امکان صادرات به کشور مقصد به قوانین جاری ایران، مقررات کشور مقصد، محدودیت‌های تجاری و تحریمی، مجوزهای لازم و شرایط طرفین بستگی دارد. هیچ مقصدی بدون بررسی حقوقی قابل تأیید نیست.',
+  },
+  {
+    q: 'آیا HubSourcing صادرکننده یا فروشنده مستقیم گازوئیل است؟',
+    a: 'نقش HubSourcing در این صفحه منبع‌یابی، معرفی فرصت همکاری و هماهنگی تجاری است. فروش مستقیم، مالکیت کالا یا مجوز صادرات ادعا نمی‌شود مگر آنکه اسناد معتبر مربوط به آن وجود داشته باشد.',
+  },
+  {
+    q: 'تأمین‌کنندگان برای همکاری چه مدارکی ارائه کنند؟',
+    a: 'اطلاعات هویتی و ثبتی شرکت، مجوزهای فعالیت و صادرات مرتبط، مدارک منشأ و مالکیت قانونی کالا، مشخصات فنی، ظرفیت عرضه و شرایط تحویل باید برای بررسی ارائه شوند.',
+  },
+  {
+    q: 'آیا امکان ثبت سفارش مستمر وجود دارد؟',
+    a: 'درخواست‌های دوره‌ای و مستمر قابل بررسی هستند. استمرار تأمین به ظرفیت واقعی عرضه‌کننده، قرارداد، مجوزها و شرایط بازار بستگی دارد.',
+  },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'منبع‌یابی و بررسی تأمین گازوئیل صادراتی',
+  serviceType: 'Diesel Fuel Sourcing and Trade Coordination',
+  description,
+  url: 'https://hubsourcing.ir/iran-market/products/diesel-export/',
+  provider: {
+    '@type': 'Organization',
+    name: 'HubSourcing',
+    url: 'https://hubsourcing.ir/',
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Iran',
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.a,
+    },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical="https://hubsourcing.ir/iran-market/products/diesel-export/"
+  jsonld={[serviceSchema, faqSchema]}
+>
+  <main class="bg-white text-slate-900">
+
+    <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+      <Breadcrumbs crumbs={[
+        { label: 'خانه', href: '/' },
+        { label: 'بازار داخلی ایران', href: '/iran-market/' },
+        { label: 'محصولات', href: '/iran-market/products/' },
+        { label: 'تأمین گازوئیل صادراتی' },
+      ]} />
+    </div>
+
+    <!-- HERO -->
+    <section class="relative mt-6 overflow-hidden bg-[#101D2E] text-white">
+      <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-orange-500/15 blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-blue-500/15 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div>
+          <span class="inline-flex rounded-full border border-orange-300/30 bg-orange-400/10 px-4 py-2 text-xs font-bold tracking-wider text-orange-200">
+            DIESEL FUEL SOURCING
+          </span>
+
+          <h1 class="mt-6 text-3xl font-black leading-relaxed sm:text-4xl lg:text-5xl">
+            منبع‌یابی و بررسی تأمین
+            <span class="text-orange-400">گازوئیل صادراتی</span>
+          </h1>
+
+          <p class="mt-6 text-base leading-9 text-slate-300">
+            ارتباط تجاری میان خریداران عمده و عرضه‌کنندگان معتبر گازوئیل،
+            با بررسی مشخصات فنی، ظرفیت عرضه، شرایط تحویل و الزامات قانونی
+            صادرات فرآورده‌های نفتی.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={buyerUrl} target="_blank" rel="noopener noreferrer"
+              class="rounded-xl bg-orange-500 px-7 py-4 text-center text-sm font-extrabold text-white transition hover:bg-orange-600">
+              درخواست تأمین گازوئیل
+            </a>
+            <a href={supplierUrl} target="_blank" rel="noopener noreferrer"
+              class="rounded-xl border border-white/25 px-7 py-4 text-center text-sm font-bold text-white transition hover:bg-white/10">
+              معرفی به‌عنوان تأمین‌کننده
+            </a>
+          </div>
+
+          <p class="mt-6 text-xs leading-7 text-slate-400">
+            انجام معامله صرفاً پس از بررسی مجوزها، محدودیت‌های قانونی و اعتبار طرفین امکان‌پذیر است.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <span class="text-3xl">⛽</span>
+            <h2 class="mt-4 font-bold">فرآورده نفتی</h2>
+            <p class="mt-2 text-xs leading-6 text-slate-300">بررسی نوع و مشخصات گازوئیل</p>
+          </div>
+          <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6">
+            <span class="text-3xl">📋</span>
+            <h2 class="mt-4 font-bold">اسناد و مجوزها</h2>
+            <p class="mt-2 text-xs leading-6 text-slate-300">ارزیابی مدارک و الزامات قانونی</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <span class="text-3xl">⚗️</span>
+            <h2 class="mt-4 font-bold">کنترل مشخصات</h2>
+            <p class="mt-2 text-xs leading-6 text-slate-300">بررسی آنالیز و کیفیت محصول</p>
+          </div>
+          <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6">
+            <span class="text-3xl">🤝</span>
+            <h2 class="mt-4 font-bold">هماهنگی تجاری</h2>
+            <p class="mt-2 text-xs leading-6 text-slate-300">ارتباط خریدار و عرضه‌کننده</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-black leading-relaxed text-[#10243D] sm:text-3xl">
+        تأمین گازوئیل برای خریداران عمده و فعالان تجارت فرآورده‌های نفتی
+      </h2>
+
+      <div class="mt-6 space-y-5 text-sm leading-9 text-slate-600 sm:text-base">
+        <p>
+          گازوئیل یکی از فرآورده‌های نفتی مورد استفاده در حمل‌ونقل،
+          ماشین‌آلات صنعتی، تجهیزات عمرانی، نیروگاه‌ها و برخی کاربردهای
+          تجاری و صنعتی است. خرید و فروش عمده این محصول به تطبیق دقیق
+          مشخصات فنی، مقدار سفارش، شرایط حمل و الزامات قانونی نیاز دارد.
+        </p>
+        <p>
+          HubSourcing درخواست خریداران و اطلاعات تأمین‌کنندگان را دریافت
+          می‌کند تا امکان منبع‌یابی، بررسی ظرفیت عرضه و هماهنگی تجاری
+          ارزیابی شود. اطلاعات مربوط به کیفیت، قیمت و موجودی باید از
+          عرضه‌کننده معتبر و با مدارک قابل بررسی دریافت شود.
+        </p>
+        <p>
+          این خدمت به معنای تضمین موجودی، قیمت قطعی، مجوز صادرات یا
+          تضمین انجام معامله نیست. هر سفارش بر اساس شرایط واقعی و
+          مقررات لازم‌الاجرا بررسی خواهد شد.
+        </p>
+      </div>
+    </section>
+
+    <!-- SPECIFICATIONS -->
+    <section class="bg-slate-50 py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-extrabold tracking-widest text-orange-600">PRODUCT REQUIREMENTS</span>
+          <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#10243D]">
+            مشخصات مورد نیاز برای استعلام گازوئیل
+          </h2>
+          <p class="mt-4 text-sm leading-8 text-slate-600">
+            برای دریافت پیشنهاد قابل مقایسه، مشخصات محصول و شرایط معامله باید شفاف باشد.
+          </p>
+        </div>
+
+        <div class="mt-9 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          {specifications.map(([heading, detail]) => (
+            <div class="grid gap-2 border-b border-slate-100 p-5 last:border-0 sm:grid-cols-[220px_1fr] sm:gap-6">
+              <h3 class="font-extrabold text-[#10243D]">{heading}</h3>
+              <p class="text-sm leading-8 text-slate-600">{detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-7 text-amber-900">
+          نکته فنی: عنوان «گازوئیل» به‌تنهایی برای تعیین کیفیت کافی نیست.
+          مشخصات واقعی باید با استاندارد مورد توافق، گزارش آزمایش معتبر
+          و اسناد محموله تطبیق داده شود.
+        </p>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <span class="text-xs font-extrabold tracking-widest text-orange-600">LEGAL & EXPORT COMPLIANCE</span>
+          <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#10243D]">
+            الزامات قانونی صادرات فرآورده‌های نفتی
+          </h2>
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            تجارت بین‌المللی فرآورده‌های نفتی تابع مقررات تخصصی است.
+            پیش از هرگونه توافق اجرایی باید مجاز بودن معامله، اعتبار
+            اسناد، وضعیت طرفین و شرایط مقصد بررسی شود.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+          <h3 class="font-extrabold text-[#10243D]">موارد ضروری برای بررسی</h3>
+          <ul class="mt-5 space-y-4 text-sm leading-8 text-slate-700">
+            <li>✓ مجوزهای معتبر عرضه و صادرات مرتبط با کالا</li>
+            <li>✓ منشأ قانونی و مالکیت قابل اثبات محموله</li>
+            <li>✓ مقررات گمرکی و الزامات صادراتی ایران</li>
+            <li>✓ محدودیت‌های تحریمی و کنترل‌های تجاری قابل اعمال</li>
+            <li>✓ احراز هویت خریدار، فروشنده و سایر طرف‌های معامله</li>
+            <li>✓ بررسی اسناد حمل، بیمه، پرداخت و مقصد نهایی</li>
+            <li>✓ رعایت استانداردها و مقررات کشور مقصد</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-xl border border-red-200 bg-red-50 p-5 text-sm leading-8 text-red-900">
+        HubSourcing در دور زدن تحریم‌ها، پنهان‌کردن منشأ کالا،
+        ارائه اسناد خلاف واقع یا معامله با اشخاص و نهادهای ممنوعه
+        همکاری نمی‌کند. امکان اجرای هر سفارش باید پیش از قرارداد
+        از نظر حقوقی و مقرراتی تأیید شود.
+      </div>
+    </section>
+
+    <!-- BUYERS -->
+    <section class="bg-[#10243D] py-16 text-white lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-extrabold tracking-widest text-orange-300">B2B SOURCING</span>
+        <h2 class="mt-3 text-3xl font-black leading-relaxed">
+          خدمات منبع‌یابی برای خریداران عمده گازوئیل
+        </h2>
+        <p class="mt-4 max-w-3xl text-sm leading-8 text-slate-300">
+          درخواست خریداران تجاری با توجه به مشخصات فنی، مقدار سفارش،
+          شرایط تحویل و امکان قانونی معامله بررسی می‌شود.
+        </p>
+
+        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            'شرکت‌های بازرگانی واجد شرایط',
+            'مصرف‌کنندگان صنعتی',
+            'شرکت‌های حمل‌ونقل و لجستیک',
+            'خریداران عمده فرآورده‌های نفتی',
+          ].map((item) => (
+            <div class="rounded-xl border border-white/10 bg-white/5 p-5 text-sm font-semibold">
+              <span class="mr-2 text-orange-400">✓</span>{item}
+            </div>
+          ))}
+        </div>
+
+        <a href={buyerUrl} target="_blank" rel="noopener noreferrer"
+          class="mt-9 inline-flex rounded-xl bg-orange-500 px-7 py-4 text-sm font-bold text-white hover:bg-orange-600">
+          ثبت درخواست خرید
+        </a>
+      </div>
+    </section>
+
+    <!-- SUPPLIERS -->
+    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
+        <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <span class="text-xs font-extrabold tracking-widest text-orange-600">SUPPLIER PARTNERSHIP</span>
+            <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#10243D]">
+              عرضه‌کننده یا تأمین‌کننده گازوئیل هستید؟
+            </h2>
+            <p class="mt-5 text-sm leading-9 text-slate-600">
+              شرکت‌های دارای فعالیت و مجوزهای مرتبط می‌توانند اطلاعات
+              عرضه، مشخصات فنی و ظرفیت قابل ارائه خود را برای بررسی
+              فرصت‌های همکاری ارسال کنند.
+            </p>
+            <a href={supplierUrl} target="_blank" rel="noopener noreferrer"
+              class="mt-6 inline-flex rounded-xl bg-[#10243D] px-6 py-3.5 text-sm font-bold text-white hover:bg-slate-800">
+              ارسال درخواست همکاری
+            </a>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 p-6">
+            <h3 class="font-extrabold text-[#10243D]">اطلاعات مورد نیاز تأمین‌کننده</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-8 text-slate-600">
+              <li>• نام و مشخصات ثبتی شرکت</li>
+              <li>• مجوزهای فعالیت و عرضه مرتبط</li>
+              <li>• مدارک قانونی منشأ و مالکیت کالا</li>
+              <li>• مشخصات فنی و گواهی آنالیز</li>
+              <li>• ظرفیت واقعی عرضه و تناوب تأمین</li>
+              <li>• شرایط تحویل و اسناد قابل ارائه</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="bg-slate-50 py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="text-3xl font-black text-[#10243D]">مراحل بررسی درخواست تأمین</h2>
+          <p class="mt-4 text-sm leading-8 text-slate-600">
+            از ثبت نیاز تا بررسی امکان اجرای معامله
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {process.map(([number, heading, body], index) => (
+            <article class="rounded-2xl border border-slate-200 bg-white p-6">
+              <span class="text-xs font-extrabold text-orange-600">STEP 0{index + 1}</span>
+              <h3 class="mt-3 font-extrabold text-[#10243D]">{heading}</h3>
+              <p class="mt-3 text-sm leading-8 text-slate-600">{body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <h2 class="text-2xl font-black text-[#10243D] sm:text-3xl">
+        سؤالات متداول تأمین و صادرات گازوئیل
+      </h2>
+
+      <div class="mt-8 space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-xl border border-slate-200 bg-white p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+              {faq.q}
+              <span class="text-xl text-orange-600 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-orange-500 px-4 py-14 text-center text-white sm:px-6">
+      <h2 class="text-2xl font-black sm:text-3xl">
+        درخواست تأمین یا همکاری در عرضه گازوئیل دارید؟
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-8 text-orange-50">
+        مشخصات محصول، حجم سفارش، مقصد و شرایط مورد انتظار را ارسال کنید
+        تا امکان بررسی درخواست مشخص شود.
+      </p>
+      <a href={buyerUrl} target="_blank" rel="noopener noreferrer"
+        class="mt-7 inline-flex rounded-xl bg-white px-8 py-4 text-sm font-extrabold text-orange-700 transition hover:bg-orange-50">
+        استعلام و ثبت درخواست
+      </a>
+    </section>
+
+    <!-- INTERNAL LINKS -->
+    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <h2 class="text-lg font-extrabold text-[#10243D]">صفحات مرتبط HubSourcing</h2>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href="/iran-market/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">بازار داخلی ایران</a>
+        <a href="/iran-market/products/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">فهرست محصولات</a>
+        <a href="/sourcing/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">خدمات منبع‌یابی</a>
+        <a href="/buyers/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">درخواست‌های خرید</a>
+        <a href="/contact/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">تماس با HubSourcing</a>
+      </div>
+    </section>
+
+  </main>
+</Layout>
