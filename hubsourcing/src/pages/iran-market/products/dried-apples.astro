@@ -1,0 +1,353 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید عمده سیب خشک | تأمین سیب خشک ایرانی برای بازار و صنایع غذایی';
+const description =
+  'تأمین و خرید عمده سیب خشک ایرانی برای خشکبارفروشی‌ها، فروشگاه‌ها، صنایع غذایی و صادرکنندگان. بررسی کیفیت، نوع برش، بسته‌بندی و ثبت درخواست قیمت عمده.';
+
+const canonical = '/iran-market/products/dried-apples/';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `https://hubsourcing.ir${canonical}`,
+  inLanguage: 'fa-IR',
+  about: {
+    '@type': 'Product',
+    name: 'سیب خشک',
+    category: 'میوه خشک و محصولات غذایی',
+    description:
+      'برش‌های خشک‌شده سیب برای مصرف مستقیم، بسته‌بندی خشکبار و استفاده در صنایع غذایی.'
+  }
+};
+
+const waLink = `${SITE.whatsapp}?text=${encodeURIComponent(
+  'سلام، برای خرید عمده سیب خشک ایرانی درخواست قیمت و شرایط تأمین دارم.'
+)}`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonld={jsonld}
+>
+  <main class="mx-auto max-w-6xl px-4 py-8 md:py-12">
+    <Breadcrumbs
+      crumbs={[
+        { label: 'خانه', href: '/' },
+        { label: 'بازار داخلی ایران', href: '/iran-market/' },
+        { label: 'محصولات', href: '/iran-market/products/' },
+        { label: 'سیب خشک' }
+      ]}
+    />
+
+    <section class="mt-8 overflow-hidden rounded-3xl bg-amber-950 px-6 py-10 text-white md:px-12 md:py-14">
+      <div class="max-w-3xl">
+        <span class="rounded-full bg-white/10 px-4 py-2 text-sm text-amber-100">
+          تأمین محصولات غذایی و خشکبار
+        </span>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-relaxed md:text-5xl">
+          خرید عمده سیب خشک ایرانی
+        </h1>
+
+        <p class="mt-5 text-base leading-9 text-amber-50 md:text-lg">
+          برای فروشگاه‌های خشکبار، بسته‌بندی‌کنندگان، عمده‌فروشان و
+          تولیدکنندگان مواد غذایی، کیفیت یکنواخت و تأمین قابل اتکا اهمیت
+          زیادی دارد. هاب سورسینگ درخواست خرید سیب خشک را بر اساس نوع
+          محصول، کیفیت، مقدار سفارش و مقصد تحویل بررسی می‌کند.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl bg-amber-400 px-6 py-3 font-bold text-amber-950 hover:bg-amber-300"
+          >
+            استعلام قیمت عمده
+          </a>
+          <a
+            href="#specifications"
+            class="rounded-xl border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10"
+          >
+            مشخصات خرید
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900 md:text-3xl">
+        بازار سیب خشک و کاربردهای آن
+      </h2>
+
+      <p class="mt-4 leading-9 text-stone-700">
+        سیب خشک از محصولات پرکاربرد گروه میوه‌های خشک است و در فروشگاه‌های
+        خشکبار، بسته‌های میان‌وعده، ترکیبات میوه خشک، دمنوش‌های میوه‌ای
+        و برخی محصولات صنایع غذایی استفاده می‌شود.
+      </p>
+
+      <p class="mt-3 leading-9 text-stone-700">
+        ایران به دلیل تولید سیب در استان‌های مختلف، ظرفیت عرضه مواد اولیه
+        برای فرآوری و خشک‌کردن این محصول را دارد. با این حال، کیفیت سیب خشک
+        به رقم سیب، میزان رسیدگی، روش برش، شرایط خشک‌کردن و نحوه نگهداری
+        وابسته است. خریدار عمده باید پیش از سفارش، نمونه محصول را بررسی کند.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        انواع سیب خشک قابل عرضه
+      </h2>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">سیب خشک حلقه‌ای</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            برش‌های حلقه‌ای سیب که برای بسته‌بندی خرده‌فروشی، فروشگاه‌های
+            خشکبار و مصرف مستقیم مناسب هستند. یکنواختی ضخامت و ظاهر برش
+            در کیفیت محصول نهایی اهمیت دارد.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">سیب خشک ورقه‌ای</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            ورقه‌های سیب با ضخامت‌های متفاوت که با توجه به نوع مصرف،
+            روش فرآوری و نیاز خریدار انتخاب می‌شوند.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">سیب خشک فله</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            مناسب عمده‌فروشان، واحدهای بسته‌بندی و خریدارانی که محصول را
+            در حجم بالاتر تهیه کرده و در بسته‌بندی اختصاصی عرضه می‌کنند.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">سیب خشک بسته‌بندی‌شده</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            محصول آماده عرضه در بسته‌های مصرفی با وزن و نوع بسته‌بندی
+            مورد توافق خریدار. اطلاعات تولید، تاریخ مصرف و مجوزهای لازم
+            باید پیش از عرضه بررسی شوند.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="specifications" class="mt-12 rounded-2xl bg-stone-50 p-6 md:p-9">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        مشخصات مهم هنگام خرید سیب خشک عمده
+      </h2>
+
+      <p class="mt-4 leading-9 text-stone-700">
+        برای جلوگیری از اختلاف در معامله، مشخصات محصول باید پیش از
+        ثبت سفارش مشخص شود. مهم‌ترین موارد عبارت‌اند از:
+      </p>
+
+      <div class="mt-5 grid gap-3 md:grid-cols-2">
+        <div class="rounded-xl bg-white p-4">رقم سیب و منطقه تولید</div>
+        <div class="rounded-xl bg-white p-4">رنگ، ظاهر و یکنواختی محصول</div>
+        <div class="rounded-xl bg-white p-4">ضخامت و اندازه برش‌ها</div>
+        <div class="rounded-xl bg-white p-4">میزان رطوبت و بافت محصول</div>
+        <div class="rounded-xl bg-white p-4">وجود یا عدم وجود افزودنی و مواد نگهدارنده</div>
+        <div class="rounded-xl bg-white p-4">شرایط بهداشتی و کیفیت فرآوری</div>
+        <div class="rounded-xl bg-white p-4">نوع بسته‌بندی و وزن خالص</div>
+        <div class="rounded-xl bg-white p-4">ظرفیت تأمین ماهانه و محل تحویل</div>
+      </div>
+
+      <p class="mt-5 leading-8 text-stone-600">
+        برای سفارش‌های حساس، دریافت نمونه و بررسی آزمایشگاهی شاخص‌های
+        مورد توافق، پیش از خرید حجم بالا توصیه می‌شود.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        خریداران عمده سیب خشک چه کسانی هستند؟
+      </h2>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-stone-200 p-5">
+          <h3 class="font-bold text-stone-900">عمده‌فروشان خشکبار</h3>
+          <p class="mt-2 leading-8 text-stone-600">
+            تأمین سیب خشک فله برای توزیع در بازارهای شهری و استانی.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-5">
+          <h3 class="font-bold text-stone-900">واحدهای بسته‌بندی</h3>
+          <p class="mt-2 leading-8 text-stone-600">
+            تهیه محصول با کیفیت و اندازه مشخص برای بسته‌بندی با برند اختصاصی.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-5">
+          <h3 class="font-bold text-stone-900">صنایع غذایی</h3>
+          <p class="mt-2 leading-8 text-stone-600">
+            استفاده از سیب خشک در ترکیبات غذایی و محصولات فرآوری‌شده.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        قیمت سیب خشک عمده چگونه تعیین می‌شود؟
+      </h2>
+
+      <p class="mt-4 leading-9 text-stone-700">
+        قیمت سیب خشک به کیفیت ماده اولیه، روش فرآوری، میزان رطوبت،
+        نوع برش، درجه‌بندی، نوع بسته‌بندی، حجم سفارش و هزینه حمل بستگی دارد.
+        بنابراین اعلام یک قیمت ثابت برای تمام انواع سیب خشک دقیق نیست.
+      </p>
+
+      <p class="mt-3 leading-9 text-stone-700">
+        هنگام مقایسه پیشنهادهای فروشندگان، قیمت را در کنار مشخصات واقعی
+        محصول بررسی کنید. محصول ارزان‌تر ممکن است از نظر رنگ، بافت،
+        رطوبت یا یکنواختی با نیاز خط تولید شما سازگار نباشد.
+      </p>
+    </section>
+
+    <section class="mt-12 rounded-2xl border border-stone-200 p-6 md:p-9">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        مراحل درخواست تأمین سیب خشک
+      </h2>
+
+      <ol class="mt-6 space-y-5">
+        <li class="flex gap-4">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-900">۱</span>
+          <div>
+            <h3 class="font-bold text-stone-900">ارسال مشخصات سفارش</h3>
+            <p class="mt-1 leading-8 text-stone-600">
+              نوع سیب خشک، مقدار، کیفیت و شهر مقصد را اعلام کنید.
+            </p>
+          </div>
+        </li>
+
+        <li class="flex gap-4">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-900">۲</span>
+          <div>
+            <h3 class="font-bold text-stone-900">بررسی امکان تأمین</h3>
+            <p class="mt-1 leading-8 text-stone-600">
+              امکان تهیه محصول و دریافت پیشنهاد از عرضه‌کنندگان بررسی می‌شود.
+            </p>
+          </div>
+        </li>
+
+        <li class="flex gap-4">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 font-bold text-amber-900">۳</span>
+          <div>
+            <h3 class="font-bold text-stone-900">بررسی نمونه و توافق</h3>
+            <p class="mt-1 leading-8 text-stone-600">
+              نمونه، کیفیت، قیمت، بسته‌بندی و شرایط تحویل را با فروشنده نهایی کنید.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-amber-50 p-7 md:p-10">
+      <h2 class="text-2xl font-extrabold text-stone-900 md:text-3xl">
+        فروشنده یا خریدار عمده سیب خشک هستید؟
+      </h2>
+      <p class="mt-4 max-w-3xl leading-9 text-stone-700">
+        اگر تولیدکننده، تأمین‌کننده یا خریدار عمده سیب خشک هستید،
+        مشخصات محصول یا درخواست خرید خود را برای هاب سورسینگ ارسال کنید.
+        امکان همکاری بر اساس مقدار، کیفیت و شرایط واقعی معامله بررسی می‌شود.
+      </p>
+
+      <a
+        href={waLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 inline-flex rounded-xl bg-stone-900 px-7 py-3 font-bold text-white hover:bg-stone-700"
+      >
+        ثبت درخواست در واتساپ
+      </a>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        پرسش‌های متداول خرید سیب خشک
+      </h2>
+
+      <div class="mt-5 space-y-4">
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            حداقل سفارش خرید عمده سیب خشک چقدر است؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            حداقل مقدار سفارش به نوع محصول، موجودی عرضه‌کننده و شرایط
+            بسته‌بندی بستگی دارد و هنگام استعلام مشخص می‌شود.
+          </p>
+        </details>
+
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            آیا سیب خشک فله برای بسته‌بندی مناسب است؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            در صورت تطابق کیفیت، شرایط بهداشتی، رطوبت و مشخصات محصول
+            با نیاز واحد بسته‌بندی، می‌توان از آن برای عرضه با بسته‌بندی
+            اختصاصی استفاده کرد.
+          </p>
+        </details>
+
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            برای خرید سیب خشک صادراتی چه مواردی اهمیت دارد؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            مشخصات مقصد، الزامات واردات کشور خریدار، استانداردهای بهداشتی،
+            برچسب‌گذاری، بسته‌بندی، اسناد و کیفیت محصول باید پیش از معامله
+            بررسی شوند.
+          </p>
+        </details>
+
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            چگونه قیمت روز سیب خشک را استعلام کنیم؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            مقدار سفارش، نوع برش، کیفیت و شهر مقصد را ارسال کنید تا
+            امکان دریافت پیشنهاد قیمت متناسب با مشخصات سفارش بررسی شود.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <nav class="mt-12 border-t border-stone-200 pt-7" aria-label="محصولات مرتبط">
+      <h2 class="text-lg font-bold text-stone-900">محصولات مرتبط</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a
+          href="/iran-market/products/sheep-wool/"
+          class="rounded-lg bg-stone-100 px-4 py-2 text-sm text-stone-700 hover:bg-stone-200"
+        >
+          پشم گوسفندی
+        </a>
+        <a
+          href="/iran-market/products/bioxin-products/"
+          class="rounded-lg bg-stone-100 px-4 py-2 text-sm text-stone-700 hover:bg-stone-200"
+        >
+          محصولات بایوکسین
+        </a>
+        <a
+          href="/iran-market/"
+          class="rounded-lg bg-stone-100 px-4 py-2 text-sm text-stone-700 hover:bg-stone-200"
+        >
+          بازار داخلی ایران
+        </a>
+      </div>
+    </nav>
+  </main>
+</Layout>
