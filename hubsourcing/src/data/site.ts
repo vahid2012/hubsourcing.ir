@@ -38,6 +38,8 @@ export const IRAN_MARKET_LINKS: NavItem[] = [
   { label: 'پی‌سی‌پیت گلخانه‌ای', href: '/iran-market/products/pc-peat/' },
   { label: 'کوکوپیت', href: '/iran-market/products/cocopeat/' },
   { label: 'ضایعات توتون', href: '/iran-market/products/tobacco-waste/' },
+  { label: 'تأمین محصولات هتلی', href: '/iran-market/products/hotel-supplies/' },
+  { label: 'تأمین گازوئیل صادراتی', href: '/iran-market/products/diesel-export/' },
 ];
 
 export const NAV_LINKS: NavItem[] = [
@@ -97,7 +99,7 @@ export const SOURCING: SourcingItem[] = [
   { slug: 'manufacturer-buyer-platform', title: 'پلتفرم ارتباط تولیدکننده و خریدار', h1: 'پلتفرم ارتباط تولیدکننده و خریدار', shortDesc: 'پلتفرم B2B ایران برای ارتباط مستقیم تولیدکننده و خریدار', icon: 'Network', href: '/sourcing/manufacturer-buyer-platform/' },
   { slug: 'register-manufacturer-and-product', title: 'ثبت نام تولیدکننده و ثبت محصول', h1: 'ثبت نام تولیدکننده و ثبت محصول برای فروش عمده', shortDesc: 'ثبت پروفایل تولیدکننده و محصول برای فروش عمده و صادرات', icon: 'FilePlus', href: '/sourcing/register-manufacturer-and-product/' },
   { slug: 'find-supplier-for-import', title: 'پیدا کردن تامین‌کننده برای واردات', h1: 'پیدا کردن تامین کننده برای واردات', shortDesc: 'منبع‌یابی کالا از ایران بدون واسطه با بررسی Incoterms', icon: 'Ship', href: '/sourcing/find-supplier-for-import/' },
-  { slug: 'direct-factory-contact', title: 'ارتباط مستقیم با کارخانه ایرانی', h1: 'ارتباط مستقیم با کارخانه ایرانی', shortDesc: 'تماس مستقیم با تولیدکننده ایرانی و حذف واسطه در تجارت', icon: 'PhoneCall', href: '/sourcing/direct-factory-contact/' },
+  { slug: 'direct-factory-contact', title: 'ارتباط مستقیم با کارخانه ایرانی', h1: 'ارتباط مستقیم با تولیدکننده ایرانی', shortDesc: 'تماس مستقیم با تولیدکننده ایرانی و حذف واسطه در تجارت', icon: 'PhoneCall', href: '/sourcing/direct-factory-contact/' },
   { slug: 'bulk-supplier-iran', title: 'تامین‌کننده عمده کالا در ایران', h1: 'تامین کننده عمده کالا در ایران', shortDesc: 'پیدا کردن تولیدکننده برای عمده‌فروشی با MOQ و کنترل کیفیت', icon: 'Package', href: '/sourcing/bulk-supplier-iran/' },
   { slug: 'export-import-broker', title: 'سایت واسطه صادرات و واردات', h1: 'سایت واسطه صادرات و واردات', shortDesc: 'کارگزار صادرات و واردات با مدل کمیسیون و حفظ حقوق طرفین', icon: 'Handshake', href: '/sourcing/export-import-broker/' },
   { slug: 'find-foreign-buyer-iraq', title: 'پیدا کردن خریدار خارجی', h1: 'پیدا کردن خریدار خارجی برای تولیدکننده', shortDesc: 'جذب خریدار عراقی و پیدا کردن تولیدکننده برای صادرات به عراق', icon: 'Globe', href: '/sourcing/find-foreign-buyer-iraq/' },
