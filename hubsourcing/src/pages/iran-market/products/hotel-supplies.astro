@@ -4,475 +4,312 @@ import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { SITE } from '../../../data/site';
 
-const title = 'خرید عمده محصولات هتلی | تأمین ملزومات و تجهیزات هتل | HubSourcing';
-
+const title = 'تأمین عمده محصولات هتلی و تجهیزات هتل | HubSourcing';
 const description =
-  'تأمین و منبع‌یابی عمده محصولات هتلی شامل پک بهداشتی، شامپو، صابون، دمپایی، حوله، ملحفه، کالای خواب، لوازم خانه‌داری و تجهیزات پذیرایی برای هتل‌ها و اقامتگاه‌ها.';
+  'منبع‌یابی و تأمین عمده محصولات هتلی شامل ملحفه، حوله، کالای خواب، لوازم اتاق، تجهیزات حمام و اقلام مصرفی برای هتل‌ها و مراکز اقامتی. ثبت درخواست خرید و استعلام همکاری.';
 
-const whatsappBuy = `${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای خرید عمده محصولات و ملزومات هتلی درخواست استعلام دارم.')}`;
-
-const whatsappSupply = `${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، تولیدکننده یا تأمین‌کننده محصولات هتلی هستم و برای همکاری با HubSourcing درخواست دارم.')}`;
+const whatsappUrl = SITE.whatsappUrl;
 
 const categories = [
   {
-    title: 'پک بهداشتی و لوازم شخصی هتل',
-    description: 'ملزومات بهداشتی مورد استفاده مهمانان در اتاق‌ها و سرویس‌های بهداشتی هتل.',
-    items: ['شامپو هتلی', 'صابون هتلی', 'شامپو بدن و نرم‌کننده', 'لوسیون و کرم دست', 'مسواک و خمیردندان', 'شانه و پک اصلاح', 'کیت خیاطی و بهداشتی'],
-    buyers: 'هتل‌ها، هتل‌آپارتمان‌ها و اقامتگاه‌های گردشگری',
+    title: 'منسوجات و کالای پارچه‌ای هتل',
+    items: ['ملحفه و روبالشی هتلی', 'روتختی و کاور لحاف', 'حوله دست و صورت', 'حوله حمام و استخری', 'پتو و اقلام پارچه‌ای'],
+    description: 'تأمین اقلام پارچه‌ای بر اساس ابعاد، جنس، وزن، رنگ، تعداد و مشخصات موردنیاز مجموعه اقامتی.'
   },
   {
-    title: 'دمپایی و محصولات یک‌بارمصرف',
-    description: 'محصولات مصرفی و بهداشتی برای اتاق مهمان، حمام و بخش‌های خدماتی.',
-    items: ['دمپایی حوله‌ای', 'دمپایی یک‌بارمصرف', 'دمپایی پلاستیکی حمام', 'کیسه لباس و لوازم مصرفی', 'کلاه حمام', 'کیسه بهداشتی'],
-    buyers: 'هتل‌ها، مراکز اقامتی، بیمارستان‌ها و مراکز اسپا',
+    title: 'کالای خواب و اتاق',
+    items: ['تشک و کالای خواب', 'بالش و محافظ تشک', 'چوب‌لباسی', 'سطل و لوازم کاربردی اتاق', 'سینی و اقلام پذیرایی اتاق'],
+    description: 'منبع‌یابی اقلام موردنیاز برای تجهیز اتاق‌های هتل، هتل‌آپارتمان و اقامتگاه.'
   },
   {
-    title: 'حوله و منسوجات هتلی',
-    description: 'انواع محصولات نساجی مورد نیاز اتاق‌ها، حمام و بخش‌های خدماتی.',
-    items: ['حوله دست و صورت', 'حوله حمام', 'حوله استخری', 'حوله تن‌پوش', 'حوله آشپزخانه', 'حوله و منسوجات سفارشی'],
-    buyers: 'هتل‌ها، مجموعه‌های ورزشی، استخرها و مراکز درمانی',
+    title: 'لوازم حمام و بهداشتی',
+    items: ['دمپایی هتلی', 'سشوار', 'دیسپنسر و مخزن مواد شوینده', 'اقلام بهداشتی مصرفی', 'کیت لوازم بهداشتی مهمان'],
+    description: 'تأمین اقلام مصرفی و تجهیزات حمام با توجه به نوع اقامتگاه و سطح خدمات مورد انتظار.'
   },
   {
-    title: 'ملحفه و کالای خواب هتل',
-    description: 'منسوجات مورد استفاده در تخت، اتاق مهمان و بخش‌های اقامتی.',
-    items: ['ملحفه هتلی', 'روبالشی', 'روتختی', 'لحاف و کاور لحاف', 'تشک و محافظ تشک', 'پتو و بالش'],
-    buyers: 'هتل‌ها، مهمان‌پذیرها، خوابگاه‌ها و مراکز اقامتی',
+    title: 'تجهیزات و لوازم پذیرایی',
+    items: ['ظروف و ملزومات پذیرایی', 'ترولی خدماتی', 'تجهیزات سبک رستوران', 'کتری برقی و لوازم اتاق', 'اقلام مصرفی رستوران'],
+    description: 'بررسی درخواست خرید برای بخش پذیرایی، خانه‌داری، رستوران و خدمات داخلی مجموعه.'
   },
   {
-    title: 'لوازم خانه‌داری و نظافت',
-    description: 'محصولات مصرفی برای نظافت روزانه اتاق‌ها، راهروها و فضاهای عمومی.',
-    items: ['مواد شوینده و پاک‌کننده', 'دستمال و محصولات سلولزی', 'کیسه زباله', 'دستکش نظافت', 'تی و زمین‌شوی', 'ترولی خانه‌داری', 'لوازم نظافت سرویس بهداشتی'],
-    buyers: 'واحدهای خانه‌داری هتل‌ها و شرکت‌های خدمات نظافتی',
+    title: 'اقلام یکبارمصرف و بسته‌بندی',
+    items: ['اقلام یکبارمصرف هتلی', 'بسته‌بندی لوازم مهمان', 'کیت‌های خوشامدگویی', 'اقلام مصرفی خانه‌داری'],
+    description: 'تأمین دوره‌ای اقلام مصرفی و بسته‌بندی موردنیاز هتل‌ها و مراکز اقامتی.'
   },
   {
-    title: 'تجهیزات پذیرایی و رستورانی',
-    description: 'ملزومات مورد نیاز رستوران، کافی‌شاپ، صبحانه‌خوری و خدمات اتاق.',
-    items: ['ظروف پذیرایی', 'لیوان و فنجان', 'قاشق و چنگال', 'سینی سرو', 'ظروف بوفه', 'ملزومات کافی‌شاپ', 'تجهیزات مصرفی رستوران'],
-    buyers: 'هتل‌ها، رستوران‌ها، کافه‌ها و مجموعه‌های پذیرایی',
-  },
-  {
-    title: 'ملزومات اتاق و مینی‌بار',
-    description: 'محصولات مصرفی و کاربردی برای تجهیز اتاق‌های مهمان.',
-    items: ['سینی چای و قهوه', 'کتری برقی', 'لیوان و فنجان', 'بطری و ظروف سرو', 'کیسه لباسشویی', 'لوازم جانبی اتاق'],
-    buyers: 'هتل‌ها، هتل‌آپارتمان‌ها و اقامتگاه‌های لوکس',
-  },
-  {
-    title: 'تجهیزات و ملزومات عمومی هتل',
-    description: 'اقلام مورد نیاز بخش‌های مختلف هتل و مراکز اقامتی.',
-    items: ['چوب‌لباسی', 'لوازم پذیرش و رومیزی', 'علائم و تابلوهای راهنما', 'لوازم مصرفی اداری', 'تجهیزات عمومی خدماتی'],
-    buyers: 'مدیریت هتل، واحد تدارکات و شرکت‌های تجهیز هتل',
-  },
+    title: 'تجهیزات تکمیلی هتل',
+    items: ['گاوصندوق اتاق', 'تجهیزات تکمیلی اتاق', 'لوازم عمومی فضاهای اقامتی', 'اقلام موردنیاز بازسازی و تجهیز'],
+    description: 'امکان بررسی و منبع‌یابی تجهیزات تکمیلی بر اساس مشخصات فنی، تعداد و بودجه خرید.'
+  }
 ];
 
-const buyerTypes = [
-  'هتل‌های یک تا پنج ستاره',
-  'هتل‌آپارتمان‌ها و مهمان‌پذیرها',
-  'اقامتگاه‌های بوم‌گردی و گردشگری',
-  'بیمارستان‌ها و مراکز درمانی',
-  'خوابگاه‌ها و مراکز اقامتی سازمانی',
-  'رستوران‌ها و مجموعه‌های پذیرایی',
-  'شرکت‌های تجهیز و تأمین هتل',
-  'مراکز ورزشی، استخر و اسپا',
+const buyers = [
+  'هتل‌ها و هتل‌آپارتمان‌ها',
+  'اقامتگاه‌های بوم‌گردی و مهمان‌پذیرها',
+  'شرکت‌های تجهیز و بازسازی هتل',
+  'مراکز درمانی و اقامتی',
+  'مجموعه‌های گردشگری و پذیرایی',
+  'توزیع‌کنندگان عمده لوازم هتلی'
+];
+
+const process = [
+  ['ثبت درخواست خرید', 'نوع محصول، تعداد، مشخصات فنی و شهر مقصد را ارسال می‌کنید.'],
+  ['بررسی و منبع‌یابی', 'امکان تأمین کالا و گزینه‌های قابل بررسی بر اساس درخواست شما ارزیابی می‌شود.'],
+  ['دریافت پیشنهاد', 'اطلاعات موجود درباره مشخصات، قیمت پیشنهادی، حداقل سفارش و زمان تحویل ارائه می‌شود.'],
+  ['مذاکره و هماهنگی', 'در صورت توافق طرفین، شرایط خرید، پرداخت، حمل و تحویل هماهنگ می‌شود.']
 ];
 
 const faqs = [
   {
     q: 'چه محصولاتی برای هتل‌ها تأمین می‌کنید؟',
-    a: 'گروه‌های کالایی شامل پک بهداشتی، شامپو، صابون، دمپایی، حوله، ملحفه، کالای خواب، لوازم خانه‌داری، مواد شوینده، ظروف پذیرایی و ملزومات اتاق و مینی‌بار است. امکان بررسی تأمین سایر اقلام نیز وجود دارد.',
+    a: 'درخواست‌های مربوط به منسوجات هتلی، کالای خواب، لوازم حمام، اقلام مصرفی، تجهیزات اتاق و ملزومات پذیرایی بررسی می‌شوند.'
   },
   {
-    q: 'آیا امکان خرید عمده لوازم هتلی وجود دارد؟',
-    a: 'درخواست خرید عمده قابل ثبت است. مقدار سفارش، نوع محصول، مشخصات فنی، بسته‌بندی و محل تحویل بررسی می‌شود و امکان تأمین برای هر سفارش به‌صورت جداگانه ارزیابی خواهد شد.',
+    q: 'آیا امکان تأمین عمده برای هتل‌های بزرگ وجود دارد؟',
+    a: 'درخواست‌های عمده و پروژه‌ای قابل بررسی هستند. امکان تأمین به نوع کالا، تعداد، مشخصات، ظرفیت تأمین‌کننده و شرایط معامله بستگی دارد.'
   },
   {
-    q: 'آیا می‌توان محصولات هتلی را با برند اختصاصی سفارش داد؟',
-    a: 'در برخی گروه‌ها مانند شامپو، صابون، پک بهداشتی، دمپایی و منسوجات، امکان بررسی تولید با برند اختصاصی یا چاپ لوگو وجود دارد. حداقل سفارش، هزینه طراحی و شرایط تولید باید از تولیدکننده استعلام شود.',
+    q: 'آیا امکان سفارش با مشخصات اختصاصی وجود دارد؟',
+    a: 'می‌توانید ابعاد، جنس، رنگ، وزن، بسته‌بندی یا نمونه مرجع را اعلام کنید تا امکان تأمین مطابق مشخصات درخواستی بررسی شود.'
   },
   {
-    q: 'آیا هتل‌ها می‌توانند سفارش دوره‌ای ثبت کنند؟',
-    a: 'بله. هتل‌ها می‌توانند میزان مصرف ماهانه یا دوره‌ای خود را اعلام کنند تا امکان برنامه‌ریزی تأمین و بررسی ظرفیت عرضه‌کننده مشخص شود.',
+    q: 'قیمت و زمان تحویل چگونه مشخص می‌شود؟',
+    a: 'قیمت و زمان تحویل پس از مشخص‌شدن نوع کالا، تعداد، مشخصات فنی، محل تحویل و دریافت پیشنهاد تأمین‌کننده اعلام می‌شود.'
   },
   {
-    q: 'چگونه تولیدکنندگان محصولات هتلی همکاری کنند؟',
-    a: 'تولیدکنندگان و عمده‌فروشان می‌توانند کاتالوگ، تصاویر، مشخصات فنی، ظرفیت تولید، حداقل سفارش و شرایط فروش خود را برای بررسی همکاری ارسال کنند.',
-  },
-  {
-    q: 'برای دریافت قیمت عمده چه اطلاعاتی لازم است؟',
-    a: 'نام محصول، تعداد یا حجم سفارش، کیفیت مورد انتظار، نوع بسته‌بندی، محل تحویل و در صورت نیاز برند اختصاصی را اعلام کنید.',
-  },
-  {
-    q: 'آیا امکان تأمین محصولات سفارشی برای هتل‌ها وجود دارد؟',
-    a: 'درخواست تولید سفارشی مانند چاپ لوگو روی دمپایی، بسته‌بندی محصولات بهداشتی و تولید منسوجات با ابعاد مشخص قابل بررسی است. پذیرش سفارش به امکانات تولیدکننده و حداقل تیراژ بستگی دارد.',
-  },
+    q: 'آیا HubSourcing تولیدکننده محصولات هتلی است؟',
+    a: 'HubSourcing در این بخش خدمات منبع‌یابی، معرفی و هماهنگی تأمین را ارائه می‌کند و بدون توافق و مستندات جداگانه، ادعای تولیدکنندگی یا موجودی مستقیم کالا ندارد.'
+  }
 ];
 
-const serviceSchema = {
+const jsonld = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'خدمات منبع‌یابی و تأمین عمده محصولات هتلی',
-  serviceType: 'Hotel Supplies Sourcing and Wholesale Procurement',
-  description,
-  url: 'https://hubsourcing.ir/iran-market/products/hotel-supplies/',
-  provider: {
-    '@type': 'Organization',
-    name: 'HubSourcing',
-    url: 'https://hubsourcing.ir/',
-  },
-  areaServed: {
-    '@type': 'Country',
-    name: 'Iran',
-  },
-  audience: {
-    '@type': 'BusinessAudience',
-    audienceType: 'Hotels, accommodation providers, hospitals and hospitality businesses',
-  },
-};
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a,
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'منبع‌یابی و تأمین عمده محصولات هتلی',
+      serviceType: 'Hotel Supplies Sourcing and Wholesale Procurement',
+      description,
+      provider: {
+        '@type': 'Organization',
+        name: SITE.owner,
+        url: 'https://hubsourcing.ir/'
+      },
+      areaServed: {
+        '@type': 'Country',
+        name: 'Iran'
+      },
+      url: 'https://hubsourcing.ir/iran-market/products/hotel-supplies/'
     },
-  })),
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a
+        }
+      }))
+    }
+  ]
 };
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonical="https://hubsourcing.ir/iran-market/products/hotel-supplies/"
-  jsonld={[serviceSchema, faqSchema]}
->
-  <main class="bg-white text-slate-900">
+<Layout title={title} description={description} canonical="https://hubsourcing.ir/iran-market/products/hotel-supplies/" jsonld={jsonld}>
+  <main class="bg-white text-slate-800">
+    <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <Breadcrumbs crumbs={[
+          { label: 'خانه', href: '/' },
+          { label: 'بازار داخلی ایران', href: '/iran-market/' },
+          { label: 'محصولات', href: '/iran-market/products/' },
+          { label: 'محصولات هتلی' }
+        ]} />
 
-    <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
-      <Breadcrumbs crumbs={[
-        { label: 'خانه', href: '/' },
-        { label: 'بازار داخلی ایران', href: '/iran-market/' },
-        { label: 'محصولات', href: '/iran-market/products/' },
-        { label: 'محصولات هتلی' },
-      ]} />
-    </div>
-
-    <!-- HERO -->
-    <section class="relative mt-6 overflow-hidden bg-[#081D3A] text-white">
-      <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"></div>
-      <div class="absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl"></div>
-
-      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-        <div>
-          <span class="inline-flex rounded-full border border-orange-300/30 bg-orange-400/10 px-4 py-2 text-xs font-bold text-orange-200">
-            HOTEL SUPPLIES SOURCING
-          </span>
-
-          <h1 class="mt-6 text-3xl font-black leading-relaxed sm:text-4xl lg:text-5xl">
-            خرید عمده و تأمین
-            <span class="text-orange-400">محصولات هتلی</span>
-            و ملزومات اقامتی
-          </h1>
-
-          <p class="mt-6 max-w-2xl text-base leading-9 text-slate-300">
-            منبع‌یابی و هماهنگی تأمین ملزومات مورد نیاز هتل‌ها، هتل‌آپارتمان‌ها،
-            اقامتگاه‌ها، بیمارستان‌ها و مجموعه‌های پذیرایی؛ از پک بهداشتی و دمپایی
-            تا حوله، ملحفه، کالای خواب و تجهیزات خانه‌داری.
-          </p>
-
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={whatsappBuy} target="_blank" rel="noopener noreferrer"
-              class="rounded-xl bg-orange-500 px-7 py-4 text-center text-sm font-extrabold text-white transition hover:bg-orange-600">
-              استعلام خرید عمده
-            </a>
-            <a href={whatsappSupply} target="_blank" rel="noopener noreferrer"
-              class="rounded-xl border border-white/25 px-7 py-4 text-center text-sm font-bold text-white transition hover:bg-white/10">
-              همکاری تأمین‌کنندگان
-            </a>
-          </div>
-
-          <p class="mt-6 text-xs leading-7 text-slate-400">
-            امکان بررسی سفارش‌های عمده، دوره‌ای و تولید سفارشی بر اساس ظرفیت عرضه‌کنندگان.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="text-3xl">🧴</span>
-            <h2 class="mt-4 font-bold">پک بهداشتی</h2>
-            <p class="mt-2 text-xs leading-6 text-slate-300">شامپو، صابون و لوازم شخصی مهمان</p>
-          </div>
-          <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="text-3xl">🛏️</span>
-            <h2 class="mt-4 font-bold">کالای خواب</h2>
-            <p class="mt-2 text-xs leading-6 text-slate-300">ملحفه، روبالشی و روتختی</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="text-3xl">🩴</span>
-            <h2 class="mt-4 font-bold">دمپایی هتلی</h2>
-            <p class="mt-2 text-xs leading-6 text-slate-300">مدل‌های یک‌بارمصرف و قابل شست‌وشو</p>
-          </div>
-          <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="text-3xl">🧺</span>
-            <h2 class="mt-4 font-bold">خانه‌داری</h2>
-            <p class="mt-2 text-xs leading-6 text-slate-300">نظافت و ملزومات خدمات هتل</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTRO -->
-    <section class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-black text-[#0B2345] sm:text-3xl">
-        تأمین ملزومات مصرفی و تجهیزات مورد نیاز هتل
-      </h2>
-      <div class="mt-6 space-y-5 text-sm leading-9 text-slate-600 sm:text-base">
-        <p>
-          مدیریت خرید و تدارکات هتل به تأمین مداوم محصولات مصرفی و تجهیزات مورد نیاز
-          بخش‌های مختلف مجموعه وابسته است. لوازم اتاق مهمان، محصولات بهداشتی،
-          منسوجات، اقلام نظافت و تجهیزات پذیرایی از جمله کالاهایی هستند که باید
-          با توجه به تعداد اتاق‌ها، سطح خدمات، میزان مصرف و بودجه مجموعه انتخاب شوند.
-        </p>
-        <p>
-          HubSourcing در زمینه منبع‌یابی و هماهنگی خرید عمده محصولات هتلی فعالیت
-          می‌کند. هدف، شناسایی عرضه‌کنندگان مناسب، بررسی مشخصات کالا و فراهم‌کردن
-          ارتباط تجاری میان خریداران سازمانی و تولیدکنندگان یا عمده‌فروشان است.
-        </p>
-        <p>
-          سفارش می‌تواند شامل یک گروه محصول یا مجموعه‌ای از ملزومات مورد نیاز
-          برای تجهیز یا تأمین دوره‌ای یک هتل باشد. مشخصات، مقدار، بسته‌بندی،
-          برند و محل تحویل در هر درخواست جداگانه بررسی می‌شود.
-        </p>
-      </div>
-    </section>
-
-    <!-- CATEGORIES -->
-    <section class="bg-slate-50 py-16 lg:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <span class="text-xs font-extrabold tracking-widest text-orange-600">PRODUCT CATEGORIES</span>
-          <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#0B2345]">
-            فهرست محصولات و ملزومات هتلی
-          </h2>
-          <p class="mt-4 text-sm leading-8 text-slate-600">
-            گروه‌های زیر برای ثبت درخواست خرید، استعلام عمده و معرفی تأمین‌کننده
-            قابل بررسی هستند.
-          </p>
-        </div>
-
-        <div class="mt-10 grid gap-5 md:grid-cols-2">
-          {categories.map((category, index) => (
-            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-orange-200 hover:shadow-lg">
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <span class="text-xs font-bold text-orange-600">CATEGORY 0{index + 1}</span>
-                  <h3 class="mt-2 text-lg font-extrabold text-[#0B2345]">{category.title}</h3>
-                </div>
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-900">
-                  {['✦', '◇', '▤', '▣', '⌂', '♧', '☕', '▦'][index]}
-                </span>
-              </div>
-
-              <p class="mt-4 text-sm leading-7 text-slate-600">{category.description}</p>
-
-              <div class="mt-5 flex flex-wrap gap-2">
-                {category.items.map((item) => (
-                  <span class="rounded-lg bg-slate-100 px-3 py-2 text-xs font-medium text-slate-700">{item}</span>
-                ))}
-              </div>
-
-              <div class="mt-5 border-t border-slate-100 pt-4">
-                <p class="text-xs leading-7 text-slate-500">
-                  <strong class="text-slate-800">مشتریان هدف:</strong> {category.buyers}
-                </p>
-              </div>
-
-              <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent(`سلام، برای تأمین عمده ${category.title} درخواست دارم.`)}`}
-                target="_blank" rel="noopener noreferrer"
-                class="mt-5 inline-flex text-sm font-bold text-orange-600 hover:text-orange-700">
-                استعلام این گروه کالا ←
+        <div class="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <span class="inline-flex rounded-full border border-teal-400/40 bg-teal-400/10 px-4 py-2 text-sm text-teal-200">
+              Hotel Supplies · B2B Sourcing
+            </span>
+            <h1 class="mt-6 text-3xl font-extrabold leading-relaxed md:text-5xl">
+              تأمین عمده محصولات هتلی و ملزومات اقامتی
+            </h1>
+            <p class="mt-6 max-w-2xl text-base leading-9 text-slate-300 md:text-lg">
+              منبع‌یابی و هماهنگی خرید عمده ملحفه، حوله، کالای خواب، لوازم حمام،
+              تجهیزات اتاق و اقلام مصرفی برای هتل‌ها، هتل‌آپارتمان‌ها و مجموعه‌های اقامتی.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href={`${whatsappUrl}?text=${encodeURIComponent('برای تأمین عمده محصولات هتلی درخواست دارم.')}`}
+                 class="rounded-xl bg-teal-400 px-6 py-3 font-bold text-slate-950 transition hover:bg-teal-300">
+                ثبت درخواست تأمین
               </a>
-            </article>
-          ))}
+              <a href="#products" class="rounded-xl border border-white/30 px-6 py-3 font-semibold text-white transition hover:bg-white/10">
+                مشاهده گروه محصولات
+              </a>
+            </div>
+            <p class="mt-5 text-sm leading-7 text-slate-400">
+              قیمت، موجودی و زمان تحویل پس از بررسی مشخصات و استعلام از تأمین‌کنندگان تعیین می‌شود.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur">
+            <div class="grid grid-cols-2 gap-3">
+              {['منسوجات هتلی', 'کالای خواب', 'لوازم حمام', 'تجهیزات اتاق', 'ملزومات پذیرایی', 'اقلام مصرفی'].map((item, index) => (
+                <div class="rounded-2xl border border-white/10 bg-slate-900/70 p-5">
+                  <span class="text-sm font-bold text-teal-300">0{index + 1}</span>
+                  <p class="mt-3 font-semibold text-white">{item}</p>
+                </div>
+              ))}
+            </div>
+            <div class="mt-4 rounded-2xl bg-teal-400/10 p-5">
+              <p class="font-bold text-teal-200">خرید سازمانی و پروژه‌ای</p>
+              <p class="mt-2 text-sm leading-7 text-slate-300">
+                درخواست خود را با ذکر تعداد، مشخصات کالا و محل تحویل ارسال کنید.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CUSTOM BRAND -->
-    <section class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
-      <div>
-        <span class="text-xs font-extrabold tracking-widest text-orange-600">PRIVATE LABEL & CUSTOM ORDERS</span>
-        <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#0B2345]">
-          سفارش محصولات هتلی با برند اختصاصی
-        </h2>
-        <p class="mt-5 text-sm leading-9 text-slate-600">
-          برخی هتل‌ها ترجیح می‌دهند محصولات مصرفی اتاق و ملزومات بهداشتی با نام،
-          لوگو و بسته‌بندی اختصاصی خود عرضه شوند. این موضوع می‌تواند در سفارش
-          شامپو، صابون، پک بهداشتی، دمپایی، حوله و منسوجات سفارشی بررسی شود.
+    <section id="products" class="mx-auto max-w-7xl px-5 py-16">
+      <div class="mx-auto mb-10 max-w-3xl text-center">
+        <span class="text-sm font-bold text-teal-700">PRODUCT CATEGORIES</span>
+        <h2 class="mt-3 text-2xl font-extrabold md:text-3xl">گروه محصولات قابل منبع‌یابی</h2>
+        <p class="mt-4 leading-8 text-slate-600">
+          برای هر گروه، مشخصات موردنیاز و حجم سفارش را اعلام کنید تا امکان تأمین بررسی شود.
         </p>
-        <p class="mt-4 text-sm leading-9 text-slate-600">
-          برای بررسی سفارش اختصاصی باید نوع محصول، طرح یا فایل لوگو، تعداد،
-          ابعاد، نوع بسته‌بندی و زمان مورد انتظار تولید مشخص باشد.
-          امکان اجرا و حداقل تیراژ به شرایط تولیدکننده وابسته است.
-        </p>
-        <a href={whatsappBuy} target="_blank" rel="noopener noreferrer"
-          class="mt-6 inline-flex rounded-xl bg-[#0B2345] px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-900">
-          درخواست تولید سفارشی
-        </a>
       </div>
 
-      <div class="rounded-3xl bg-orange-50 p-7 sm:p-10">
-        <h3 class="text-xl font-extrabold text-[#0B2345]">اطلاعات لازم برای سفارش اختصاصی</h3>
-        <ul class="mt-6 space-y-4 text-sm leading-7 text-slate-700">
-          {[
-            'نام محصول و نوع کاربرد',
-            'لوگو و مشخصات برند هتل',
-            'تعداد و حجم سفارش',
-            'نوع بسته‌بندی و ابعاد مورد نظر',
-            'مشخصات فنی و کیفیت مورد انتظار',
-            'زمان تحویل و محل دریافت کالا',
-          ].map((item) => (
-            <li class="flex items-start gap-3">
-              <span class="font-black text-orange-600">✓</span>
-              {item}
-            </li>
-          ))}
-        </ul>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {categories.map((category, index) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800">0{index + 1}</span>
+              <span class="text-xs font-semibold text-slate-400">B2B SUPPLY</span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold text-slate-900">{category.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">{category.description}</p>
+            <ul class="mt-5 space-y-2 border-t border-slate-100 pt-4">
+              {category.items.map((item) => (
+                <li class="flex gap-2 text-sm leading-7 text-slate-700">
+                  <span class="text-teal-600">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
 
-    <!-- BUYERS -->
-    <section class="bg-[#0B2345] py-16 text-white lg:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <span class="text-xs font-extrabold tracking-widest text-orange-300">B2B CUSTOMERS</span>
-          <h2 class="mt-3 text-3xl font-black leading-relaxed">
-            تأمین محصولات برای هتل‌ها و خریداران سازمانی
-          </h2>
-          <p class="mt-4 text-sm leading-8 text-slate-300">
-            این خدمات برای مجموعه‌هایی طراحی شده است که به خرید عمده،
-            تأمین دوره‌ای یا تجهیز بخش‌های مختلف خود نیاز دارند.
+    <section class="bg-slate-50 py-16">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2">
+        <div>
+          <span class="text-sm font-bold text-teal-700">OUR BUYERS</span>
+          <h2 class="mt-3 text-2xl font-extrabold">مخاطبان خدمات تأمین محصولات هتلی</h2>
+          <p class="mt-4 leading-8 text-slate-600">
+            خدمات منبع‌یابی برای مجموعه‌هایی طراحی شده که به خرید عمده، تأمین دوره‌ای
+            یا تجهیز و بازسازی فضاهای اقامتی نیاز دارند.
           </p>
         </div>
-
-        <div class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {buyerTypes.map((buyer) => (
-            <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm font-semibold text-slate-100">
-              <span class="mr-2 text-orange-400">✓</span>{buyer}
+        <div class="grid gap-3 sm:grid-cols-2">
+          {buyers.map((buyer) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-4 font-semibold text-slate-700 shadow-sm">
+              <span class="me-2 text-teal-600">✓</span>{buyer}
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- SUPPLIER NETWORK -->
-    <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-      <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
-        <div class="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <div>
-            <span class="text-xs font-extrabold tracking-widest text-orange-600">SUPPLIER PARTNERSHIP</span>
-            <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#0B2345]">
-              تولیدکننده یا تأمین‌کننده محصولات هتلی هستید؟
-            </h2>
-            <p class="mt-5 text-sm leading-8 text-slate-600">
-              اگر تولیدکننده، عمده‌فروش یا واردکننده ملزومات هتلی هستید،
-              می‌توانید برای معرفی محصولات و بررسی فرصت همکاری اطلاعات خود را ارسال کنید.
-            </p>
-            <a href={whatsappSupply} target="_blank" rel="noopener noreferrer"
-              class="mt-6 inline-flex rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white hover:bg-orange-600">
-              معرفی محصولات برای همکاری
-            </a>
+    <section class="mx-auto max-w-7xl px-5 py-16">
+      <div class="mx-auto mb-10 max-w-3xl text-center">
+        <span class="text-sm font-bold text-teal-700">HOW IT WORKS</span>
+        <h2 class="mt-3 text-2xl font-extrabold md:text-3xl">مراحل ثبت درخواست و تأمین کالا</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {process.map(([heading, body], index) => (
+          <div class="rounded-2xl border border-slate-200 p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700 text-lg font-extrabold text-white">
+              {index + 1}
+            </div>
+            <h3 class="mt-5 font-bold text-slate-900">{heading}</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">{body}</p>
           </div>
-
-          <div class="rounded-2xl bg-slate-50 p-6">
-            <h3 class="font-extrabold text-[#0B2345]">اطلاعات مورد نیاز تأمین‌کنندگان</h3>
-            <ul class="mt-5 space-y-3 text-sm leading-7 text-slate-600">
-              <li>• نام شرکت یا واحد تولیدی</li>
-              <li>• گروه محصولات و کاتالوگ</li>
-              <li>• تصاویر و مشخصات فنی کالا</li>
-              <li>• ظرفیت تولید یا عرضه</li>
-              <li>• حداقل مقدار سفارش</li>
-              <li>• شهر محل تولید و شرایط ارسال</li>
-              <li>• امکان تولید سفارشی و برند اختصاصی</li>
-            </ul>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
 
-    <!-- ORDER PROCESS -->
-    <section class="bg-slate-50 py-16 lg:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto max-w-2xl text-center">
-          <h2 class="text-3xl font-black text-[#0B2345]">مراحل ثبت سفارش عمده محصولات هتلی</h2>
-          <p class="mt-4 text-sm leading-8 text-slate-600">
-            برای بررسی درخواست خرید یا فروش، این مراحل دنبال می‌شوند.
+    <section class="bg-slate-950 py-16 text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:items-center">
+        <div>
+          <span class="text-sm font-bold text-teal-300">REQUEST A QUOTE</span>
+          <h2 class="mt-3 text-2xl font-extrabold md:text-3xl">برای استعلام محصولات هتلی چه اطلاعاتی ارسال کنید؟</h2>
+          <p class="mt-4 leading-8 text-slate-300">
+            هرچه مشخصات درخواست دقیق‌تر باشد، بررسی تأمین و دریافت پیشنهاد قابل مقایسه آسان‌تر خواهد بود.
           </p>
         </div>
-
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ['۱', 'ثبت درخواست', 'نام محصول، تعداد، کیفیت و محل تحویل را ارسال کنید.'],
-            ['۲', 'بررسی مشخصات', 'نیاز و شرایط سفارش برای منبع‌یابی بررسی می‌شود.'],
-            ['۳', 'بررسی تأمین‌کننده', 'امکان عرضه، مشخصات و شرایط فروش ارزیابی می‌شود.'],
-            ['۴', 'مذاکره تجاری', 'پیشنهادها و شرایط معامله میان طرفین بررسی می‌شود.'],
-          ].map(([number, heading, body]) => (
-            <article class="rounded-2xl border border-slate-200 bg-white p-6">
-              <span class="text-4xl font-black text-orange-500">{number}</span>
-              <h3 class="mt-4 font-extrabold text-[#0B2345]">{heading}</h3>
-              <p class="mt-3 text-sm leading-8 text-slate-600">{body}</p>
-            </article>
-          ))}
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <ul class="space-y-4 text-sm leading-7 text-slate-200">
+            {[
+              'نام محصول و گروه کالایی موردنیاز',
+              'تعداد یا حجم سفارش',
+              'ابعاد، جنس، وزن، رنگ و مشخصات فنی',
+              'برند یا تصویر نمونه مرجع، در صورت وجود',
+              'شهر و محل تحویل کالا',
+              'زمان مورد انتظار برای تحویل',
+              'بودجه یا محدوده قیمت هدف، در صورت مشخص‌بودن'
+            ].map((item) => (
+              <li class="flex gap-3">
+                <span class="font-bold text-teal-300">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a href={`${whatsappUrl}?text=${encodeURIComponent('درخواست استعلام محصولات هتلی:\nنوع کالا:\nتعداد:\nمشخصات:\nشهر مقصد:\nزمان تحویل:')}`}
+             class="mt-7 block rounded-xl bg-teal-400 px-5 py-4 text-center font-extrabold text-slate-950 transition hover:bg-teal-300">
+            ارسال درخواست در واتساپ
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-      <h2 class="text-2xl font-black text-[#0B2345] sm:text-3xl">
-        سؤالات متداول خرید و تأمین محصولات هتلی
-      </h2>
-
-      <div class="mt-8 space-y-3">
+    <section class="mx-auto max-w-4xl px-5 py-16">
+      <h2 class="mb-8 text-center text-2xl font-extrabold">سؤالات متداول درباره تأمین محصولات هتلی</h2>
+      <div class="space-y-4">
         {faqs.map((faq) => (
-          <details class="group rounded-xl border border-slate-200 bg-white p-5">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
-              {faq.q}
-              <span class="text-xl text-orange-600 transition group-open:rotate-45">+</span>
+          <details class="group rounded-xl border border-slate-200 p-5">
+            <summary class="cursor-pointer list-none font-bold text-slate-900">
+              <span class="flex items-center justify-between gap-4">
+                {faq.q}
+                <span class="text-xl text-teal-700 transition group-open:rotate-45">+</span>
+              </span>
             </summary>
-            <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
-              {faq.a}
-            </p>
+            <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">{faq.a}</p>
           </details>
         ))}
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="bg-orange-500 px-4 py-14 text-center text-white sm:px-6">
-      <h2 class="text-2xl font-black sm:text-3xl">برای خرید عمده ملزومات هتلی درخواست دارید؟</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-sm leading-8 text-orange-50">
-        نام محصولات، تعداد مورد نیاز و شهر محل تحویل را ارسال کنید تا امکان تأمین بررسی شود.
-      </p>
-      <a href={whatsappBuy} target="_blank" rel="noopener noreferrer"
-        class="mt-7 inline-flex rounded-xl bg-white px-8 py-4 text-sm font-extrabold text-orange-700 transition hover:bg-orange-50">
-        استعلام قیمت و ثبت درخواست
-      </a>
-    </section>
-
-    <!-- INTERNAL LINKS -->
-    <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h2 class="text-lg font-extrabold text-[#0B2345]">صفحات مرتبط</h2>
-      <div class="mt-5 flex flex-wrap gap-3">
-        <a href="/iran-market/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">بازار داخلی ایران</a>
-        <a href="/iran-market/products/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">تمام محصولات</a>
-        <a href="/sourcing/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">خدمات منبع‌یابی</a>
-        <a href="/buyers/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">درخواست‌های خرید</a>
-        <a href="/contact/" class="rounded-lg bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-orange-50">تماس با HubSourcing</a>
+    <section class="border-t border-slate-200 bg-slate-50 py-12">
+      <div class="mx-auto max-w-7xl px-5 text-center">
+        <h2 class="text-2xl font-extrabold">درخواست تأمین محصولات هتلی خود را ثبت کنید</h2>
+        <p class="mx-auto mt-4 max-w-2xl leading-8 text-slate-600">
+          برای خرید عمده، تجهیز هتل یا تأمین دوره‌ای ملزومات اقامتی، مشخصات سفارش را ارسال کنید.
+        </p>
+        <a href={whatsappUrl}
+           class="mt-6 inline-flex rounded-xl bg-teal-700 px-7 py-3 font-bold text-white transition hover:bg-teal-800">
+          ارتباط با واحد تأمین
+        </a>
+        <div class="mt-6 flex flex-wrap justify-center gap-5 text-sm text-slate-600">
+          <a href="/iran-market/" class="hover:text-teal-700">بازار داخلی ایران</a>
+          <a href="/iran-market/products/" class="hover:text-teal-700">فهرست محصولات</a>
+          <a href="/sourcing/" class="hover:text-teal-700">خدمات منبع‌یابی</a>
+          <a href="/contact/" class="hover:text-teal-700">تماس با ما</a>
+        </div>
       </div>
     </section>
-
   </main>
 </Layout>
