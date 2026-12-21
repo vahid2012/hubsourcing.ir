@@ -1,0 +1,311 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید عمده پشم گوسفندی | تأمین پشم خام و شسته‌شده در ایران';
+const description =
+  'تأمین و خرید عمده پشم گوسفندی در ایران؛ معرفی انواع پشم خام، پشم شسته‌شده و پشم مناسب قالیبافی و صنایع نساجی. ثبت درخواست تأمین و استعلام همکاری عمده.';
+
+const canonical = '/iran-market/products/sheep-wool/';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: `https://hubsourcing.ir${canonical}`,
+  inLanguage: 'fa-IR',
+  about: {
+    '@type': 'Product',
+    name: 'پشم گوسفندی',
+    category: 'مواد اولیه نساجی و الیاف طبیعی',
+    description:
+      'پشم گوسفندی خام و فرآوری‌شده برای استفاده در صنایع نساجی، قالیبافی و تولید محصولات پشمی.'
+  }
+};
+
+const waLink = `${SITE.whatsapp}?text=${encodeURIComponent(
+  'سلام، برای خرید عمده پشم گوسفندی درخواست اطلاعات و شرایط تأمین دارم.'
+)}`;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  jsonld={jsonld}
+>
+  <main class="mx-auto max-w-6xl px-4 py-8 md:py-12">
+    <Breadcrumbs
+      crumbs={[
+        { label: 'خانه', href: '/' },
+        { label: 'بازار داخلی ایران', href: '/iran-market/' },
+        { label: 'محصولات', href: '/iran-market/products/' },
+        { label: 'پشم گوسفندی' }
+      ]}
+    />
+
+    <section class="mt-8 rounded-3xl bg-stone-900 px-6 py-10 text-white md:px-12 md:py-14">
+      <div class="max-w-3xl">
+        <span class="inline-flex rounded-full bg-white/10 px-4 py-2 text-sm text-stone-200">
+          تأمین مواد اولیه صنایع نساجی
+        </span>
+
+        <h1 class="mt-5 text-3xl font-extrabold leading-relaxed md:text-5xl">
+          خرید عمده پشم گوسفندی در ایران
+        </h1>
+
+        <p class="mt-5 text-base leading-9 text-stone-200 md:text-lg">
+          هاب سورسینگ امکان ثبت درخواست خرید و تأمین پشم گوسفندی را برای
+          کارگاه‌های قالیبافی، تولیدکنندگان محصولات پشمی، واحدهای ریسندگی
+          و خریداران عمده فراهم می‌کند. نوع پشم، کیفیت، میزان سفارش و محل
+          تحویل، مبنای بررسی و معرفی تأمین‌کننده خواهد بود.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl bg-amber-400 px-6 py-3 font-bold text-stone-950 transition hover:bg-amber-300"
+          >
+            درخواست تأمین پشم
+          </a>
+          <a
+            href="#wool-types"
+            class="rounded-xl border border-white/30 px-6 py-3 font-bold text-white transition hover:bg-white/10"
+          >
+            مشاهده انواع پشم
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900 md:text-3xl">
+        بازار خرید و فروش پشم گوسفندی
+      </h2>
+      <p class="mt-4 leading-9 text-stone-700">
+        پشم گوسفندی یکی از الیاف طبیعی مورد استفاده در تولید نخ، فرش،
+        گلیم، پوشاک پشمی، عایق‌های طبیعی و برخی محصولات صنعتی است.
+        بازار این محصول به عواملی مانند نژاد گوسفند، ظرافت الیاف،
+        طول تار، رنگ، میزان ناخالصی، رطوبت، نحوه نگهداری و فرآوری بستگی دارد.
+      </p>
+      <p class="mt-3 leading-9 text-stone-700">
+        خریداران عمده معمولاً پیش از توافق نهایی، نمونه محصول و مشخصات
+        کیفی را بررسی می‌کنند. به همین دلیل در معاملات عمده پشم،
+        صرفاً اعلام وزن کافی نیست و باید نوع محصول و کیفیت مورد انتظار
+        به‌روشنی مشخص شود.
+      </p>
+    </section>
+
+    <section id="wool-types" class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900 md:text-3xl">
+        انواع پشم قابل تأمین
+      </h2>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">پشم خام گوسفندی</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            پشم جداشده از بدن گوسفند که هنوز مراحل شست‌وشو و پاک‌سازی
+            صنعتی را طی نکرده است. میزان ناخالصی، رطوبت، رنگ و یکنواختی
+            از عوامل مهم ارزیابی آن هستند.
+          </p>
+          <p class="mt-3 text-sm font-semibold text-amber-700">
+            مناسب برای خریداران و واحدهای فرآوری اولیه
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">پشم شسته‌شده</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            پشمی که طی فرآیند شست‌وشو بخشی از چربی، گردوغبار و آلودگی‌های
+            آن جدا شده است. کیفیت شست‌وشو و میزان باقی‌مانده ناخالصی
+            باید هنگام خرید بررسی شود.
+          </p>
+          <p class="mt-3 text-sm font-semibold text-amber-700">
+            مناسب برای واحدهای ریسندگی و فرآوری
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">پشم مناسب قالیبافی</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            پشمی که با توجه به ویژگی‌های الیاف، رنگ، طول و ظرافت آن
+            برای تولید نخ قالی و محصولات سنتی انتخاب می‌شود.
+            انتخاب نهایی باید متناسب با نوع نخ و کاربرد تولیدکننده باشد.
+          </p>
+          <p class="mt-3 text-sm font-semibold text-amber-700">
+            مناسب برای کارگاه‌های قالیبافی و تولید نخ
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-stone-200 p-6">
+          <h3 class="text-xl font-bold text-stone-900">پشم تفکیک‌شده بر اساس کیفیت</h3>
+          <p class="mt-3 leading-8 text-stone-600">
+            دسته‌بندی پشم بر اساس رنگ، ظرافت، طول الیاف و میزان ناخالصی
+            به خریدار کمک می‌کند محصول متناسب با خط تولید خود را انتخاب کند.
+          </p>
+          <p class="mt-3 text-sm font-semibold text-amber-700">
+            مناسب برای سفارش‌های عمده با مشخصات فنی مشخص
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-2xl bg-stone-50 p-6 md:p-9">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        چه عواملی قیمت پشم گوسفندی را تعیین می‌کنند؟
+      </h2>
+      <p class="mt-4 leading-9 text-stone-700">
+        قیمت پشم گوسفندی ثابت نیست و به شرایط عرضه و تقاضا، کیفیت محموله
+        و هزینه‌های آماده‌سازی و حمل بستگی دارد. هنگام استعلام قیمت،
+        موارد زیر باید مشخص شوند:
+      </p>
+
+      <ul class="mt-5 grid gap-3 text-stone-700 md:grid-cols-2">
+        <li class="rounded-xl bg-white p-4">نوع پشم: خام یا شسته‌شده</li>
+        <li class="rounded-xl bg-white p-4">رنگ و یکنواختی الیاف</li>
+        <li class="rounded-xl bg-white p-4">ظرافت و طول الیاف</li>
+        <li class="rounded-xl bg-white p-4">میزان ناخالصی و رطوبت</li>
+        <li class="rounded-xl bg-white p-4">وزن کل سفارش و نوع بسته‌بندی</li>
+        <li class="rounded-xl bg-white p-4">محل بارگیری و مقصد تحویل</li>
+      </ul>
+
+      <p class="mt-5 leading-8 text-stone-600">
+        برای مقایسه پیشنهادها، بهتر است قیمت بر مبنای مشخصات یکسان،
+        وزن خالص و شرایط تحویل مشابه بررسی شود.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        خدمات هاب سورسینگ برای خریداران عمده
+      </h2>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-stone-200 p-5">
+          <h3 class="font-bold text-stone-900">دریافت مشخصات سفارش</h3>
+          <p class="mt-2 leading-8 text-stone-600">
+            ثبت نوع پشم، کیفیت مورد انتظار، مقدار و محل تحویل.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 p-5">
+          <h3 class="font-bold text-stone-900">بررسی تأمین‌کنندگان</h3>
+          <p class="mt-2 leading-8 text-stone-600">
+            بررسی امکان تأمین و دریافت پیشنهاد از عرضه‌کنندگان مرتبط.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-stone-200 p-5">
+          <h3 class="font-bold text-stone-900">هماهنگی معامله</h3>
+          <p class="mt-2 leading-8 text-stone-600">
+            هماهنگی اولیه درباره نمونه، قیمت، مقدار و شرایط تحویل.
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-5 text-sm leading-8 text-stone-500">
+        معرفی تأمین‌کننده و هماهنگی اولیه به معنی تضمین کیفیت، موجودی،
+        قیمت یا انجام معامله نیست. مشخصات و شرایط نهایی باید مستقیماً
+        با طرف معامله بررسی و تأیید شود.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-extrabold text-stone-900">
+        پرسش‌های متداول درباره خرید عمده پشم
+      </h2>
+
+      <div class="mt-5 space-y-4">
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            برای خرید عمده پشم گوسفندی چه اطلاعاتی لازم است؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            نوع پشم، خام یا شسته‌شده بودن، کیفیت، مقدار مورد نیاز،
+            محل تحویل و کاربرد نهایی باید مشخص شود.
+          </p>
+        </details>
+
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            آیا امکان تأمین پشم برای کارخانه‌های ریسندگی وجود دارد؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            درخواست کارخانه‌ها بر اساس مشخصات فنی مورد نیاز بررسی
+            می‌شود و امکان تأمین به موجودی و ظرفیت عرضه‌کنندگان بستگی دارد.
+          </p>
+        </details>
+
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            قیمت پشم خام با پشم شسته‌شده چه تفاوتی دارد؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            هزینه فرآوری، افت وزن پس از شست‌وشو، کیفیت نهایی و شرایط
+            عرضه بر تفاوت قیمت اثر می‌گذارند. مقایسه باید بر اساس
+            وزن خالص و مشخصات کیفی انجام شود.
+          </p>
+        </details>
+
+        <details class="rounded-xl border border-stone-200 p-5">
+          <summary class="cursor-pointer font-bold text-stone-900">
+            چگونه درخواست خرید پشم ثبت کنیم؟
+          </summary>
+          <p class="mt-3 leading-8 text-stone-600">
+            از طریق واتساپ هاب سورسینگ، نوع پشم، مقدار مورد نیاز
+            و شهر مقصد را ارسال کنید تا درخواست بررسی شود.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-amber-50 p-7 md:p-10">
+      <h2 class="text-2xl font-extrabold text-stone-900 md:text-3xl">
+        درخواست خرید عمده پشم گوسفندی
+      </h2>
+      <p class="mt-4 max-w-3xl leading-9 text-stone-700">
+        اگر کارخانه، کارگاه نساجی، تولیدکننده نخ یا خریدار عمده هستید،
+        مشخصات سفارش خود را ارسال کنید. مقدار مورد نیاز، نوع پشم،
+        کیفیت و شهر مقصد را بنویسید تا امکان تأمین بررسی شود.
+      </p>
+      <a
+        href={waLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 inline-flex rounded-xl bg-stone-900 px-7 py-3 font-bold text-white transition hover:bg-stone-700"
+      >
+        استعلام و ثبت درخواست در واتساپ
+      </a>
+    </section>
+
+    <nav class="mt-12 border-t border-stone-200 pt-7" aria-label="محصولات مرتبط">
+      <h2 class="text-lg font-bold text-stone-900">محصولات مرتبط</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a
+          href="/iran-market/products/phyto-original/"
+          class="rounded-lg bg-stone-100 px-4 py-2 text-sm text-stone-700 hover:bg-stone-200"
+        >
+          قرص فیتو اصل
+        </a>
+        <a
+          href="/iran-market/products/bioxin-products/"
+          class="rounded-lg bg-stone-100 px-4 py-2 text-sm text-stone-700 hover:bg-stone-200"
+        >
+          محصولات بایوکسین ترکیه
+        </a>
+        <a
+          href="/iran-market/"
+          class="rounded-lg bg-stone-100 px-4 py-2 text-sm text-stone-700 hover:bg-stone-200"
+        >
+          بازار داخلی ایران
+        </a>
+      </div>
+    </nav>
+  </main>
+</Layout>
