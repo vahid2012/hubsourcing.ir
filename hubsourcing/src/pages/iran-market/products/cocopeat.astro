@@ -1,0 +1,315 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید عمده کوکوپیت | قیمت و تأمین کوکوپیت گلخانه‌ای در ایران';
+const description =
+  'استعلام خرید عمده کوکوپیت گلخانه‌ای، پیت ماس نارگیل، کوکوچیپس و بلوک فشرده کوکوپیت؛ بررسی مشخصات فنی، EC، pH، شوری، بسته‌بندی و شرایط تأمین در ایران.';
+
+const whatsappMessage = encodeURIComponent(
+  'سلام، برای خرید عمده کوکوپیت گلخانه‌ای درخواست قیمت، مشخصات فنی و شرایط تأمین دارم.'
+);
+const whatsappUrl = `${SITE.whatsappUrl}?text=${whatsappMessage}`;
+
+const faqs = [
+  {
+    q: 'کوکوپیت چیست و از چه ماده‌ای تولید می‌شود؟',
+    a: 'کوکوپیت از فرآوری پوسته و الیاف میوه نارگیل تولید می‌شود و به‌عنوان یکی از مواد اولیه رایج در تهیه بستر کشت گلخانه‌ای و باغبانی کاربرد دارد.',
+  },
+  {
+    q: 'چه انواعی از کوکوپیت در بازار وجود دارد؟',
+    a: 'کوکوپیت ممکن است به شکل بلوک فشرده، قالب، پودر، الیاف و ترکیب کوکوپیت و کوکوچیپس عرضه شود. انتخاب نوع مناسب به سیستم کشت و نیاز مصرف‌کننده بستگی دارد.',
+  },
+  {
+    q: 'هنگام خرید کوکوپیت چه مشخصاتی مهم است؟',
+    a: 'EC، pH، میزان شوری، ظرفیت نگهداری آب، نسبت هوا به آب، اندازه ذرات، میزان الیاف و وجود آلودگی یا مواد ناخواسته باید بررسی شود.',
+  },
+  {
+    q: 'آیا کوکوپیت برای کشت هیدروپونیک مناسب است؟',
+    a: 'برخی انواع کوکوپیت در سیستم‌های هیدروپونیک استفاده می‌شوند؛ اما مناسب‌بودن آن به کیفیت فرآوری، شست‌وشو، بافرینگ، دانه‌بندی و مدیریت تغذیه بستگی دارد.',
+  },
+  {
+    q: 'قیمت کوکوپیت عمده چگونه تعیین می‌شود؟',
+    a: 'قیمت به کشور و کارخانه تولیدکننده، کیفیت، نوع محصول، وزن و ابعاد بلوک، میزان سفارش، هزینه حمل و محل تحویل وابسته است.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'کوکوپیت گلخانه‌ای',
+  description,
+  category: 'بستر کشت و نهاده کشاورزی',
+  offers: {
+    '@type': 'Offer',
+    url: 'https://hubsourcing.ir/iran-market/products/cocopeat/',
+    priceCurrency: 'IRR',
+    availability: 'https://schema.org/InStock',
+    description: 'قیمت و موجودی بر اساس استعلام از تأمین‌کننده',
+  },
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical="https://hubsourcing.ir/iran-market/products/cocopeat/"
+  jsonld={jsonLd}
+>
+  <main class="bg-white text-slate-800">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        crumbs={[
+          { label: 'خانه', href: '/' },
+          { label: 'بازار داخلی ایران', href: '/iran-market/' },
+          { label: 'محصولات', href: '/iran-market/products/' },
+          { label: 'کوکوپیت گلخانه‌ای' },
+        ]}
+      />
+
+      <section class="mt-8 grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
+        <div>
+          <span class="inline-flex rounded-full bg-green-50 px-4 py-2 text-sm font-bold text-green-800">
+            تأمین بستر کشت و نهاده گلخانه‌ای
+          </span>
+
+          <h1 class="mt-5 text-3xl font-black leading-relaxed text-slate-900 md:text-4xl">
+            خرید عمده کوکوپیت برای گلخانه و کشت هیدروپونیک
+          </h1>
+
+          <p class="mt-5 text-lg leading-9 text-slate-600">
+            تأمین و منبع‌یابی کوکوپیت در انواع بلوک فشرده، قالب، الیاف و ترکیبات
+            کوکوپیت و کوکوچیپس برای گلخانه‌ها، تولیدکنندگان نشا و مراکز توزیع
+            نهاده‌های کشاورزی. مشخصات محصول، کیفیت فرآوری و شرایط تحویل پیش از
+            ثبت سفارش بررسی می‌شود.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-green-600 px-6 py-4 font-bold text-white shadow-sm transition hover:bg-green-700"
+            >
+              استعلام قیمت عمده
+            </a>
+            <a
+              href="#types"
+              class="rounded-xl border border-slate-300 px-6 py-4 font-bold text-slate-700 transition hover:bg-slate-50"
+            >
+              انواع کوکوپیت
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-green-100 bg-green-50 p-6">
+          <h2 class="text-xl font-extrabold text-slate-900">مشخصات کلی محصول</h2>
+          <ul class="mt-5 space-y-4 text-base leading-8 text-slate-700">
+            <li><strong>نام انگلیسی:</strong> Cocopeat / Coir Pith</li>
+            <li><strong>ماده اولیه:</strong> پوسته و الیاف نارگیل</li>
+            <li><strong>گروه مصرف:</strong> گلخانه، نشا و باغبانی</li>
+            <li><strong>شکل عرضه:</strong> بلوک، قالب، الیاف و ترکیبی</li>
+            <li><strong>قیمت:</strong> بر اساس کیفیت و حجم سفارش</li>
+          </ul>
+          <p class="mt-5 rounded-xl bg-white p-4 text-sm leading-7 text-slate-600">
+            کیفیت کوکوپیت به فرآوری، شست‌وشو، بافرینگ و آنالیز هر محموله وابسته است.
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">کوکوپیت چیست؟</h2>
+        <div class="mt-5 space-y-4 text-base leading-9 text-slate-700">
+          <p>
+            کوکوپیت یا Coir Pith ماده‌ای آلی است که از فرآوری پوسته و الیاف
+            نارگیل به دست می‌آید. این ماده به دلیل ویژگی‌های فیزیکی خود در تهیه
+            بسترهای کشت، تولید نشا، گلخانه‌داری و برخی کاربردهای باغبانی استفاده
+            می‌شود.
+          </p>
+          <p>
+            کوکوپیت می‌تواند به‌تنهایی یا در ترکیب با سایر مواد بستر کشت استفاده
+            شود. انتخاب محصول مناسب باید بر اساس نوع گیاه، روش آبیاری، سیستم
+            کشت و نتایج آزمایشگاهی انجام شود.
+          </p>
+        </div>
+      </section>
+
+      <section id="types" class="mt-14 scroll-mt-24">
+        <h2 class="text-2xl font-extrabold text-slate-900">انواع کوکوپیت برای خرید عمده</h2>
+
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۱. بلوک فشرده کوکوپیت</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              محصول فشرده برای حمل‌ونقل و انبارداری؛ پس از افزودن آب، حجم آن
+              افزایش پیدا می‌کند. وزن و حجم بازشده باید از فروشنده استعلام شود.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۲. کوکوپیت قالبی</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              در قالب‌ها و اندازه‌های مختلف عرضه می‌شود و انتخاب آن به میزان
+              مصرف، شیوه آماده‌سازی و امکانات مجموعه مصرف‌کننده بستگی دارد.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۳. کوکوپیت پودری</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              بخش ریزتر فرآوری‌شده پوسته نارگیل است. اندازه ذرات و میزان مواد
+              ریز باید با توجه به کاربرد موردنظر بررسی شود.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">۴. ترکیب کوکوپیت و کوکوچیپس</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              ترکیبی از ذرات کوکوپیت و قطعات درشت‌تر پوسته نارگیل است. نسبت
+              ترکیب و اندازه قطعات بر ویژگی‌های فیزیکی بستر اثر می‌گذارد.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">کاربردهای کوکوپیت</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            'تولید نشا و گیاهان جوان',
+            'گلخانه‌های سبزی و صیفی',
+            'کشت هیدروپونیک',
+            'پرورش گل و گیاه زینتی',
+            'ترکیب با سایر بسترهای کشت',
+            'تولید و بسته‌بندی بسترهای آماده',
+          ].map((item) => (
+            <div class="rounded-xl bg-slate-50 p-5 font-bold leading-7 text-slate-700">
+              {item}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">چک‌لیست کنترل کیفیت کوکوپیت</h2>
+        <p class="mt-4 text-base leading-9 text-slate-700">
+          برای جلوگیری از خرید محصول نامناسب، صرفاً به قیمت یا ظاهر بلوک فشرده
+          اکتفا نکنید. مدارک و مشخصات فنی هر محموله را بررسی کنید.
+        </p>
+
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full min-w-[540px] text-right text-sm sm:text-base">
+            <thead class="bg-slate-100">
+              <tr>
+                <th class="p-4 font-extrabold">شاخص</th>
+                <th class="p-4 font-extrabold">دلیل اهمیت</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="p-4 font-bold">EC</td>
+                <td class="p-4">بررسی میزان املاح محلول</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">pH</td>
+                <td class="p-4">ارزیابی شرایط اسیدی یا قلیایی بستر</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">شوری</td>
+                <td class="p-4">بررسی خطر وجود نمک‌های نامطلوب</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">ظرفیت نگهداری آب</td>
+                <td class="p-4">ارزیابی رفتار بستر در مدیریت آبیاری</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">دانه‌بندی</td>
+                <td class="p-4">تأثیر بر تخلخل و نسبت هوا به آب</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">بافرینگ و شست‌وشو</td>
+                <td class="p-4">بررسی فرآوری و وضعیت کلسیم و پتاسیم قابل تبادل</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">وزن و حجم بازشده</td>
+                <td class="p-4">مقایسه اقتصادی پیشنهادهای تأمین‌کنندگان</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">تفاوت کوکوپیت و PC Peat</h2>
+        <p class="mt-4 text-base leading-9 text-slate-700">
+          کوکوپیت از پوسته و الیاف نارگیل تولید می‌شود؛ اما PC Peat مورد معرفی
+          در سایت، بر پایه ضایعات نیشکر است. این دو محصول جایگزین قطعی یکدیگر
+          نیستند و انتخاب میان آن‌ها باید بر اساس مشخصات فنی، آزمون محصول و
+          نیاز کشت انجام شود.
+        </p>
+        <a
+          href="/iran-market/products/pc-peat/"
+          class="mt-4 inline-flex font-bold text-green-700 hover:text-green-900"
+        >
+          مشاهده صفحه خرید عمده PC Peat
+        </a>
+      </section>
+
+      <section class="mt-14 rounded-3xl bg-slate-900 p-7 text-white md:p-10">
+        <h2 class="text-2xl font-extrabold">استعلام قیمت و خرید عمده کوکوپیت</h2>
+        <p class="mt-4 text-base leading-9 text-slate-200">
+          برای دریافت پیشنهاد تأمین، نوع کوکوپیت، مقدار سفارش، شهر مقصد و
+          مشخصات موردنیاز خود را ارسال کنید. قیمت نهایی پس از بررسی کیفیت،
+          موجودی و شرایط حمل اعلام می‌شود.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex rounded-xl bg-green-500 px-7 py-4 font-extrabold text-white transition hover:bg-green-600"
+        >
+          درخواست قیمت در واتساپ
+        </a>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">سؤالات متداول خرید کوکوپیت</h2>
+        <div class="mt-5 space-y-4">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-slate-200 p-5">
+              <summary class="cursor-pointer list-none font-extrabold leading-8 text-slate-800">
+                <span class="flex items-center justify-between gap-4">
+                  {faq.q}
+                  <span class="text-xl text-green-700">+</span>
+                </span>
+              </summary>
+              <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14 border-t border-slate-200 pt-8">
+        <h2 class="text-xl font-extrabold text-slate-900">محصولات دیگر بازار داخلی</h2>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/iran-market/products/pc-peat/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            PC Peat
+          </a>
+          <a href="/iran-market/products/sheep-wool/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            پشم گوسفندی
+          </a>
+          <a href="/iran-market/products/dried-apples/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            سیب خشک
+          </a>
+          <a href="/iran-market/products/tobacco-waste/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            ضایعات توتون
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
