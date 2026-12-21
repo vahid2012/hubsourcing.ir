@@ -1,0 +1,277 @@
+
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید عمده پی‌سی‌پیت (PC Peat) برای گلخانه | بستر کشت تولیدشده از ضایعات نیشکر';
+const description =
+  'استعلام خرید عمده PC Peat برای گلخانه و کشت‌های تجاری؛ بستر کشت تولیدشده از ضایعات نیشکر. بررسی مشخصات فنی، بسته‌بندی، حجم سفارش و شرایط تأمین در ایران.';
+
+const faqs = [
+  {
+    q: 'پی‌سی‌پیت (PC Peat) چیست؟',
+    a: 'در این صفحه منظور از PC Peat، بستر کشت تولیدشده از ضایعات نیشکر است که برای بررسی و تأمین نیاز گلخانه‌ها و کشت‌های تجاری عرضه می‌شود. مشخصات دقیق محصول باید بر اساس آنالیز تولیدکننده تأیید شود.',
+  },
+  {
+    q: 'آیا PC Peat همان کوکوپیت است؟',
+    a: 'خیر. کوکوپیت از الیاف و پوسته فرآوری‌شده نارگیل تولید می‌شود؛ اما محصول معرفی‌شده در این صفحه بر پایه ضایعات نیشکر است. این دو محصول از نظر ماده اولیه یکسان نیستند.',
+  },
+  {
+    q: 'برای خرید عمده چه مشخصاتی باید بررسی شود؟',
+    a: 'مقدار pH و EC، میزان شوری، اندازه ذرات، ظرفیت نگهداری آب، میزان رطوبت، نسبت کربن به نیتروژن و نتایج آزمایش‌های مرتبط باید از تولیدکننده دریافت و بررسی شود.',
+  },
+  {
+    q: 'آیا امکان تأمین برای گلخانه‌ها وجود دارد؟',
+    a: 'امکان بررسی درخواست تأمین عمده برای گلخانه‌ها، مراکز تولید نشا و مجموعه‌های کشاورزی وجود دارد. مقدار سفارش، محل تحویل و مشخصات موردنیاز باید پیش از اعلام شرایط نهایی مشخص شود.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'PC Peat بستر کشت تولیدشده از ضایعات نیشکر',
+  description,
+  category: 'بستر کشت و نهاده گلخانه‌ای',
+  brand: {
+    '@type': 'Brand',
+    name: 'PC Peat',
+  },
+  offers: {
+    '@type': 'Offer',
+    url: 'https://hubsourcing.ir/iran-market/products/pc-peat/',
+    priceCurrency: 'IRR',
+    availability: 'https://schema.org/InStock',
+    description: 'قیمت و موجودی بر اساس استعلام و تأیید تأمین‌کننده',
+  },
+};
+
+const whatsappMessage = encodeURIComponent(
+  'سلام، برای خرید عمده PC Peat تولیدشده از ضایعات نیشکر و مصرف گلخانه‌ای، درخواست اطلاعات فنی و قیمت دارم.'
+);
+
+const whatsappUrl = `${SITE.whatsappUrl}?text=${whatsappMessage}`;
+---
+
+<Layout title={title} description={description} canonical="https://hubsourcing.ir/iran-market/products/pc-peat/" jsonld={jsonLd}>
+  <main class="bg-white text-slate-800">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        crumbs={[
+          { label: 'خانه', href: '/' },
+          { label: 'بازار داخلی ایران', href: '/iran-market/' },
+          { label: 'محصولات', href: '/iran-market/products/' },
+          { label: 'پی‌سی‌پیت گلخانه‌ای' },
+        ]}
+      />
+
+      <section class="mt-8 grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
+        <div>
+          <span class="inline-flex rounded-full bg-green-50 px-4 py-2 text-sm font-bold text-green-800">
+            تأمین و منبع‌یابی نهاده‌های گلخانه‌ای
+          </span>
+
+          <h1 class="mt-5 text-3xl font-black leading-relaxed text-slate-900 md:text-4xl">
+            خرید عمده پی‌سی‌پیت (PC Peat) برای گلخانه
+          </h1>
+
+          <p class="mt-5 text-lg leading-9 text-slate-600">
+            بررسی و تأمین بستر کشت تولیدشده از ضایعات نیشکر برای گلخانه‌ها،
+            تولیدکنندگان نشا و مجموعه‌های کشاورزی. امکان استعلام مشخصات فنی،
+            بسته‌بندی، ظرفیت تأمین و شرایط تحویل پیش از ثبت سفارش وجود دارد.
+          </p>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-green-600 px-6 py-4 text-base font-bold text-white shadow-sm transition hover:bg-green-700"
+            >
+              استعلام قیمت و شرایط خرید
+            </a>
+            <a
+              href="#technical-specs"
+              class="rounded-xl border border-slate-300 px-6 py-4 text-base font-bold text-slate-700 transition hover:bg-slate-50"
+            >
+              مشاهده مشخصات فنی
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-green-100 bg-green-50 p-6">
+          <h2 class="text-xl font-extrabold text-slate-900">اطلاعات محصول</h2>
+          <ul class="mt-5 space-y-4 text-base leading-8 text-slate-700">
+            <li><strong>نام محصول:</strong> PC Peat</li>
+            <li><strong>ماده اولیه معرفی‌شده:</strong> ضایعات نیشکر</li>
+            <li><strong>گروه مصرف:</strong> گلخانه و کشاورزی</li>
+            <li><strong>نوع درخواست:</strong> خرید عمده و تأمین سازمانی</li>
+            <li><strong>قیمت:</strong> بر اساس مشخصات، حجم سفارش و محل تحویل</li>
+          </ul>
+          <p class="mt-5 rounded-xl bg-white p-4 text-sm leading-7 text-slate-600">
+            مشخصات نهایی محصول باید با برگه آنالیز و اطلاعات فنی تولیدکننده تطبیق داده شود.
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">PC Peat چه کاربردی دارد؟</h2>
+        <div class="mt-5 space-y-4 text-base leading-9 text-slate-700">
+          <p>
+            PC Peat معرفی‌شده در این صفحه، بستری برای بررسی و استفاده در سیستم‌های
+            کشت گلخانه‌ای است که ماده اولیه آن ضایعات نیشکر عنوان شده است.
+            استفاده از مواد جانبی کشاورزی در تولید بسترهای کشت می‌تواند بخشی از
+            مسیر ارزش‌آفرینی از پسماندهای کشاورزی باشد؛ با این حال، مناسب‌بودن
+            محصول برای هر نوع کشت به فرآوری، کیفیت و نتایج آزمایشگاهی آن بستگی دارد.
+          </p>
+          <p>
+            پیش از خرید، باید مشخص شود محصول برای کشت مستقیم، ترکیب با سایر بسترها،
+            تولید نشا یا کاربرد مشخص دیگری طراحی شده است. صرفاً نام PC Peat برای
+            ارزیابی کیفیت و انتخاب محصول کافی نیست.
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">تفاوت PC Peat و کوکوپیت</h2>
+        <p class="mt-4 text-base leading-9 text-slate-700">
+          این دو محصول نباید با یکدیگر اشتباه گرفته شوند. تفاوت اصلی آن‌ها در ماده
+          اولیه است و همین موضوع می‌تواند بر ویژگی‌های فیزیکی و شیمیایی بستر کشت
+          تأثیر بگذارد.
+        </p>
+
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full min-w-[520px] text-right text-sm sm:text-base">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="p-4 font-extrabold">معیار</th>
+                <th class="p-4 font-extrabold">PC Peat معرفی‌شده</th>
+                <th class="p-4 font-extrabold">کوکوپیت</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr>
+                <td class="p-4 font-bold">ماده اولیه</td>
+                <td class="p-4">ضایعات نیشکر</td>
+                <td class="p-4">پوسته و الیاف نارگیل</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">گروه محصول</td>
+                <td class="p-4">بستر کشت فرآوری‌شده</td>
+                <td class="p-4">بستر کشت فرآوری‌شده</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">معیار انتخاب</td>
+                <td class="p-4">آنالیز و آزمون محصول</td>
+                <td class="p-4">آنالیز و آزمون محصول</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="technical-specs" class="mt-14 scroll-mt-24">
+        <h2 class="text-2xl font-extrabold text-slate-900">مشخصات فنی ضروری پیش از خرید</h2>
+        <p class="mt-4 text-base leading-9 text-slate-700">
+          برای خرید حرفه‌ای و جلوگیری از سفارش محصول نامناسب، از فروشنده یا
+          تولیدکننده برگه مشخصات فنی و نتایج آزمایش محصول را درخواست کنید.
+        </p>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          {[
+            ['pH', 'میزان اسیدی یا قلیایی بودن بستر'],
+            ['EC', 'هدایت الکتریکی و شاخص مرتبط با املاح محلول'],
+            ['میزان شوری', 'بررسی سطح نمک‌های محلول'],
+            ['اندازه ذرات', 'یکنواختی و دانه‌بندی محصول'],
+            ['ظرفیت نگهداری آب', 'رفتار بستر در جذب و نگهداری رطوبت'],
+            ['نسبت کربن به نیتروژن', 'اطلاعات مهم برای ارزیابی ماده آلی'],
+            ['رطوبت محصول', 'درصد رطوبت هنگام بسته‌بندی و تحویل'],
+            ['آزمون آلودگی', 'بررسی آلودگی‌های احتمالی و عوامل نامطلوب'],
+          ].map(([name, detail]) => (
+            <div class="rounded-xl border border-slate-200 p-5">
+              <h3 class="font-extrabold text-slate-900">{name}</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">{detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-5 rounded-xl border-r-4 border-amber-400 bg-amber-50 p-4 text-sm leading-8 text-slate-700">
+          هیچ مقدار استاندارد یا عدد فنی ثابتی بدون آنالیز همان محصول اعلام نمی‌شود.
+          انتخاب بستر باید با توجه به نوع گیاه، سیستم آبیاری و شرایط کشت انجام شود.
+        </p>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">خریداران عمده این محصول</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            'گلخانه‌های تولید سبزی و صیفی',
+            'تولیدکنندگان نشا و نهال',
+            'مجموعه‌های کشت هیدروپونیک',
+            'تأمین‌کنندگان نهاده‌های کشاورزی',
+            'شرکت‌های طراحی و تجهیز گلخانه',
+            'مراکز توزیع بسترهای کشت',
+          ].map((item) => (
+            <div class="rounded-xl bg-slate-50 p-5 font-bold leading-7 text-slate-700">
+              {item}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14 rounded-3xl bg-slate-900 p-7 text-white md:p-10">
+        <h2 class="text-2xl font-extrabold">استعلام خرید عمده PC Peat</h2>
+        <p class="mt-4 text-base leading-9 text-slate-200">
+          برای دریافت پیشنهاد تأمین، مقدار موردنیاز، شهر محل تحویل، نوع مصرف و
+          مشخصات فنی مورد انتظار را ارسال کنید. پس از بررسی اطلاعات تأمین‌کننده،
+          امکان پیگیری قیمت و شرایط سفارش فراهم می‌شود.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex rounded-xl bg-green-500 px-7 py-4 font-extrabold text-white transition hover:bg-green-600"
+        >
+          ارسال درخواست در واتساپ
+        </a>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-slate-900">سؤالات متداول خرید PC Peat</h2>
+        <div class="mt-5 space-y-4">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-slate-200 p-5">
+              <summary class="cursor-pointer list-none font-extrabold leading-8 text-slate-800">
+                <span class="flex items-center justify-between gap-4">
+                  {faq.q}
+                  <span class="text-xl text-green-700">+</span>
+                </span>
+              </summary>
+              <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-14 border-t border-slate-200 pt-8">
+        <h2 class="text-xl font-extrabold text-slate-900">سایر محصولات و فرصت‌های تأمین</h2>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="/iran-market/products/cocopeat/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            کوکوپیت
+          </a>
+          <a href="/iran-market/products/sheep-wool/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            پشم گوسفندی
+          </a>
+          <a href="/iran-market/products/dried-apples/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            سیب خشک
+          </a>
+          <a href="/iran-market/products/tobacco-waste/" class="rounded-lg bg-slate-100 px-4 py-3 font-bold text-slate-700 hover:bg-slate-200">
+            ضایعات توتون
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
