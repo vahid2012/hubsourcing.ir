@@ -3,307 +3,252 @@
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../data/site';
-import { MARKET_PRODUCTS, MARKET_SEO } from '../../data/iran-market';
 
-const jsonld = {
+const title = 'بازار داخلی ایران | خرید عمده، فروش و تأمین محصولات';
+const description =
+  'هاب خرید و فروش عمده و منبع‌یابی محصولات در بازار ایران؛ ارتباط خریداران و تأمین‌کنندگان محصولات کشاورزی، گلخانه‌ای، آرایشی و بهداشتی و مواد اولیه.';
+
+const whatsappMessage = encodeURIComponent(
+  'سلام، برای خرید یا فروش عمده در بازار داخلی ایران درخواست همکاری و منبع‌یابی دارم.'
+);
+const whatsappUrl = `${SITE.whatsappUrl}?text=${whatsappMessage}`;
+
+const products = [
+  {
+    title: 'قرص فیتو اصل',
+    english: 'Original Phyto Supplements',
+    description: 'بررسی تأمین محصولات برند Phyto و درخواست خرید عمده با مدارک اصالت و مجوزهای لازم.',
+    href: '/iran-market/products/phyto-original/',
+    category: 'مکمل و محصولات مراقبتی',
+  },
+  {
+    title: 'محصولات Bioxcin ترکیه',
+    english: 'Bioxcin Turkey Products',
+    description: 'منبع‌یابی شامپو و سایر محصولات مراقبت از مو و پوست برند Bioxcin.',
+    href: '/iran-market/products/bioxin-products/',
+    category: 'آرایشی و بهداشتی',
+  },
+  {
+    title: 'پشم گوسفندی',
+    english: 'Sheep Wool',
+    description: 'بررسی خرید و فروش عمده پشم خام، شسته‌شده و مواد اولیه موردنیاز نساجی.',
+    href: '/iran-market/products/sheep-wool/',
+    category: 'مواد اولیه و کشاورزی',
+  },
+  {
+    title: 'سیب خشک',
+    english: 'Dried Apples',
+    description: 'ارتباط با تأمین‌کنندگان و خریداران عمده سیب خشک برای بازار داخلی و صنایع غذایی.',
+    href: '/iran-market/products/dried-apples/',
+    category: 'محصولات غذایی',
+  },
+  {
+    title: 'پی‌سی‌پیت گلخانه‌ای',
+    english: 'PC Peat',
+    description: 'بستر کشت تولیدشده از ضایعات نیشکر برای بررسی و تأمین نیاز گلخانه‌ها.',
+    href: '/iran-market/products/pc-peat/',
+    category: 'نهاده‌های گلخانه‌ای',
+  },
+  {
+    title: 'کوکوپیت',
+    english: 'Cocopeat',
+    description: 'استعلام کوکوپیت بلوکی، قالبی، پودری و ترکیبات کوکوپیت و کوکوچیپس.',
+    href: '/iran-market/products/cocopeat/',
+    category: 'نهاده‌های گلخانه‌ای',
+  },
+  {
+    title: 'ضایعات توتون و خاک توتون',
+    english: 'Tobacco Waste',
+    description: 'بررسی درخواست خرید و فروش عمده ضایعات توتون با رعایت الزامات قانونی.',
+    href: '/iran-market/products/tobacco-waste/',
+    category: 'مواد اولیه و ضایعات صنعتی',
+  },
+];
+
+const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: MARKET_SEO.title,
-  description: MARKET_SEO.description,
-  url: MARKET_SEO.canonical,
-  inLanguage: 'fa-IR',
+  name: 'بازار داخلی ایران',
+  description,
+  url: 'https://hubsourcing.ir/iran-market/',
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: MARKET_PRODUCTS.map((product, index) => ({
+    itemListElement: products.map((product, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: product.name,
-      url: `https://hubsourcing.ir${product.href}`
-    }))
-  }
+      name: product.title,
+      url: `https://hubsourcing.ir${product.href}`,
+    })),
+  },
 };
-
-const faqs = [
-  {
-    q: 'HubSourcing در بازار داخلی ایران چه خدماتی ارائه می‌دهد؟',
-    a: 'خدمات ما شامل شناسایی تولیدکنندگان و تأمین‌کنندگان، ارتباط خریدار و فروشنده، دریافت مشخصات کالا، استعلام قیمت و پیگیری اولیه مذاکرات تجاری است.'
-  },
-  {
-    q: 'آیا امکان خرید مستقیم از تولیدکننده وجود دارد؟',
-    a: 'هدف ما فراهم کردن ارتباط مستقیم با تولیدکنندگان و عرضه‌کنندگان است. امکان خرید مستقیم به نوع محصول، ظرفیت تأمین‌کننده و شرایط توافق طرفین بستگی دارد.'
-  },
-  {
-    q: 'چگونه قیمت عمده محصولات را دریافت کنیم؟',
-    a: 'نام محصول، مقدار موردنیاز، شهر محل تحویل، مشخصات فنی و شرایط بسته‌بندی را ارسال کنید تا امکان بررسی و دریافت استعلام فراهم شود.'
-  },
-  {
-    q: 'آیا برای تمام شهرهای ایران خدمات منبع‌یابی انجام می‌دهید؟',
-    a: 'درخواست‌های تأمین و خرید از شهرهای مختلف ایران بررسی می‌شوند. امکان همکاری به محل تأمین کالا، ظرفیت فروشنده و هزینه حمل بستگی دارد.'
-  },
-  {
-    q: 'آیا HubSourcing تولیدکننده همه محصولات معرفی‌شده است؟',
-    a: 'خیر. HubSourcing یک مجموعه فعال در زمینه منبع‌یابی و ارتباط تجاری است و تولیدکننده همه کالاها نیست. موجودی، اصالت و شرایط عرضه هر کالا باید پیش از معامله بررسی شود.'
-  }
-];
 ---
 
 <Layout
-  title={MARKET_SEO.title}
-  description={MARKET_SEO.description}
-  canonical="/iran-market/"
-  jsonld={jsonld}
+  title={title}
+  description={description}
+  canonical="https://hubsourcing.ir/iran-market/"
+  jsonld={jsonLd}
 >
-  <Breadcrumbs crumbs={[
-    { label: 'خانه', href: '/' },
-    { label: 'بازار داخلی ایران' }
-  ]} />
+  <main class="bg-white text-slate-800">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <Breadcrumbs
+        crumbs={[
+          { label: 'خانه', href: '/' },
+          { label: 'بازار داخلی ایران' },
+        ]}
+      />
 
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/85 text-primary-foreground">
-    <div class="container relative mx-auto px-4 py-16 lg:px-6 lg:py-24">
-      <div class="max-w-4xl">
-        <span class="inline-flex rounded-full border border-secondary/40 bg-secondary/10 px-4 py-2 text-sm font-semibold text-secondary">
-          بازار عمده و منبع‌یابی داخلی ایران
-        </span>
+      <section class="mt-8 overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 text-white md:px-12 md:py-16">
+        <div class="max-w-3xl">
+          <span class="inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-green-300">
+            خرید عمده | فروش عمده | منبع‌یابی
+          </span>
 
-        <h1 class="mt-6 text-3xl font-extrabold leading-relaxed sm:text-4xl lg:text-5xl">
-          بازار عمده ایران؛ ارتباط خریداران با تولیدکنندگان و تأمین‌کنندگان
-        </h1>
+          <h1 class="mt-6 text-3xl font-black leading-relaxed md:text-5xl">
+            بازار داخلی ایران؛ ارتباط مستقیم خریداران و تأمین‌کنندگان
+          </h1>
 
-        <p class="mt-6 max-w-3xl text-base leading-9 text-primary-foreground/80 sm:text-lg">
-          برای خرید عمده کالا همیشه پیدا کردن فروشنده کافی نیست. باید بتوانید کیفیت محصول، ظرفیت تأمین، قیمت، شرایط تحویل و اعتبار عرضه‌کننده را نیز بررسی کنید. HubSourcing به خریداران و کسب‌وکارها کمک می‌کند تأمین‌کنندگان مناسب را پیدا کنند و مسیر مذاکره تجاری را ساده‌تر پیش ببرند.
-        </p>
+          <p class="mt-6 text-lg leading-9 text-slate-200">
+            HubSourcing بستری برای معرفی فرصت‌های خرید و فروش عمده، دریافت
+            درخواست تأمین و ارتباط تجاری میان خریداران و تأمین‌کنندگان است.
+            درخواست‌ها بر اساس نوع محصول، حجم موردنیاز و شرایط همکاری بررسی می‌شوند.
+          </p>
 
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a
-            href={SITE.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-lg bg-secondary px-6 py-3 font-bold text-secondary-foreground transition hover:opacity-90"
-          >
-            استعلام تأمین کالا در واتساپ
-          </a>
-          <a
-            href="#market-products"
-            class="rounded-lg border border-primary-foreground/30 px-6 py-3 font-semibold text-primary-foreground transition hover:bg-white/10"
-          >
-            مشاهده محصولات
-          </a>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div class="rounded-xl border border-white/15 bg-white/5 p-4">
-            <p class="text-2xl font-bold text-secondary">B2B</p>
-            <p class="mt-2 text-sm text-primary-foreground/75">ارتباط تجاری خریدار و تأمین‌کننده</p>
-          </div>
-          <div class="rounded-xl border border-white/15 bg-white/5 p-4">
-            <p class="text-2xl font-bold text-secondary">ایران</p>
-            <p class="mt-2 text-sm text-primary-foreground/75">بررسی درخواست‌های تأمین در شهرهای مختلف</p>
-          </div>
-          <div class="rounded-xl border border-white/15 bg-white/5 p-4">
-            <p class="text-2xl font-bold text-secondary">عمده</p>
-            <p class="mt-2 text-sm text-primary-foreground/75">تمرکز بر سفارش‌های تجاری و سازمانی</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-green-500 px-6 py-4 font-extrabold text-white transition hover:bg-green-600"
+            >
+              ثبت درخواست خرید یا فروش
+            </a>
+            <a
+              href="/iran-market/products/"
+              class="rounded-xl border border-white/30 px-6 py-4 font-bold text-white transition hover:bg-white/10"
+            >
+              مشاهده فهرست محصولات
+            </a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Introduction -->
-  <section class="py-14 lg:py-16">
-    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
-      <h2 class="text-2xl font-bold text-primary lg:text-3xl">
-        منبع‌یابی کالا در بازار داخلی ایران چگونه انجام می‌شود؟
-      </h2>
-
-      <p class="mt-5 leading-9 text-muted-foreground">
-        در بازار عمده، اختلاف قیمت تنها معیار انتخاب تأمین‌کننده نیست. گاهی یک پیشنهاد ارزان به دلیل کیفیت نامناسب، هزینه حمل بالا یا ناتوانی فروشنده در تحویل به‌موقع، در نهایت گران‌تر تمام می‌شود.
-      </p>
-
-      <p class="mt-4 leading-9 text-muted-foreground">
-        به همین دلیل، در HubSourcing درخواست خریدار بر اساس نوع کالا، مقدار موردنیاز، مشخصات فنی، محل تحویل و شرایط معامله بررسی می‌شود. سپس برای شناسایی منابع تأمین مناسب و ایجاد ارتباط تجاری اقدام می‌کنیم.
-      </p>
-
-      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          ['۱', 'ثبت نیاز خرید', 'مشخص کردن محصول، مقدار و شرایط موردنظر'],
-          ['۲', 'شناسایی تأمین‌کننده', 'بررسی منابع احتمالی تولید یا عرضه'],
-          ['۳', 'استعلام قیمت', 'دریافت پیشنهاد بر اساس مشخصات سفارش'],
-          ['۴', 'مذاکره تجاری', 'بررسی شرایط همکاری و تحویل کالا']
-        ].map((step) => (
-          <div class="rounded-xl border border-border bg-card p-5">
-            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-lg font-bold text-primary-foreground">
-              {step[0]}
-            </span>
-            <h3 class="mt-4 font-bold text-foreground">{step[1]}</h3>
-            <p class="mt-2 text-sm leading-7 text-muted-foreground">{step[2]}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Products -->
-  <section id="market-products" class="bg-muted/30 py-16 lg:py-20">
-    <div class="container mx-auto px-4 lg:px-6">
-      <div class="mb-10">
-        <span class="text-sm font-bold text-secondary">PRODUCT SOURCING</span>
-        <h2 class="mt-3 text-2xl font-bold text-primary lg:text-3xl">
-          محصولات قابل منبع‌یابی و تأمین عمده
-        </h2>
-        <p class="mt-4 max-w-3xl leading-8 text-muted-foreground">
-          در این بخش محصولات منتخب برای خرید عمده و همکاری تجاری معرفی شده‌اند. برای هر محصول می‌توانید مشخصات سفارش و نیاز تأمین خود را ارسال کنید. امکان عرضه و شرایط همکاری باید جداگانه تأیید شود.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {MARKET_PRODUCTS.map((product) => (
-          <article class="group flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-secondary hover:shadow-lg">
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                {product.category}
-              </span>
-              <span class="text-xs text-muted-foreground">
-                {String(product.priority).padStart(2, '0')}
-              </span>
-            </div>
-
-            <h3 class="mt-5 text-lg font-bold leading-8 text-foreground transition-colors group-hover:text-secondary">
-              <a href={product.href}>
-                {product.title}
-              </a>
-            </h3>
-
-            <p class="mt-3 flex-grow text-sm leading-8 text-muted-foreground">
-              {product.description}
+      <section class="mt-14">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-slate-900 md:text-3xl">
+              محصولات و فرصت‌های تأمین
+            </h2>
+            <p class="mt-3 leading-8 text-slate-600">
+              برای مشاهده جزئیات هر محصول و ثبت درخواست، وارد صفحه اختصاصی آن شوید.
             </p>
+          </div>
+          <a href="/iran-market/products/" class="font-bold text-green-700 hover:text-green-900">
+            مشاهده همه محصولات
+          </a>
+        </div>
 
-            <div class="mt-5 border-t border-border pt-4">
-              <p class="text-xs leading-6 text-muted-foreground">
-                مخاطبان: {product.audience}
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+              <span class="text-xs font-bold text-green-700">{product.category}</span>
+              <h3 class="mt-3 text-xl font-extrabold text-slate-900">
+                {product.title}
+              </h3>
+              <p class="mt-1 text-xs font-semibold text-slate-400" dir="ltr">
+                {product.english}
+              </p>
+              <p class="mt-4 flex-1 text-sm leading-8 text-slate-600">
+                {product.description}
               </p>
               <a
                 href={product.href}
-                class="mt-4 inline-flex items-center gap-2 font-bold text-secondary hover:underline"
-                aria-label={`اطلاعات بیشتر درباره ${product.name}`}
+                class="mt-5 inline-flex items-center font-bold text-green-700 hover:text-green-900"
               >
-                بررسی محصول و شرایط تأمین
-                <span aria-hidden="true">←</span>
+                مشاهده جزئیات و شرایط تأمین
+                <span class="mr-2">←</span>
               </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+            </article>
+          ))}
+        </div>
+      </section>
 
-  <!-- Internal links -->
-  <section class="py-16">
-    <div class="container mx-auto max-w-5xl px-4 lg:px-6">
-      <h2 class="text-2xl font-bold text-primary">
-        خدمات مرتبط با بازار عمده و منبع‌یابی
-      </h2>
-
-      <p class="mt-4 leading-8 text-muted-foreground">
-        اگر به دنبال تأمین‌کننده هستید یا محصولی برای عرضه دارید، صفحات زیر اطلاعات بیشتری درباره فرآیند همکاری تجاری ارائه می‌کنند.
-      </p>
-
-      <div class="mt-7 grid gap-4 sm:grid-cols-2">
-        <a href="/sourcing/bulk-supplier-iran/" class="rounded-xl border border-border p-5 transition hover:border-secondary">
-          <h3 class="font-bold text-foreground">تأمین‌کننده عمده کالا در ایران</h3>
-          <p class="mt-2 text-sm leading-7 text-muted-foreground">پیدا کردن منابع تأمین و بررسی شرایط خرید عمده.</p>
-        </a>
-
-        <a href="/sourcing/direct-factory-contact/" class="rounded-xl border border-border p-5 transition hover:border-secondary">
-          <h3 class="font-bold text-foreground">ارتباط مستقیم با کارخانه ایرانی</h3>
-          <p class="mt-2 text-sm leading-7 text-muted-foreground">بررسی راه‌های ارتباط با تولیدکنندگان و کارخانه‌ها.</p>
-        </a>
-
-        <a href="/sourcing/price-inquiry-iranian-manufacturer/" class="rounded-xl border border-border p-5 transition hover:border-secondary">
-          <h3 class="font-bold text-foreground">استعلام قیمت از تولیدکننده</h3>
-          <p class="mt-2 text-sm leading-7 text-muted-foreground">آشنایی با اطلاعات لازم برای دریافت قیمت دقیق‌تر.</p>
-        </a>
-
-        <a href="/sourcing/iranian-manufacturers-directory/" class="rounded-xl border border-border p-5 transition hover:border-secondary">
-          <h3 class="font-bold text-foreground">دایرکتوری تولیدکنندگان ایرانی</h3>
-          <p class="mt-2 text-sm leading-7 text-muted-foreground">آشنایی با مسیر شناسایی تولیدکنندگان و عرضه‌کنندگان.</p>
-        </a>
-
-        <a href="/buyers/" class="rounded-xl border border-border p-5 transition hover:border-secondary">
-          <h3 class="font-bold text-foreground">درخواست‌های خرید و خریداران</h3>
-          <p class="mt-2 text-sm leading-7 text-muted-foreground">مشاهده دسته‌های کالایی دارای درخواست خرید.</p>
-        </a>
-
-        <a href="/sourcing/sourcing-for-online-shops/" class="rounded-xl border border-border p-5 transition hover:border-secondary">
-          <h3 class="font-bold text-foreground">منبع‌یابی برای فروشگاه‌های اینترنتی</h3>
-          <p class="mt-2 text-sm leading-7 text-muted-foreground">پیدا کردن منابع تأمین برای فروشگاه‌ها و کسب‌وکارهای آنلاین.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Buyers and suppliers -->
-  <section class="bg-primary py-14 text-primary-foreground">
-    <div class="container mx-auto px-4 text-center lg:px-6">
-      <h2 class="text-2xl font-bold lg:text-3xl">
-        تأمین‌کننده هستید یا به دنبال خرید عمده می‌گردید؟
-      </h2>
-      <p class="mx-auto mt-5 max-w-2xl leading-8 text-primary-foreground/75">
-        نوع کالا، ظرفیت عرضه یا مقدار خرید موردنیازتان را اعلام کنید. درخواست شما برای بررسی امکان همکاری تجاری دریافت می‌شود.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="/sourcing/register-manufacturer-and-product/" class="rounded-lg bg-secondary px-6 py-3 font-bold text-secondary-foreground">
-          ثبت اطلاعات تولیدکننده
-        </a>
-        <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-white/30 px-6 py-3 font-semibold text-white">
-          ارتباط و استعلام در واتساپ
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="py-16">
-    <div class="container mx-auto max-w-4xl px-4 lg:px-6">
-      <h2 class="text-2xl font-bold text-primary lg:text-3xl">
-        پرسش‌های متداول درباره خرید عمده و منبع‌یابی در ایران
-      </h2>
-
-      <div class="mt-8 space-y-3">
-        {faqs.map((faq) => (
-          <details class="group rounded-xl border border-border bg-card p-5">
-            <summary class="cursor-pointer list-none font-bold leading-8 text-foreground">
-              <span class="flex items-center justify-between gap-4">
-                {faq.q}
-                <span class="text-xl text-secondary transition-transform group-open:rotate-45">+</span>
-              </span>
-            </summary>
-            <p class="mt-4 border-t border-border pt-4 text-sm leading-8 text-muted-foreground">
-              {faq.a}
+      <section class="mt-16">
+        <h2 class="text-2xl font-black text-slate-900">خدمات HubSourcing در بازار داخلی</h2>
+        <div class="mt-7 grid gap-5 md:grid-cols-3">
+          <article class="rounded-2xl bg-slate-50 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">منبع‌یابی کالا</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              شناسایی و بررسی تأمین‌کنندگان بر اساس نوع محصول، حجم موردنیاز،
+              محل تأمین و مشخصات درخواستی خریدار.
             </p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+          </article>
 
-  <!-- Final CTA -->
-  <section class="bg-muted/30 py-14">
-    <div class="container mx-auto max-w-4xl px-4 text-center lg:px-6">
-      <h2 class="text-2xl font-bold text-primary">
-        برای تأمین کالا در ایران درخواست خود را ارسال کنید
-      </h2>
-      <p class="mt-4 leading-8 text-muted-foreground">
-        برای بررسی درخواست، نام محصول، مقدار موردنیاز، شهر تحویل و مشخصات فنی را ارسال کنید.
-      </p>
-      <a
-        href={SITE.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-7 inline-flex rounded-lg bg-primary px-8 py-3 font-bold text-primary-foreground transition hover:opacity-90"
-      >
-        شروع مذاکره تجاری در واتساپ
-      </a>
+          <article class="rounded-2xl bg-slate-50 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">معرفی خریدار و فروشنده</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              دریافت درخواست‌های تجاری و ایجاد ارتباط اولیه میان طرفین معامله
+              برای بررسی امکان همکاری.
+            </p>
+          </article>
+
+          <article class="rounded-2xl bg-slate-50 p-6">
+            <h3 class="text-lg font-extrabold text-slate-900">پیگیری سفارش عمده</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              هماهنگی اولیه درباره مشخصات محصول، مقدار، قیمت پیشنهادی،
+              بسته‌بندی و شرایط تحویل.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mt-16 rounded-3xl border border-slate-200 p-7 md:p-10">
+        <h2 class="text-2xl font-black text-slate-900">
+          چطور درخواست خرید یا فروش ثبت کنیم؟
+        </h2>
+
+        <div class="mt-7 grid gap-6 md:grid-cols-3">
+          <div>
+            <span class="text-3xl font-black text-green-700">01</span>
+            <h3 class="mt-3 font-extrabold text-slate-900">معرفی محصول</h3>
+            <p class="mt-2 text-sm leading-8 text-slate-600">
+              نام محصول، مشخصات، مقدار و شهر موردنظر را ارسال کنید.
+            </p>
+          </div>
+          <div>
+            <span class="text-3xl font-black text-green-700">02</span>
+            <h3 class="mt-3 font-extrabold text-slate-900">بررسی درخواست</h3>
+            <p class="mt-2 text-sm leading-8 text-slate-600">
+              امکان تأمین یا فروش و اطلاعات اولیه طرف تجاری بررسی می‌شود.
+            </p>
+          </div>
+          <div>
+            <span class="text-3xl font-black text-green-700">03</span>
+            <h3 class="mt-3 font-extrabold text-slate-900">هماهنگی همکاری</h3>
+            <p class="mt-2 text-sm leading-8 text-slate-600">
+              شرایط تجاری، نمونه، مدارک و مراحل بعدی با توافق طرفین پیگیری می‌شود.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-16 rounded-3xl bg-green-50 p-7 md:p-10">
+        <h2 class="text-2xl font-black text-slate-900">
+          خریدار عمده هستید یا محصولی برای فروش دارید؟
+        </h2>
+        <p class="mt-4 max-w-3xl text-base leading-9 text-slate-700">
+          درخواست خود را همراه با نام محصول، مقدار، مشخصات، شهر و شرایط موردنظر
+          ارسال کنید تا امکان همکاری بررسی شود.
+        </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex rounded-xl bg-green-600 px-7 py-4 font-extrabold text-white transition hover:bg-green-700"
+        >
+          ارتباط با واحد منبع‌یابی
+        </a>
+      </section>
     </div>
-  </section>
+  </main>
 </Layout>
