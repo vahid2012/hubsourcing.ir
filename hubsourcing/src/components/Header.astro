@@ -1,11 +1,5 @@
 ---
-import {
-  NAV_LINKS,
-  IRAN_MARKET_LINKS,
-  SOURCING,
-  BUYERS,
-  SITE
-} from '../data/site';
+import { NAV_LINKS, IRAN_MARKET_LINKS, SOURCING, BUYERS, SITE } from '../data/site';
 
 const pathname = Astro.url.pathname;
 
@@ -14,121 +8,94 @@ const isActive = (href: string) => {
   return pathname === href || pathname.startsWith(href);
 };
 
-const menuGroups = {
+const menuGroups: Record<string, Array<{href: string; label?: string; title?: string}>> = {
   '/sourcing/': SOURCING,
   '/buyers/': BUYERS,
   '/iran-market/': IRAN_MARKET_LINKS,
 };
 
 const menuDescriptions: Record<string, string> = {
-  '/sourcing/': 'دسترسی به شبکه تأمین‌کنندگان و راهکارهای تجاری',
-  '/buyers/': 'فرصت‌های خرید و ارتباط با خریداران عمده',
-  '/iran-market/': 'محصولات و ظرفیت‌های تأمین بازار ایران',
+  '/sourcing/': 'شبکه تأمین‌کنندگان، کارخانه‌ها و راهکارهای منبع‌یابی',
+  '/buyers/': 'فرصت‌های خرید عمده و ارتباط با خریداران',
+  '/iran-market/': 'محصولات و ظرفیت‌های تجاری بازار ایران',
 };
 
-const isGroupActive = (href: string) => isActive(href);
+const getLabel = (item: {href: string; label?: string; title?: string}) =>
+  item.title || item.label || '';
 ---
 
-<header
-  dir="rtl"
-  class="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 shadow-sm backdrop-blur-xl"
->
-  <div class="mx-auto flex min-h-[76px] max-w-[1440px] items-center justify-between gap-4 px-4 lg:px-8">
+<header dir="rtl" class="sticky top-0 z-[70] w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-xl">
+
+  <!-- MAIN HEADER -->
+  <div class="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-3 px-4 lg:px-8">
 
     <!-- BRAND -->
-    <a
-      href="/"
-      class="flex shrink-0 items-center gap-3"
-      aria-label="HubSourcing صفحه اصلی"
-    >
-      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-xl font-black text-primary-foreground shadow-md">
+    <a href="/" class="flex shrink-0 items-center gap-3">
+      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#19365b] text-xl font-black text-white shadow-md">
         H
       </span>
 
       <span class="flex flex-col">
-        <span class="text-xl font-extrabold tracking-tight text-foreground">
+        <span class="text-xl font-extrabold tracking-tight text-[#19365b]">
           HubSourcing
         </span>
-        <span class="mt-0.5 text-[10px] font-medium text-muted-foreground">
+        <span class="hidden text-[9px] font-semibold tracking-wide text-slate-500 sm:block">
           GLOBAL SOURCING & BUSINESS DEVELOPMENT
         </span>
       </span>
     </a>
 
-    <!-- DESKTOP NAVIGATION -->
-    <nav
-      class="hidden items-center gap-1 xl:flex"
-      aria-label="منوی اصلی"
-    >
+    <!-- DESKTOP MENU -->
+    <nav class="hidden items-center gap-0.5 xl:flex" aria-label="منوی اصلی">
+
       {NAV_LINKS.map((item) => {
-        const children = menuGroups[item.href as keyof typeof menuGroups];
+        const children = menuGroups[item.href];
 
         return children ? (
           <div class="group relative">
+
             <a
               href={item.href}
-              class:list={[
-                'flex items-center gap-1.5 rounded-lg px-3 py-3 text-[13px] font-semibold transition-all',
-                isGroupActive(item.href)
-                  ? 'bg-primary/10 text-primary'
-                  : 'text-foreground/80 hover:bg-muted hover:text-primary',
-              ]}
               aria-haspopup="true"
+              class:list={[
+                'flex items-center gap-2 rounded-lg px-3 py-3 text-[13px] font-bold transition-colors',
+                isActive(item.href)
+                  ? 'bg-blue-50 text-[#19365b]'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-[#19365b]',
+              ]}
             >
               {item.label}
-
-              <svg
-                class="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z"
-                  clip-rule="evenodd"
-                />
+              <svg class="h-3.5 w-3.5 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z" clip-rule="evenodd"/>
               </svg>
             </a>
 
-            <!-- MEGA DROPDOWN -->
-            <div
-              class:list={[
-                'invisible absolute right-0 top-full z-50 w-[340px] translate-y-3 rounded-2xl border border-border bg-background p-3 opacity-0 shadow-2xl transition-all duration-200',
-                'group-hover:visible group-hover:translate-y-0 group-hover:opacity-100',
-                'group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100',
-              ]}
-            >
-              <div class="mb-3 rounded-xl bg-muted/70 p-4">
-                <div class="text-sm font-bold text-foreground">
+            <div class="invisible absolute right-0 top-full z-50 w-[360px] translate-y-2 rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+
+              <div class="mb-3 rounded-xl bg-slate-50 p-4">
+                <p class="text-sm font-extrabold text-[#19365b]">
                   {item.label}
-                </div>
-                <p class="mt-1 text-xs leading-6 text-muted-foreground">
+                </p>
+                <p class="mt-1 text-xs leading-6 text-slate-500">
                   {menuDescriptions[item.href]}
                 </p>
-
-                <a
-                  href={item.href}
-                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline"
-                >
-                  مشاهده همه
-                  <span aria-hidden="true">←</span>
+                <a href={item.href} class="mt-2 inline-block text-xs font-bold text-blue-700 hover:underline">
+                  مشاهده تمام خدمات ←
                 </a>
               </div>
 
-              <div class="grid max-h-[360px] grid-cols-1 gap-1 overflow-y-auto">
-                {children.slice(0, 12).map((child) => (
+              <div class="grid max-h-[350px] grid-cols-1 gap-1 overflow-y-auto">
+                {children.map((child) => (
                   <a
                     href={child.href}
                     class:list={[
-                      'flex items-center justify-between rounded-lg px-3 py-2.5 text-xs transition-colors',
+                      'rounded-lg px-3 py-2.5 text-xs font-medium transition-colors',
                       isActive(child.href)
-                        ? 'bg-primary/10 font-bold text-primary'
-                        : 'text-foreground/80 hover:bg-muted hover:text-primary',
+                        ? 'bg-blue-50 font-bold text-blue-800'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-blue-800',
                     ]}
                   >
-                    <span>{child.title || child.label}</span>
-                    <span class="text-muted-foreground" aria-hidden="true">←</span>
+                    {getLabel(child)}
                   </a>
                 ))}
               </div>
@@ -138,97 +105,80 @@ const isGroupActive = (href: string) => isActive(href);
           <a
             href={item.href}
             class:list={[
-              'rounded-lg px-3 py-3 text-[13px] font-semibold transition-colors',
+              'rounded-lg px-3 py-3 text-[13px] font-bold transition-colors',
               isActive(item.href)
-                ? 'bg-primary/10 text-primary'
-                : 'text-foreground/80 hover:bg-muted hover:text-primary',
-              item.href === '/business-development/'
-                ? 'font-extrabold text-primary'
-                : '',
+                ? 'bg-blue-50 text-[#19365b]'
+                : 'text-slate-700 hover:bg-slate-100 hover:text-[#19365b]',
             ]}
           >
             {item.label}
           </a>
         );
       })}
+
     </nav>
 
     <!-- DESKTOP CTA -->
     <a
       href="/business-development/"
-      class="hidden shrink-0 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-xs font-bold text-primary-foreground shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg lg:flex"
+      class="hidden shrink-0 items-center gap-2 rounded-xl bg-[#19365b] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#244a78] lg:flex"
     >
-      <svg
-        class="h-4 w-4"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-      >
-        <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
-      </svg>
       درخواست همکاری سازمانی
+      <span aria-hidden="true">←</span>
     </a>
 
-    <!-- MOBILE BUTTON -->
+    <!-- MOBILE TOGGLE -->
     <button
       id="mobile-menu-toggle"
       type="button"
-      class="flex h-11 w-11 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-muted xl:hidden"
-      aria-label="باز کردن منوی اصلی"
+      class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:bg-slate-50 xl:hidden"
+      aria-label="باز کردن منو"
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
-      <svg
-        class="h-6 w-6"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-      >
-        <path
-          id="menu-icon"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M4 6h16M4 12h16M4 18h16"
-        />
+      <svg id="mobile-menu-svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path id="mobile-menu-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
     </button>
+
   </div>
 
-  <!-- MOBILE NAVIGATION -->
+  <!-- MOBILE FULLSCREEN MENU -->
   <nav
     id="mobile-menu"
-    class="hidden border-t border-border bg-background xl:hidden"
+    class="fixed inset-x-0 bottom-0 top-[76px] z-[80] hidden overflow-y-auto border-t border-slate-200 bg-white xl:hidden"
     aria-label="منوی موبایل"
   >
-    <div class="mx-auto max-w-[1440px] px-4 py-4">
+    <div class="mx-auto max-w-xl px-4 pb-10 pt-5">
 
-      <div class="mb-4 rounded-xl bg-muted/60 p-4">
-        <div class="text-sm font-extrabold text-foreground">
-          HubSourcing
-        </div>
-        <p class="mt-1 text-xs leading-6 text-muted-foreground">
+      <!-- INTRO -->
+      <div class="mb-5 rounded-2xl bg-gradient-to-l from-[#19365b] to-[#294c73] p-5 text-white shadow-md">
+        <div class="text-lg font-extrabold">HubSourcing</div>
+        <p class="mt-2 text-xs leading-7 text-blue-100">
           راهکارهای منبع‌یابی، توسعه بازار و ارتباطات تجاری B2B
         </p>
+        <div class="mt-3 text-[9px] font-semibold tracking-widest text-blue-200">
+          GLOBAL BUSINESS NETWORK
+        </div>
       </div>
 
-      <div class="flex flex-col gap-1">
+      <!-- NAV ITEMS -->
+      <div class="space-y-1">
+
         {NAV_LINKS.map((item) => {
-          const children = menuGroups[item.href as keyof typeof menuGroups];
+          const children = menuGroups[item.href];
 
           return children ? (
-            <div class="mobile-nav-group border-b border-border/70 pb-1">
-              <div class="flex items-center gap-1">
+            <div class="mobile-nav-group overflow-hidden rounded-xl border border-slate-100">
+
+              <div class="flex items-center">
                 <a
                   href={item.href}
                   class:list={[
-                    'flex-1 rounded-lg px-3 py-3 text-sm font-semibold',
-                    isGroupActive(item.href)
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-foreground',
+                    'flex-1 px-4 py-3.5 text-sm font-bold',
+                    isActive(item.href)
+                      ? 'text-[#19365b]'
+                      : 'text-slate-700',
                   ]}
                 >
                   {item.label}
@@ -236,31 +186,19 @@ const isGroupActive = (href: string) => isActive(href);
 
                 <button
                   type="button"
-                  class="mobile-submenu-toggle flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-muted"
+                  class="mobile-submenu-toggle flex h-12 w-12 items-center justify-center text-slate-500"
                   aria-label={`نمایش زیرمنوی ${item.label}`}
                   aria-expanded="false"
                 >
-                  <svg
-                    class="h-4 w-4 transition-transform"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z"
-                      clip-rule="evenodd"
-                    />
+                  <svg class="h-4 w-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z" clip-rule="evenodd"/>
                   </svg>
                 </button>
               </div>
 
-              <div class="mobile-submenu hidden mr-3 border-r-2 border-primary pr-3">
-                <a
-                  href={item.href}
-                  class="block rounded-lg px-3 py-2.5 text-xs font-bold text-primary"
-                >
-                  مشاهده همه بخش‌ها
+              <div class="mobile-submenu hidden border-t border-slate-100 bg-slate-50 px-3 py-2">
+                <a href={item.href} class="block rounded-lg px-3 py-2.5 text-xs font-extrabold text-blue-800">
+                  مشاهده همه بخش‌ها ←
                 </a>
 
                 {children.map((child) => (
@@ -269,88 +207,98 @@ const isGroupActive = (href: string) => isActive(href);
                     class:list={[
                       'block rounded-lg px-3 py-2.5 text-xs transition-colors',
                       isActive(child.href)
-                        ? 'bg-primary/10 font-bold text-primary'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                        ? 'bg-blue-100 font-bold text-blue-900'
+                        : 'text-slate-600 hover:bg-white',
                     ]}
                   >
-                    {child.title || child.label}
+                    {getLabel(child)}
                   </a>
                 ))}
               </div>
+
             </div>
           ) : (
             <a
               href={item.href}
               class:list={[
-                'rounded-lg px-3 py-3 text-sm font-semibold transition-colors',
+                'block rounded-xl border border-slate-100 px-4 py-3.5 text-sm font-bold transition-colors',
                 isActive(item.href)
-                  ? 'bg-primary/10 text-primary'
-                  : 'text-foreground hover:bg-muted',
-                item.href === '/business-development/'
-                  ? 'font-extrabold text-primary'
-                  : '',
+                  ? 'bg-blue-50 text-[#19365b]'
+                  : 'text-slate-700 hover:bg-slate-50',
               ]}
             >
               {item.label}
             </a>
           );
         })}
+
       </div>
 
-      <!-- MOBILE CTA -->
-      <a
-        href="/business-development/"
-        class="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-md"
-      >
-        درخواست همکاری سازمانی
-        <span aria-hidden="true">←</span>
-      </a>
+      <!-- ORGANIZATION CTA -->
+      <div class="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+        <p class="text-sm font-extrabold text-[#19365b]">
+          به دنبال توسعه بازار شرکت خود هستید؟
+        </p>
+        <p class="mt-2 text-xs leading-6 text-slate-600">
+          با دریافت برنامه توسعه بازار و اختصاص کارشناس تخصصی، مسیر رشد تجاری شرکت خود را آغاز کنید.
+        </p>
+        <a
+          href="/business-development/"
+          class="mt-4 flex min-h-12 items-center justify-center rounded-xl bg-[#19365b] px-4 py-3 text-sm font-bold text-white shadow-sm"
+        >
+          مشاهده پلن‌های همکاری ←
+        </a>
+      </div>
 
       <!-- CONTACT -->
       <a
         href={SITE.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm font-semibold text-foreground"
+        class="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-bold text-green-800"
       >
-        <svg
-          class="h-5 w-5 text-green-600"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.582 0 11.94-5.359 11.944-11.893a11.821 11.821 0 00-3.495-8.453"/>
-        </svg>
+        <span class="text-lg">◉</span>
         ارتباط از طریق واتساپ
       </a>
 
-      <div class="mt-4 text-center text-[11px] text-muted-foreground">
-        {SITE.mobilePhone} · {SITE.officePhone}
+      <div class="mt-5 border-t border-slate-100 pt-4 text-center">
+        <p class="text-xs font-semibold text-slate-600">
+          {SITE.mobilePhone}
+        </p>
+        <p class="mt-1 text-[11px] text-slate-400">
+          {SITE.officePhone}
+        </p>
       </div>
+
     </div>
   </nav>
+
 </header>
 
 <script>
   const toggle = document.getElementById('mobile-menu-toggle');
   const menu = document.getElementById('mobile-menu');
-  const menuIcon = document.getElementById('menu-icon');
+  const menuPath = document.getElementById('mobile-menu-path');
+
+  const closeMenu = () => {
+    menu?.classList.add('hidden');
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'باز کردن منو');
+    menuPath?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+    document.body.style.overflow = '';
+  };
 
   toggle?.addEventListener('click', () => {
     const expanded = toggle.getAttribute('aria-expanded') === 'true';
 
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    toggle.setAttribute(
-      'aria-label',
-      expanded ? 'باز کردن منوی اصلی' : 'بستن منوی اصلی'
-    );
-
-    menu?.classList.toggle('hidden');
-
     if (expanded) {
-      menuIcon?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+      closeMenu();
     } else {
-      menuIcon?.setAttribute('d', 'M6 6l12 12M18 6L6 18');
+      menu?.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'بستن منو');
+      menuPath?.setAttribute('d', 'M6 6l12 12M18 6L6 18');
+      document.body.style.overflow = 'hidden';
     }
   });
 
@@ -361,17 +309,19 @@ const isGroupActive = (href: string) => isActive(href);
 
       button.setAttribute('aria-expanded', String(!expanded));
       submenu?.classList.toggle('hidden');
-
       button.querySelector('svg')?.classList.toggle('rotate-180');
     });
   });
 
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      menu?.classList.add('hidden');
-      toggle?.setAttribute('aria-expanded', 'false');
-      toggle?.setAttribute('aria-label', 'باز کردن منوی اصلی');
-      menuIcon?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-    }
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1280) closeMenu();
   });
 </script>
