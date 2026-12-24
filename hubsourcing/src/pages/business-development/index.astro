@@ -1,0 +1,766 @@
+
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../data/site';
+
+const title = 'برون‌سپاری واحد توسعه بازار شرکت‌ها با کارشناس اختصاصی | HubSourcing';
+const description =
+  'خدمات برون‌سپاری توسعه بازار برای شرکت‌های صادراتی، وارداتی، صنعتی و پزشکی؛ با کارشناس اختصاصی، برنامه اجرایی هفتگی و ماهانه و پلن‌های ۳۵، ۴۵ و ۶۵ میلیون تومان.';
+
+const plans = [
+  {
+    name: 'STARTER',
+    fa: 'توسعه بازار پایه',
+    price: '۳۵',
+    description: 'برای شروع فعالیت هدفمند و ایجاد زیرساخت توسعه بازار',
+    featured: false,
+  },
+  {
+    name: 'GROWTH',
+    fa: 'توسعه بازار حرفه‌ای',
+    price: '۴۵',
+    description: 'برای بازاریابی فعال، ارتباط‌گیری و توسعه فرصت‌های فروش',
+    featured: true,
+  },
+  {
+    name: 'EXCLUSIVE',
+    fa: 'توسعه بازار اختصاصی',
+    price: '۶۵',
+    description: 'برای توسعه شبکه نمایندگی و بازارهای منطقه‌ای و بین‌المللی',
+    featured: false,
+  },
+];
+
+const features = [
+  { name: 'کارشناس اختصاصی متناسب با صنعت شرکت', values: [true, true, true] },
+  { name: 'بررسی محصولات و ظرفیت‌های شرکت', values: [true, true, true] },
+  { name: 'تحلیل اولیه بازار هدف', values: [true, true, true] },
+  { name: 'برنامه توسعه بازار ماهانه', values: [true, true, true] },
+  { name: 'برنامه‌ریزی و پیگیری هفتگی', values: [true, true, true] },
+  { name: 'شناسایی مشتریان بالقوه', values: [true, true, true] },
+  { name: 'گزارش عملکرد ماهانه', values: [true, true, true] },
+  { name: 'تحقیقات تخصصی بازار و رقبا', values: [false, true, true] },
+  { name: 'بازاریابی و ارتباط‌گیری هدفمند', values: [false, true, true] },
+  { name: 'پیگیری مذاکرات تجاری', values: [false, true, true] },
+  { name: 'گزارش تحلیلی فرصت‌های تجاری', values: [false, true, true] },
+  { name: 'هماهنگی جلسات تجاری', values: [false, true, true] },
+  { name: 'تدوین استراتژی اختصاصی منطقه‌ای', values: [false, false, true] },
+  { name: 'شناسایی نمایندگان و توزیع‌کنندگان', values: [false, false, true] },
+  { name: 'توسعه شبکه شرکای تجاری', values: [false, false, true] },
+  { name: 'مدیریت فرصت‌های همکاری منطقه‌ای', values: [false, false, true] },
+  { name: 'گزارش مدیریتی اختصاصی', values: [false, false, true] },
+];
+
+const sectors = [
+  {
+    title: 'شرکت‌های صادراتی',
+    problem: 'ظرفیت تولید یا عرضه دارید، اما دسترسی منظم به خریداران خارجی ندارید.',
+    solution: 'تحلیل بازار هدف، شناسایی واردکنندگان، معرفی محصولات و پیگیری ارتباطات صادراتی.',
+  },
+  {
+    title: 'شرکت‌های وارداتی',
+    problem: 'برای توسعه شبکه تأمین، شناسایی شرکای خارجی یا گسترش فروش داخلی به برنامه نیاز دارید.',
+    solution: 'تحلیل فرصت‌های تأمین، شناسایی شرکای تجاری و توسعه ارتباطات با بازار هدف.',
+  },
+  {
+    title: 'کارخانه‌ها و واحدهای صنعتی',
+    problem: 'محصول و توان تولید دارید، اما بازاریابی سازمانی و جذب مشتریان صنعتی زمان‌بر است.',
+    solution: 'شناسایی خریداران B2B، معرفی محصولات صنعتی و پیگیری فرصت‌های همکاری.',
+  },
+  {
+    title: 'مراکز پزشکی و درمانی',
+    problem: 'برای توسعه همکاری با مراکز ارجاع‌دهنده، آژانس‌های سلامت و بازارهای خارجی برنامه می‌خواهید.',
+    solution: 'برنامه بازاریابی تخصصی، توسعه ارتباطات بین‌المللی و معرفی خدمات در چارچوب مقررات مربوط.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'آیا در هر سه پلن کارشناس اختصاصی تعیین می‌شود؟',
+    a: 'بله. در هر سه سطح همکاری، یک کارشناس اختصاصی متناسب با حوزه فعالیت شرکت در سیستم HubSourcing تعیین می‌شود. شرح وظایف و حدود مسئولیت او در قرارداد مشخص خواهد شد.',
+  },
+  {
+    q: 'آیا کارشناس اختصاصی کارمند تمام‌وقت شرکت خواهد بود؟',
+    a: 'خیر. کارشناس در چارچوب سیستم اجرایی HubSourcing فعالیت می‌کند و خدمات توسعه بازار را طبق برنامه و شرح خدمات توافق‌شده به شرکت ارائه می‌دهد.',
+  },
+  {
+    q: 'تفاوت پلن ۳۵، ۴۵ و ۶۵ میلیون تومانی چیست؟',
+    a: 'هر سه پلن شامل کارشناس اختصاصی، برنامه هفتگی و ماهانه و گزارش عملکرد هستند. پلن Growth خدمات تحقیقات تخصصی، بازاریابی هدفمند و پیگیری مذاکرات را اضافه می‌کند. پلن Exclusive نیز توسعه شبکه نمایندگان، توزیع‌کنندگان و استراتژی اختصاصی منطقه‌ای را پوشش می‌دهد.',
+  },
+  {
+    q: 'آیا فروش یا جذب خریدار قطعی تضمین می‌شود؟',
+    a: 'خیر. تعهد مجموعه اجرای فعالیت‌های توافق‌شده، شناسایی فرصت‌ها، بازاریابی، پیگیری و گزارش‌دهی است. نتیجه نهایی فروش به عواملی مانند کیفیت محصول، قیمت، رقابت، شرایط بازار و تصمیم خریدار بستگی دارد.',
+  },
+  {
+    q: 'مدت قرارداد چقدر است؟',
+    a: 'پیشنهاد اولیه همکاری سه‌ماهه است تا فرصت کافی برای شناخت شرکت، تحلیل بازار، اجرای برنامه و ارزیابی نتایج وجود داشته باشد. شرایط نهایی در قرارداد تعیین می‌شود.',
+  },
+  {
+    q: 'آیا هزینه تبلیغات و سفر در مبلغ پلن‌ها قرار دارد؟',
+    a: 'خیر. هزینه تبلیغات پولی، نمایشگاه، سفر، نمونه‌ارسالی و خدمات اشخاص ثالث جداگانه و فقط با تأیید کارفرما محاسبه می‌شود.',
+  },
+  {
+    q: 'آیا امکان اخذ نمایندگی انحصاری وجود دارد؟',
+    a: 'امکان تعریف قرارداد نمایندگی وجود دارد. محدوده جغرافیایی، نوع محصولات، مسئولیت‌ها، مدت و شرایط انحصار باید در قرارداد جداگانه مشخص شوند.',
+  },
+];
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'برون‌سپاری واحد توسعه بازار شرکت‌ها',
+      serviceType: 'خدمات توسعه بازار و بازاریابی B2B',
+      description,
+      url: 'https://hubsourcing.ir/business-development/',
+      provider: {
+        '@type': 'Organization',
+        name: 'HubSourcing',
+        url: 'https://hubsourcing.ir/',
+      },
+      areaServed: 'International',
+      audience: {
+        '@type': 'BusinessAudience',
+        audienceType: 'شرکت‌های صادراتی، وارداتی، صنعتی و پزشکی',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical="/business-development/"
+  jsonld={pageSchema}
+>
+  <main dir="rtl" class="overflow-hidden bg-white text-slate-800">
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-[#071B36] text-white">
+      <div class="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
+      <div class="absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div>
+          <span class="inline-flex rounded-full border border-orange-400/30 bg-orange-400/10 px-4 py-2 text-xs font-bold text-orange-300">
+            OUTSOURCED BUSINESS DEVELOPMENT
+          </span>
+
+          <h1 class="mt-7 text-3xl font-black leading-[1.8] sm:text-5xl">
+            واحد توسعه بازار شرکت شما؛
+            <span class="text-orange-400">با کارشناس اختصاصی</span>
+          </h1>
+
+          <p class="mt-6 text-base leading-9 text-slate-300 sm:text-lg">
+            بدون نیاز به تشکیل یک واحد مستقل داخلی، از برنامه‌ریزی تجاری،
+            تحقیقات بازار، شناسایی مشتریان بالقوه، بازاریابی و پیگیری فرصت‌های
+            تجاری بهره‌مند شوید.
+          </p>
+
+          <p class="mt-4 text-sm leading-8 text-slate-300">
+            HubSourcing برای شرکت‌های صادراتی، وارداتی، تولیدی، صنعتی و پزشکی
+            برنامه توسعه بازار متناسب با اهداف و ظرفیت واقعی هر مجموعه تدوین می‌کند.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#application"
+              class="rounded-xl bg-orange-500 px-7 py-4 text-center font-extrabold text-white transition hover:bg-orange-600">
+              درخواست ارزیابی همکاری
+            </a>
+            <a href="#pricing"
+              class="rounded-xl border border-white/20 px-7 py-4 text-center font-bold text-white transition hover:bg-white/10">
+              مقایسه پلن‌ها
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-5 text-sm text-slate-300">
+            <span><span class="text-emerald-400">✓</span> کارشناس اختصاصی</span>
+            <span><span class="text-emerald-400">✓</span> برنامه هفتگی</span>
+            <span><span class="text-emerald-400">✓</span> گزارش ماهانه</span>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl backdrop-blur sm:p-8">
+          <p class="text-xs font-bold tracking-widest text-orange-300">YOUR BUSINESS DEVELOPMENT UNIT</p>
+          <h2 class="mt-4 text-2xl font-black">توسعه بازار، یک فرآیند مستمر است</h2>
+          <div class="mt-7 space-y-4">
+            {[
+              ['01', 'شناخت شرکت و محصولات', 'بررسی ظرفیت، مزیت رقابتی و اهداف تجاری'],
+              ['02', 'تحلیل بازار هدف', 'بررسی مشتریان، رقبا و فرصت‌های بازار'],
+              ['03', 'اجرای برنامه بازاریابی', 'ارتباط‌گیری، معرفی محصول و پیگیری'],
+              ['04', 'گزارش و بهبود عملکرد', 'ارزیابی فعالیت‌ها و برنامه ماه آینده'],
+            ].map(([number, heading, body]) => (
+              <div class="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-500 font-black">{number}</span>
+                <div>
+                  <h3 class="font-bold">{heading}</h3>
+                  <p class="mt-1 text-sm leading-7 text-slate-300">{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / VALUE -->
+    <section class="bg-slate-50 py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="text-xs font-black tracking-widest text-orange-600">THE BUSINESS CHALLENGE</span>
+          <h2 class="mt-4 text-2xl font-black leading-relaxed text-[#0B2345] sm:text-3xl">
+            چرا بسیاری از شرکت‌ها با وجود محصول مناسب، رشد بازار را تجربه نمی‌کنند؟
+          </h2>
+          <p class="mt-5 leading-9 text-slate-600">
+            داشتن محصول باکیفیت به‌تنهایی برای فروش پایدار کافی نیست.
+            شرکت باید بازار را بشناسد، مشتری مناسب پیدا کند، ارتباط تجاری بسازد،
+            پیگیری منظم داشته باشد و عملکرد خود را ارزیابی کند.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ['⌕', 'نبود اطلاعات بازار', 'شرکت نمی‌داند کدام کشور، صنعت یا گروه مشتری برای محصولش اولویت دارد.'],
+            ['◎', 'کمبود مشتریان جدید', 'ارتباطات فروش محدود به مشتریان قدیمی و شبکه شخصی باقی مانده است.'],
+            ['⇄', 'بازاریابی بدون پیگیری', 'ارتباط اولیه برقرار می‌شود اما فرصت‌های تجاری به‌صورت منظم دنبال نمی‌شوند.'],
+            ['▤', 'نبود برنامه اجرایی', 'فعالیت‌های بازاریابی بدون هدف، زمان‌بندی و شاخص ارزیابی انجام می‌شوند.'],
+            ['♙', 'هزینه تشکیل تیم داخلی', 'استخدام، مدیریت و نگهداری نیروی متخصص برای همه شرکت‌ها آسان نیست.'],
+            ['↗', 'محدودیت توسعه جغرافیایی', 'شرکت برای ورود به بازارهای جدید به شناخت و ارتباطات تخصصی نیاز دارد.'],
+          ].map(([icon, heading, body]) => (
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <span class="text-3xl text-orange-500">{icon}</span>
+              <h3 class="mt-4 font-extrabold text-[#0B2345]">{heading}</h3>
+              <p class="mt-3 text-sm leading-8 text-slate-600">{body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTORS -->
+    <section class="py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto mb-12 max-w-3xl text-center">
+          <span class="text-xs font-black tracking-widest text-orange-600">WHO WE SERVE</span>
+          <h2 class="mt-4 text-3xl font-black leading-relaxed text-[#0B2345]">
+            خدمات توسعه بازار برای چه شرکت‌هایی مناسب است؟
+          </h2>
+          <p class="mt-4 leading-8 text-slate-600">
+            برنامه توسعه بازار باید با نوع محصول، مدل درآمدی، ظرفیت اجرایی و مشتریان هدف هر صنعت هماهنگ باشد.
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          {sectors.map((sector, index) => (
+            <article class="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-orange-300 hover:shadow-lg sm:p-8">
+              <span class="text-sm font-black text-orange-500">0{index + 1}</span>
+              <h3 class="mt-3 text-xl font-black text-[#0B2345]">{sector.title}</h3>
+              <div class="mt-5 rounded-xl bg-red-50 p-4">
+                <p class="text-xs font-bold text-red-700">نیاز و چالش شرکت</p>
+                <p class="mt-2 text-sm leading-8 text-slate-700">{sector.problem}</p>
+              </div>
+              <div class="mt-3 rounded-xl bg-emerald-50 p-4">
+                <p class="text-xs font-bold text-emerald-700">راهکار توسعه بازار</p>
+                <p class="mt-2 text-sm leading-8 text-slate-700">{sector.solution}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE SCOPE -->
+    <section class="bg-[#F4F7FB] py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-black tracking-widest text-orange-600">OUR SERVICES</span>
+          <h2 class="mt-4 text-3xl font-black leading-relaxed text-[#0B2345]">
+            خدمات واحد توسعه بازار برون‌سپاری‌شده
+          </h2>
+          <p class="mt-4 leading-8 text-slate-600">
+            شرح فعالیت‌ها پس از شناخت شرکت و تعیین پلن، به‌صورت اختصاصی تنظیم می‌شود.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ['تحقیقات بازار', 'تحلیل بازار هدف، رقبا، روند تقاضا، مشتریان و کانال‌های دسترسی.'],
+            ['توسعه بازار صادراتی', 'شناسایی واردکنندگان، خریداران عمده و توزیع‌کنندگان در بازارهای هدف.'],
+            ['توسعه بازار وارداتی', 'بررسی فرصت‌های تأمین، شناسایی تأمین‌کنندگان و شرکای تجاری.'],
+            ['بازاریابی صنعتی B2B', 'شناسایی شرکت‌های مصرف‌کننده، خریداران سازمانی و فرصت‌های پروژه‌ای.'],
+            ['توسعه همکاری پزشکی', 'معرفی خدمات درمانی و توسعه ارتباط با همکاران و معرفان در چارچوب مقررات.'],
+            ['شبکه نمایندگی و توزیع', 'شناسایی نمایندگان بالقوه، توزیع‌کنندگان و شرکای تجاری منطقه‌ای.'],
+            ['معرفی محصول و شرکت', 'آماده‌سازی مسیر معرفی تجاری، معرفی‌نامه و پیام‌های ارتباطی هدفمند.'],
+            ['پیگیری فرصت‌های فروش', 'ثبت وضعیت ارتباطات، پاسخ‌ها، درخواست‌ها و مراحل مذاکره.'],
+            ['گزارش و ارزیابی', 'بررسی عملکرد، موانع اجرایی و پیشنهاد برنامه اصلاحی برای دوره بعد.'],
+          ].map(([heading, body]) => (
+            <article class="rounded-xl border border-slate-200 bg-white p-6">
+              <span class="text-xl text-orange-500">✓</span>
+              <h3 class="mt-3 font-extrabold text-[#0B2345]">{heading}</h3>
+              <p class="mt-2 text-sm leading-8 text-slate-600">{body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED EXPERT -->
+    <section class="bg-[#071B36] py-16 text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-orange-300">DEDICATED BUSINESS EXPERT</span>
+          <h2 class="mt-4 text-3xl font-black leading-relaxed">
+            در هر سه پلن، یک کارشناس اختصاصی در کنار شرکت شماست
+          </h2>
+          <p class="mt-5 leading-9 text-slate-300">
+            پس از بررسی حوزه فعالیت، محصولات و اهداف شرکت، کارشناس متناسب با زمینه تخصصی
+            شما در سیستم HubSourcing تعیین می‌شود. او مسئول هماهنگی و پیگیری برنامه‌های
+            توسعه بازار در چارچوب قرارداد خواهد بود.
+          </p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {[
+            'شناخت محصولات و ظرفیت شرکت',
+            'تدوین برنامه اجرایی',
+            'پیگیری فعالیت‌های توافق‌شده',
+            'هماهنگی با تیم HubSourcing',
+            'ثبت فرصت‌های تجاری',
+            'تهیه گزارش ماهانه',
+          ].map((item) => (
+            <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
+              <span class="text-emerald-400">✓</span>
+              <span class="text-sm font-bold">{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY PLAN -->
+    <section class="py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto mb-12 max-w-3xl text-center">
+          <span class="text-xs font-black tracking-widest text-orange-600">MONTHLY EXECUTION PLAN</span>
+          <h2 class="mt-4 text-3xl font-black leading-relaxed text-[#0B2345]">
+            برنامه اجرایی هفتگی و ماهانه چگونه انجام می‌شود؟
+          </h2>
+          <p class="mt-4 leading-8 text-slate-600">
+            نمونه زیر یک الگوی اجرایی است. برنامه واقعی با توجه به صنعت، کشور هدف و اولویت‌های شرکت تنظیم می‌شود.
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {[
+            ['هفته اول', 'شناخت و برنامه‌ریزی', 'بررسی محصول، ظرفیت عرضه، مزیت رقابتی، بازار هدف و تعیین اولویت‌های ماه.'],
+            ['هفته دوم', 'تحقیق و شناسایی فرصت‌ها', 'بررسی مشتریان بالقوه، رقبا، واردکنندگان، توزیع‌کنندگان و شرکای تجاری.'],
+            ['هفته سوم', 'بازاریابی و ارتباط‌گیری', 'معرفی هدفمند شرکت و محصولات، ارتباط با مخاطبان مناسب و پیگیری پاسخ‌ها طبق پلن.'],
+            ['هفته چهارم', 'ارزیابی و گزارش‌دهی', 'جمع‌بندی فعالیت‌ها، وضعیت ارتباطات، فرصت‌های باز، موانع و برنامه ماه آینده.'],
+          ].map(([week, heading, body], index) => (
+            <article class="rounded-2xl border border-slate-200 p-6">
+              <span class="rounded-full bg-orange-50 px-4 py-2 text-xs font-bold text-orange-700">{week}</span>
+              <h3 class="mt-5 text-lg font-black text-[#0B2345]">{heading}</h3>
+              <p class="mt-3 text-sm leading-8 text-slate-600">{body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="bg-slate-50 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-center text-2xl font-black text-[#0B2345]">شرکت در پایان هر ماه چه چیزی دریافت می‌کند؟</h2>
+        <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ['گزارش فعالیت‌ها', 'شرح اقدامات انجام‌شده و وضعیت برنامه اجرایی.'],
+            ['گزارش بازار', 'یافته‌ها، مشتریان بالقوه و فرصت‌های شناسایی‌شده.'],
+            ['وضعیت مذاکرات', 'ارتباطات برقرارشده، پاسخ‌ها و مراحل پیگیری.'],
+            ['برنامه ماه بعد', 'اولویت‌ها، اقدامات اصلاحی و اهداف دوره بعد.'],
+          ].map(([heading, body]) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+              <span class="text-2xl text-emerald-600">▤</span>
+              <h3 class="mt-3 font-extrabold text-[#0B2345]">{heading}</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="scroll-mt-20 py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto mb-12 max-w-3xl text-center">
+          <span class="text-xs font-black tracking-widest text-orange-600">MONTHLY MEMBERSHIP PLANS</span>
+          <h2 class="mt-4 text-3xl font-black leading-relaxed text-[#0B2345]">
+            انتخاب پلن همکاری توسعه بازار
+          </h2>
+          <p class="mt-4 leading-8 text-slate-600">
+            سه سطح همکاری برای شرکت‌هایی با اهداف و نیازهای متفاوت؛
+            در هر سه پلن کارشناس اختصاصی و برنامه‌ریزی مستمر ارائه می‌شود.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3">
+          {plans.map((plan) => (
+            <article class:list={[
+              'relative flex flex-col rounded-2xl border p-6',
+              plan.featured
+                ? 'border-blue-600 bg-blue-50 shadow-xl ring-2 ring-blue-600/20'
+                : 'border-slate-200 bg-white shadow-sm',
+            ]}>
+              {plan.featured && (
+                <span class="absolute -top-3 right-6 rounded-full bg-blue-700 px-4 py-1.5 text-xs font-bold text-white">
+                  پیشنهاد محبوب
+                </span>
+              )}
+              <p class="mt-3 text-sm font-black tracking-widest text-orange-600">{plan.name}</p>
+              <h3 class="mt-2 text-xl font-black text-[#0B2345]">{plan.fa}</h3>
+              <p class="mt-3 min-h-14 text-sm leading-7 text-slate-600">{plan.description}</p>
+              <div class="mt-5 flex items-baseline gap-2">
+                <span class="text-4xl font-black text-[#0B2345]">{plan.price}</span>
+                <span class="text-sm text-slate-500">میلیون تومان</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-500">ماهانه</p>
+              <div class="mt-5 rounded-xl bg-emerald-50 p-3 text-sm font-bold text-emerald-800">
+                ✓ دارای کارشناس اختصاصی
+              </div>
+              <a
+                href="#application"
+                data-plan={plan.name}
+                class="mt-6 rounded-xl bg-[#0B2345] px-5 py-3.5 text-center text-sm font-bold text-white transition hover:bg-orange-600"
+              >
+                درخواست این پلن
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-12 overflow-hidden rounded-2xl border border-slate-200">
+          <div class="bg-[#0B2345] p-5 text-white">
+            <h3 class="text-xl font-black">جدول مقایسه امکانات سه پلن</h3>
+            <p class="mt-2 text-sm text-slate-300">تفاوت دقیق خدمات و سطح همکاری را بررسی کنید.</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[650px] border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-[#0B2345]">
+                  <th class="p-4 text-right font-black">امکانات و خدمات</th>
+                  {plans.map((plan) => (
+                    <th class="p-4 text-center font-black">{plan.name}</th>
+                  ))}
+                </tr>
+                <tr class="border-b border-slate-200 bg-white">
+                  <th class="p-4 text-right">قیمت ماهانه</th>
+                  {plans.map((plan) => (
+                    <th class="p-4 text-center font-black text-orange-700">{plan.price} میلیون</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {features.map((feature, index) => (
+                  <tr class:list={[
+                    'border-b border-slate-100',
+                    index % 2 === 0 ? 'bg-white' : 'bg-slate-50',
+                  ]}>
+                    <th scope="row" class="p-4 text-right font-medium text-slate-700">
+                      {feature.name}
+                    </th>
+                    {feature.values.map((available) => (
+                      <td class="p-4 text-center">
+                        {available
+                          ? <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-lg font-black text-emerald-700" aria-label="ارائه می‌شود">✓</span>
+                          : <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-red-100 text-lg font-black text-red-600" aria-label="ارائه نمی‌شود">×</span>
+                        }
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-slate-50 p-4 text-xs leading-7 text-slate-500">
+            ✓ خدمت در پلن ارائه می‌شود. × خدمت به‌عنوان تعهد مستقل در پلن ارائه نمی‌شود.
+            تمام فعالیت‌ها تابع شرح خدمات و ظرفیت اجرایی توافق‌شده در قرارداد هستند.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COSTS AND CONTRACT -->
+    <section class="bg-slate-50 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-black text-[#0B2345]">شفافیت در شرایط مالی و همکاری</h2>
+        <div class="mt-7 grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-black text-emerald-800">موارد شامل خدمات ماهانه</h3>
+            <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-700">
+              <li>✓ تخصیص کارشناس اختصاصی</li>
+              <li>✓ برنامه‌ریزی و پیگیری طبق پلن</li>
+              <li>✓ فعالیت‌های توافق‌شده توسعه بازار</li>
+              <li>✓ گزارش‌دهی و ارزیابی عملکرد</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-black text-red-700">هزینه‌های خارج از حق‌الزحمه پلن</h3>
+            <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-700">
+              <li>× بودجه تبلیغات پولی</li>
+              <li>× هزینه سفر و اقامت</li>
+              <li>× هزینه شرکت در نمایشگاه‌ها</li>
+              <li>× نمونه‌ارسالی و خدمات اشخاص ثالث</li>
+            </ul>
+            <p class="mt-4 text-xs leading-7 text-slate-500">
+              این هزینه‌ها فقط با اطلاع و تأیید قبلی کارفرما انجام می‌شوند.
+            </p>
+          </div>
+        </div>
+        <p class="mt-6 text-sm leading-8 text-slate-600">
+          دوره اولیه پیشنهادی سه ماه است. مبلغ، زمان پرداخت، شرح خدمات،
+          محرمانگی، مسئولیت طرفین و شرایط خاتمه همکاری در قرارداد تعیین می‌شود.
+          حق‌الزحمه پلن‌ها شامل تضمین فروش یا تضمین تعداد مشخصی قرارداد تجاری نیست.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="text-xs font-black tracking-widest text-orange-600">START COOPERATION</span>
+          <h2 class="mt-4 text-3xl font-black text-[#0B2345]">مراحل شروع همکاری با HubSourcing</h2>
+        </div>
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            'ثبت درخواست و معرفی شرکت',
+            'بررسی محصول و اهداف تجاری',
+            'ارزیابی بازار هدف و نیازها',
+            'انتخاب پلن و تنظیم شرح خدمات',
+            'عقد قرارداد و تخصیص کارشناس',
+            'شروع برنامه اجرایی و گزارش‌دهی',
+          ].map((item, index) => (
+            <div class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B2345] font-black text-white">
+                {index + 1}
+              </span>
+              <p class="text-sm font-bold leading-7 text-slate-700">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-slate-50 py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-center text-3xl font-black text-[#0B2345]">سؤالات متداول درباره خدمات توسعه بازار</h2>
+        <div class="mt-10 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-slate-200 bg-white p-5">
+              <summary class="cursor-pointer list-none font-bold leading-8 text-[#0B2345]">
+                <span class="flex items-center justify-between gap-4">
+                  {faq.q}
+                  <span class="text-xl text-orange-500 transition group-open:rotate-45">+</span>
+                </span>
+              </summary>
+              <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-9 text-slate-600">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAD FORM -->
+    <section id="application" class="scroll-mt-20 bg-[#071B36] py-20 text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-orange-300">BUSINESS DEVELOPMENT APPLICATION</span>
+          <h2 class="mt-5 text-3xl font-black leading-relaxed">
+            برای توسعه بازار شرکت خود درخواست همکاری ثبت کنید
+          </h2>
+          <p class="mt-5 leading-9 text-slate-300">
+            اطلاعات اولیه شرکت و هدف تجاری خود را ارسال کنید.
+            پس از دریافت درخواست، برای بررسی زمینه همکاری و انتخاب سطح مناسب خدمات با شما ارتباط می‌گیریم.
+          </p>
+          <div class="mt-8 space-y-4 text-sm text-slate-300">
+            <p>✓ بررسی اولیه حوزه فعالیت و محصولات</p>
+            <p>✓ تعیین نیازهای توسعه بازار</p>
+            <p>✓ پیشنهاد سطح مناسب همکاری</p>
+            <p>✓ هماهنگی جلسه ارزیابی</p>
+          </div>
+          <div class="mt-8 border-t border-white/10 pt-6 text-sm leading-8">
+            <p>واتساپ: <span dir="ltr">09143403431</span></p>
+            <p>تلفن دفتر: <span dir="ltr">04433465524</span></p>
+            <p>ایمیل: <span dir="ltr">{SITE.email}</span></p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-6 text-slate-800 shadow-2xl sm:p-8">
+          <h3 class="text-xl font-black text-[#0B2345]">فرم درخواست ارزیابی همکاری</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-500">
+            لطفاً اطلاعات را دقیق وارد کنید تا درخواست شما بهتر بررسی شود.
+          </p>
+
+          <form id="development-lead-form" data-whatsapp={SITE.whatsappUrl} class="mt-7 space-y-4">
+            <div>
+              <label for="company" class="mb-2 block text-sm font-bold">نام شرکت یا مجموعه *</label>
+              <input id="company" name="company" required maxlength="120"
+                class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                placeholder="نام شرکت" />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="contact-name" class="mb-2 block text-sm font-bold">نام مسئول ارتباط *</label>
+                <input id="contact-name" name="contactName" required maxlength="100"
+                  class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-orange-500"
+                  placeholder="نام و نام خانوادگی" />
+              </div>
+              <div>
+                <label for="phone" class="mb-2 block text-sm font-bold">شماره تماس *</label>
+                <input id="phone" name="phone" type="tel" required maxlength="30"
+                  dir="ltr"
+                  class="w-full rounded-lg border border-slate-300 px-4 py-3 text-left outline-none focus:border-orange-500"
+                  placeholder="09123456789" />
+              </div>
+            </div>
+
+            <div>
+              <label for="industry" class="mb-2 block text-sm font-bold">حوزه فعالیت شرکت *</label>
+              <select id="industry" name="industry" required
+                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-orange-500">
+                <option value="">انتخاب حوزه فعالیت</option>
+                <option>صادرات</option>
+                <option>واردات</option>
+                <option>تولید و صنعت</option>
+                <option>بازرگانی</option>
+                <option>پزشکی و درمان</option>
+                <option>سایر</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="product" class="mb-2 block text-sm font-bold">محصول یا خدمت اصلی *</label>
+              <input id="product" name="product" required maxlength="200"
+                class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-orange-500"
+                placeholder="محصول یا خدمت شرکت را معرفی کنید" />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="target-market" class="mb-2 block text-sm font-bold">بازار هدف</label>
+                <input id="target-market" name="targetMarket" maxlength="150"
+                  class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-orange-500"
+                  placeholder="مثلاً عراق، ترکیه یا بازار ایران" />
+              </div>
+              <div>
+                <label for="plan" class="mb-2 block text-sm font-bold">پلن موردنظر *</label>
+                <select id="plan" name="plan" required
+                  class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-orange-500">
+                  <option value="">انتخاب پلن</option>
+                  <option value="STARTER - 35 million">STARTER - ۳۵ میلیون تومان</option>
+                  <option value="GROWTH - 45 million">GROWTH - ۴۵ میلیون تومان</option>
+                  <option value="EXCLUSIVE - 65 million">EXCLUSIVE - ۶۵ میلیون تومان</option>
+                  <option value="Need consultation">نیازمند مشاوره برای انتخاب پلن</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="goals" class="mb-2 block text-sm font-bold">مهم‌ترین هدف شما از توسعه بازار چیست؟ *</label>
+              <textarea id="goals" name="goals" required maxlength="1500" rows="4"
+                class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-orange-500"
+                placeholder="مثلاً جذب خریدار، توسعه صادرات، اخذ نمایندگی، بازاریابی صنعتی و..."></textarea>
+            </div>
+
+            <label class="flex items-start gap-3 text-xs leading-6 text-slate-600">
+              <input type="checkbox" name="consent" required class="mt-1 accent-orange-600" />
+              با ارسال این درخواست، با تماس HubSourcing برای بررسی اولیه زمینه همکاری موافقم.
+            </label>
+
+            <button type="submit"
+              class="w-full rounded-xl bg-orange-500 px-6 py-4 font-extrabold text-white transition hover:bg-orange-600">
+              ارسال درخواست از طریق واتساپ
+            </button>
+            <p class="text-xs leading-6 text-slate-500">
+              با زدن دکمه، واتساپ باز می‌شود و متن درخواست آماده خواهد بود.
+              برای ثبت نهایی، باید پیام را در واتساپ ارسال کنید.
+            </p>
+            <p id="form-status" class="hidden rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="bg-orange-500 px-4 py-12 text-center text-white">
+      <h2 class="text-2xl font-black leading-relaxed">توسعه بازار شرکت شما می‌تواند برنامه‌ریزی‌شده‌تر باشد.</h2>
+      <p class="mt-3 text-sm leading-8 text-white/90">
+        با یک کارشناس اختصاصی و برنامه اجرایی مستمر، مسیر رشد بازار خود را آغاز کنید.
+      </p>
+      <a href="#application" class="mt-6 inline-flex rounded-xl bg-[#071B36] px-8 py-4 font-bold text-white transition hover:bg-[#0B2345]">
+        درخواست شروع همکاری
+      </a>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#development-lead-form');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const fields = [
+      'درخواست همکاری توسعه بازار - HubSourcing',
+      '',
+      `نام شرکت: ${data.get('company')}`,
+      `مسئول ارتباط: ${data.get('contactName')}`,
+      `شماره تماس: ${data.get('phone')}`,
+      `حوزه فعالیت: ${data.get('industry')}`,
+      `محصول یا خدمت: ${data.get('product')}`,
+      `بازار هدف: ${data.get('targetMarket') || 'مشخص نشده'}`,
+      `پلن انتخابی: ${data.get('plan')}`,
+      `هدف همکاری: ${data.get('goals')}`,
+    ];
+
+    const message = fields.join('\n');
+    const whatsapp = form.dataset.whatsapp;
+
+    if (!whatsapp) return;
+
+    window.location.href = `${whatsapp}?text=${encodeURIComponent(message)}`;
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-plan]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const select = document.querySelector<HTMLSelectElement>('#plan');
+      if (!select) return;
+
+      const selected = button.dataset.plan;
+      const option = Array.from(select.options).find((item) =>
+        item.value.startsWith(selected || '---')
+      );
+
+      if (option) select.value = option.value;
+    });
+  });
+</script>
