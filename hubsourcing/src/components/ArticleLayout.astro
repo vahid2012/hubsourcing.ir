@@ -36,13 +36,34 @@ const {
   articleAuthor,
   relatedLinks,
 } = Astro.props;
+
+const canonicalUrl = new URL(canonical, SITE.url).toString();
+const articleStructuredData =
+  jsonld && (jsonld as { '@type'?: string })['@type'] === 'Article'
+    ? {
+        ...jsonld,
+        '@id': `${canonicalUrl}#article`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        url: canonicalUrl,
+        description,
+        inLanguage: 'fa-IR',
+        publisher: {
+          '@type': 'Organization',
+          '@id': `${SITE.url}/#organization`,
+          name: SITE.name,
+        },
+      }
+    : jsonld;
 ---
 
 <Layout
   title={title}
   description={description}
   canonical={canonical}
-  jsonld={jsonld}
+  jsonld={articleStructuredData}
   ogImage={featuredImage}
   ogImageAlt={featuredImageAlt || h1}
   ogType="article"
