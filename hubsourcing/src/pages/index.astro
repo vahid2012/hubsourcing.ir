@@ -132,34 +132,14 @@ const homeFaqSchema = {
   })),
 };
 
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'HubSourcing',
-  url: 'https://hubsourcing.ir/',
-  description,
-  telephone: SITE.mobilePhone,
-  email: SITE.email,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Urmia',
-    addressRegion: 'West Azerbaijan',
-    addressCountry: 'IR',
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: SITE.mobilePhone,
-    contactType: 'business inquiries',
-    availableLanguage: ['Persian', 'English'],
-  },
-};
+
 ---
 
 <Layout
   title={title}
   description={description}
   canonical="https://hubsourcing.ir/"
-  jsonld={[organizationSchema, homeFaqSchema]}
+  jsonld={homeFaqSchema}
 >
   <main class="overflow-hidden bg-white text-slate-900">
 
