@@ -375,6 +375,7 @@ export const ORG_JSONLD = {
 export const WEBSITE_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
   name: SITE.name,
   url: SITE.url,
   inLanguage: 'fa-IR',
