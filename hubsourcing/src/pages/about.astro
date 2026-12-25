@@ -12,6 +12,12 @@ const personJsonld = {
   '@type': 'AboutPage',
   name: 'درباره HubSourcing',
   url: 'https://hubsourcing.ir/about/',
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.owner,
+    description: SITE.ownerRole,
+    worksFor: { '@id': 'https://hubsourcing.ir/#organization' },
+  },
 };
 ---
 
