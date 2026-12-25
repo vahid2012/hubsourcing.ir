@@ -127,26 +127,21 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
       <span aria-hidden="true">←</span>
     </a>
 
-    <!-- MOBILE TOGGLE -->
-    <button
-      id="mobile-menu-toggle"
-      type="button"
-      class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:bg-slate-50 xl:hidden"
-      aria-label="باز کردن منو"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg id="mobile-menu-svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path id="mobile-menu-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
-    </button>
-
-  </div>
-
-  <!-- MOBILE FULLSCREEN MENU -->
+    <!-- MOBILE MENU: native details keeps it functional without JavaScript -->
+    <details id="mobile-menu-shell" class="relative xl:hidden">
+      <summary
+        id="mobile-menu-toggle"
+        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden"
+        aria-label="باز و بسته کردن منو"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </summary>
+    
   <nav
     id="mobile-menu"
-    class="fixed inset-x-0 bottom-0 top-[72px] z-[80] hidden overflow-y-auto border-t border-slate-200/80 bg-[#f7f9fc] shadow-2xl xl:hidden"
+    class="fixed inset-x-0 bottom-0 top-[72px] z-[80] overflow-y-auto border-t border-slate-200/80 bg-[#f7f9fc] shadow-2xl"
     aria-label="منوی موبایل"
   >
     <div class="mx-auto max-w-xl px-4 pb-10 pt-5">
@@ -272,44 +267,17 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
 
     </div>
   </nav>
+    </details>
+  </div>
+
+
 
 </header>
 
 <script>
-  const closeMobileMenu = () => {
-    const menu = document.getElementById('mobile-menu');
-    const toggle = document.getElementById('mobile-menu-toggle');
-    const menuPath = document.getElementById('mobile-menu-path');
-
-    menu?.classList.add('hidden');
-    toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'باز کردن منو');
-    menuPath?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-    document.body.style.overflow = '';
-  };
-
-  // Delegate clicks so the menu keeps working even if Astro replaces page content.
   document.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-
-    const toggle = target.closest('#mobile-menu-toggle');
-    if (toggle) {
-      const menu = document.getElementById('mobile-menu');
-      const menuPath = document.getElementById('mobile-menu-path');
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-
-      if (expanded) {
-        closeMobileMenu();
-      } else {
-        menu?.classList.remove('hidden');
-        toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'بستن منو');
-        menuPath?.setAttribute('d', 'M6 6l12 12M18 6L6 18');
-        document.body.style.overflow = 'hidden';
-      }
-      return;
-    }
 
     const submenuToggle = target.closest('.mobile-submenu-toggle');
     if (submenuToggle) {
@@ -318,19 +286,6 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
       submenuToggle.setAttribute('aria-expanded', String(!expanded));
       submenu?.classList.toggle('hidden');
       submenuToggle.querySelector('svg')?.classList.toggle('rotate-180');
-      return;
     }
-
-    if (target.closest('#mobile-menu a')) {
-      closeMobileMenu();
-    }
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMobileMenu();
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1280) closeMobileMenu();
   });
 </script>
