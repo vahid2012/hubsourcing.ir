@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContactBar from '../components/FloatingContactBar.astro';
-import { ORG_JSONLD, SITE } from '../data/site';
+import { ORG_JSONLD, WEBSITE_JSONLD, SITE } from '../data/site';
 import '../styles/globals.css';
 
 interface Props {
@@ -20,7 +20,7 @@ const { title, description, canonical, jsonld, ogImage, ogImageAlt } = Astro.pro
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, `${SITE.url.replace(/\/$/, '')}/`).toString();
 const socialImageUrl = ogImage ? new URL(ogImage, SITE.url).toString() : undefined;
 
-const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
+const allJsonld = [ORG_JSONLD, WEBSITE_JSONLD, ...(jsonld ? [jsonld] : [])];
 ---
 
 <!doctype html>
