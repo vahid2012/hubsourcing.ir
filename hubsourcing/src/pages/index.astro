@@ -4,9 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { BUYERS, SOURCING, SITE } from '../data/site';
 
-const title = 'HubSourcing | تأمین کالا، منبع‌یابی و توسعه تجارت ایران';
+const title = 'HubSourcing | منبع‌یابی و تأمین کالا، تجارت B2B ایران';
 const description =
-  'HubSourcing پلتفرم ارتباط تجاری برای منبع‌یابی کالا، تأمین عمده، شناسایی تولیدکنندگان و واسطه‌گری صادرات و واردات ایران است. ثبت درخواست خرید و فروش و همکاری با تأمین‌کنندگان داخلی و خارجی.';
+  'منبع‌یابی و تأمین عمده کالا در ایران؛ ارتباط خریداران با تولیدکنندگان و تأمین‌کنندگان، توسعه بازار و هماهنگی تجارت و صادرات با HubSourcing.';
 
 const services = [
   {
@@ -119,17 +119,35 @@ const faqs = [
   },
 ];
 
-const homeFaqSchema = {
+const homeJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.a,
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://hubsourcing.ir/#webpage',
+      url: 'https://hubsourcing.ir/',
+      name: title,
+      description,
+      inLanguage: 'fa-IR',
+      isPartOf: { '@id': 'https://hubsourcing.ir/#website' },
+      about: { '@id': 'https://hubsourcing.ir/#organization' },
+      mainEntity: { '@id': 'https://hubsourcing.ir/#faq' },
     },
-  })),
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://hubsourcing.ir/#faq',
+      url: 'https://hubsourcing.ir/',
+      inLanguage: 'fa-IR',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ],
 };
 
 
@@ -139,122 +157,97 @@ const homeFaqSchema = {
   title={title}
   description={description}
   canonical="https://hubsourcing.ir/"
-  jsonld={homeFaqSchema}
+  jsonld={homeJsonLd}
 >
   <main class="overflow-hidden bg-white text-slate-900">
 
     <!-- HERO -->
-    <section class="relative isolate overflow-hidden bg-[#071B36] text-white">
-      <div class="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full border border-white/10"></div>
-      <div class="pointer-events-none absolute -right-12 -top-20 h-[360px] w-[360px] rounded-full border border-white/10"></div>
-      <div class="pointer-events-none absolute -bottom-48 -left-24 h-[450px] w-[450px] rounded-full bg-orange-500/10 blur-3xl"></div>
+    <section aria-labelledby="home-title" class="relative isolate overflow-hidden bg-[#071B36] text-white">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.16]" style="background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:56px 56px"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-44 h-[620px] w-[620px] rounded-full border border-white/10"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-20 h-[420px] w-[420px] rounded-full border border-white/10"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-48 -left-24 h-[480px] w-[480px] rounded-full bg-orange-500/10 blur-3xl"></div>
 
-      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
-
+      <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:px-8 lg:py-24">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-4 py-2 text-xs font-bold text-orange-300">
+          <div class="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-orange-300/10 px-4 py-2 text-[11px] font-extrabold tracking-[.16em] text-orange-200">
             <span class="h-2 w-2 rounded-full bg-orange-400"></span>
-            B2B SOURCING & TRADE NETWORK
+            IRAN SOURCING · B2B TRADE
           </div>
-
-          <h1 class="mt-7 text-4xl font-black leading-[1.5] tracking-tight sm:text-5xl lg:text-[3.5rem]">
-            مسیر مطمئن‌تر برای
-            <span class="text-orange-400">تأمین کالا</span>
-            و توسعه تجارت
+          <h1 id="home-title" class="mt-7 max-w-2xl text-4xl font-black leading-[1.55] tracking-tight sm:text-5xl lg:text-[3.65rem]">
+            منبع‌یابی هوشمندتر،
+            <span class="text-orange-400">تجارت مطمئن‌تر</span>
+            از ایران
           </h1>
-
           <p class="mt-6 max-w-xl text-base leading-9 text-slate-300 sm:text-lg">
-            HubSourcing پل ارتباطی میان خریداران، تولیدکنندگان و تأمین‌کنندگان است؛
-            برای منبع‌یابی کالا، خرید عمده، شناسایی بازار و هماهنگی معاملات داخلی و صادراتی ایران.
+            HubSourcing ارتباط میان خریداران، تولیدکنندگان و تأمین‌کنندگان را برای خرید عمده، شناسایی منابع تأمین و توسعه بازار تسهیل می‌کند.
           </p>
 
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای ثبت درخواست خرید یا منبع‌یابی کالا با HubSourcing تماس می‌گیرم.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-orange-500 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-1 hover:bg-orange-600"
-            >
-              ثبت درخواست تأمین کالا
-              <span aria-hidden="true">←</span>
+            <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای ثبت درخواست خرید یا منبع‌یابی کالا با HubSourcing تماس می‌گیرم.')}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-orange-500 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-600">
+              ثبت درخواست تجاری <span aria-hidden="true">←</span>
             </a>
-
-            <a
-              href="/iran-market/"
-              class="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
-            >
-              مشاهده بازار داخلی ایران
+            <a href="/iran-market/" class="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] px-7 py-4 text-sm font-bold text-white transition hover:border-white/40 hover:bg-white/10">
+              بررسی بازار و محصولات ایران
             </a>
           </div>
 
           <div class="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-300">
-            <span class="flex items-center gap-2">
-              <span class="text-orange-400">✓</span>
-              منبع‌یابی و تأمین
-            </span>
-            <span class="flex items-center gap-2">
-              <span class="text-orange-400">✓</span>
-              خرید و فروش عمده
-            </span>
-            <span class="flex items-center gap-2">
-              <span class="text-orange-400">✓</span>
-              ارتباطات تجاری
-            </span>
+            <span class="flex items-center gap-2"><span class="text-orange-400">✓</span> منبع‌یابی و تأمین عمده</span>
+            <span class="flex items-center gap-2"><span class="text-orange-400">✓</span> ارتباط خریدار و فروشنده</span>
+            <span class="flex items-center gap-2"><span class="text-orange-400">✓</span> هماهنگی تجارت و صادرات</span>
           </div>
         </div>
 
-        <!-- VISUAL TRADE PANEL -->
-        <div class="relative mx-auto w-full max-w-lg">
-          <div class="absolute inset-8 rounded-full bg-blue-500/20 blur-3xl"></div>
-
-          <div class="relative rounded-[2rem] border border-white/15 bg-white/[0.07] p-5 shadow-2xl backdrop-blur-xl sm:p-7">
+        <div class="relative mx-auto w-full max-w-xl">
+          <div aria-hidden="true" class="absolute inset-8 rounded-full bg-blue-500/20 blur-3xl"></div>
+          <div class="relative overflow-hidden rounded-[1.8rem] border border-white/15 bg-[#0D294B]/90 p-5 shadow-2xl shadow-black/20 backdrop-blur sm:p-7">
             <div class="flex items-center justify-between border-b border-white/10 pb-5">
               <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-300">Global Trade</p>
-                <p class="mt-2 text-lg font-bold text-white">شبکه تأمین و تجارت</p>
+                <p class="text-[11px] font-extrabold tracking-[.2em] text-orange-300">TRADE DESK</p>
+                <h2 class="mt-2 text-xl font-extrabold text-white">از درخواست تا ارتباط تجاری</h2>
               </div>
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-xl font-black text-white">
-                H
-              </div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500 text-xl font-black text-white">H</div>
             </div>
 
-            <div class="relative my-7 flex items-center justify-center">
-              <div class="absolute h-56 w-56 rounded-full border border-dashed border-blue-300/30"></div>
-              <div class="absolute h-44 w-44 rounded-full border border-white/10"></div>
-              <div class="flex h-40 w-40 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-[#0B2851] shadow-[0_0_60px_rgba(59,130,246,0.25)]">
-                <svg viewBox="0 0 120 120" class="h-32 w-32" fill="none" aria-hidden="true">
-                  <circle cx="60" cy="60" r="42" stroke="#BFDBFE" stroke-width="2"/>
-                  <path d="M18 60h84M60 18c-14 13-19 29-19 42s5 29 19 42M60 18c14 13 19 29 19 42s-5 29-19 42" stroke="#BFDBFE" stroke-width="2"/>
-                  <path d="M29 39h62M29 81h62" stroke="#BFDBFE" stroke-width="1.5" opacity=".6"/>
-                  <path d="M34 67l17 0 8-12 9 18 8-12 11 0" stroke="#FDBA74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-
-              <div class="absolute left-0 top-5 rounded-xl border border-white/10 bg-[#102D52] px-3 py-2 shadow-xl">
-                <span class="text-xs font-bold text-blue-200">SUPPLIERS</span>
-              </div>
-              <div class="absolute right-0 top-12 rounded-xl border border-white/10 bg-[#102D52] px-3 py-2 shadow-xl">
-                <span class="text-xs font-bold text-orange-200">BUYERS</span>
-              </div>
-              <div class="absolute bottom-1 rounded-xl border border-white/10 bg-[#102D52] px-4 py-2 shadow-xl">
-                <span class="text-xs font-bold text-white">TRADE CONNECTION</span>
-              </div>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+              <a href="/buyers/" class="group rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition hover:border-orange-300/50 hover:bg-white/[0.09]">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-400/15 text-lg text-blue-200">⌕</span>
+                <span class="mt-4 block text-xs text-slate-400">برای خریداران</span>
+                <span class="mt-1 block font-extrabold text-white">یافتن تأمین‌کننده</span>
+                <span class="mt-3 block text-xs font-bold text-orange-300">مشاهده درخواست‌ها ←</span>
+              </a>
+              <a href="/sourcing/" class="group rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition hover:border-orange-300/50 hover:bg-white/[0.09]">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-400/15 text-lg text-orange-200">↗</span>
+                <span class="mt-4 block text-xs text-slate-400">برای تولیدکنندگان</span>
+                <span class="mt-1 block font-extrabold text-white">معرفی محصول و ظرفیت</span>
+                <span class="mt-3 block text-xs font-bold text-orange-300">راهکارهای تأمین ←</span>
+              </a>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-                <p class="text-xs text-slate-400">برای خریداران</p>
-                <p class="mt-2 text-sm font-bold text-white">یافتن تأمین‌کننده</p>
+            <div class="mt-5 rounded-2xl border border-white/10 bg-[#071B36]/75 p-5">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-sm font-extrabold text-white">مراحل همکاری</p>
+                <span class="text-[10px] font-bold tracking-[.14em] text-slate-400">HOW IT WORKS</span>
               </div>
-              <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-                <p class="text-xs text-slate-400">برای فروشندگان</p>
-                <p class="mt-2 text-sm font-bold text-white">یافتن بازار فروش</p>
+              <div class="mt-5 grid grid-cols-3 gap-2">
+                {[
+                  ['01', 'ثبت نیاز'],
+                  ['02', 'بررسی تأمین'],
+                  ['03', 'هماهنگی'],
+                ].map(([number, label], index) => (
+                  <div class="relative">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-full border border-orange-400/40 bg-orange-400/10 text-xs font-black text-orange-300">{number}</div>
+                    <p class="mt-3 text-xs font-bold text-slate-200">{label}</p>
+                    {index < 2 && <div aria-hidden="true" class="absolute right-10 top-[18px] h-px w-[calc(100%-2.5rem)] bg-white/15"></div>}
+                  </div>
+                ))}
               </div>
+              <p class="mt-5 border-t border-white/10 pt-4 text-xs leading-6 text-slate-400">قیمت، موجودی و امکان تأمین برای هر درخواست جداگانه بررسی و تأیید می‌شود.</p>
             </div>
           </div>
-
           <div class="absolute -bottom-5 -left-3 hidden rounded-xl border border-white/10 bg-orange-500 px-5 py-3 shadow-xl sm:block">
-            <p class="text-xs font-bold text-white">IRAN TRADE SOURCING</p>
+            <p class="text-[11px] font-extrabold tracking-[.12em] text-white">IRAN B2B SOURCING</p>
           </div>
         </div>
       </div>
@@ -410,16 +403,16 @@ const homeFaqSchema = {
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div class="max-w-2xl">
-            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-600">SOURCING KNOWLEDGE</span>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-600">SOURCING DIRECTORY</span>
             <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#0B2345] sm:text-4xl">
-              راهنماهای منبع‌یابی و تجارت
+              صفحات تخصصی منبع‌یابی و تجارت
             </h2>
             <p class="mt-4 leading-8 text-slate-600">
-              راهنماهای کاربردی برای شناسایی تولیدکننده، ارزیابی تأمین‌کننده، خرید عمده و توسعه تجارت.
+              موضوعات تخصصی برای شناسایی تولیدکننده، ارزیابی تأمین‌کننده، خرید عمده و توسعه تجارت.
             </p>
           </div>
           <a href="/sourcing/" class="shrink-0 text-sm font-bold text-orange-600 hover:text-orange-700">
-            مشاهده همه راهنماها ←
+            مشاهده همه موضوعات ←
           </a>
         </div>
 
@@ -429,7 +422,7 @@ const homeFaqSchema = {
               <span class="text-2xl text-orange-500">↗</span>
               <h3 class="mt-4 font-extrabold text-slate-900 transition group-hover:text-orange-600">{item.title}</h3>
               <p class="mt-2 text-sm leading-7 text-slate-500">{item.shortDesc}</p>
-              <span class="mt-4 inline-block text-xs font-bold text-blue-800">مطالعه راهنما ←</span>
+              <span class="mt-4 inline-block text-xs font-bold text-blue-800">مشاهده جزئیات ←</span>
             </a>
           ))}
         </div>
