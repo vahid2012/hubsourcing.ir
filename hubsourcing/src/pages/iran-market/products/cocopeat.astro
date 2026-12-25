@@ -38,16 +38,17 @@ const faqs = [
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'کوکوپیت گلخانه‌ای',
+  '@type': 'WebPage',
+  '@id': 'https://hubsourcing.ir/iran-market/products/cocopeat/#webpage',
+  name: title,
   description,
-  category: 'بستر کشت و نهاده کشاورزی',
-  offers: {
-    '@type': 'Offer',
-    url: 'https://hubsourcing.ir/iran-market/products/cocopeat/',
-    priceCurrency: 'IRR',
-    availability: 'https://schema.org/InStock',
-    description: 'قیمت و موجودی بر اساس استعلام از تأمین‌کننده',
+  url: 'https://hubsourcing.ir/iran-market/products/cocopeat/',
+  inLanguage: 'fa-IR',
+  mainEntity: {
+    '@type': 'Product',
+    name: 'کوکوپیت گلخانه‌ای',
+    description,
+    category: 'بستر کشت و نهاده کشاورزی',
   },
 };
 ---

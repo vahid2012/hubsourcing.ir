@@ -29,20 +29,17 @@ const faqs = [
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'PC Peat بستر کشت تولیدشده از ضایعات نیشکر',
+  '@type': 'WebPage',
+  '@id': 'https://hubsourcing.ir/iran-market/products/pc-peat/#webpage',
+  name: title,
   description,
-  category: 'بستر کشت و نهاده گلخانه‌ای',
-  brand: {
-    '@type': 'Brand',
-    name: 'PC Peat',
-  },
-  offers: {
-    '@type': 'Offer',
-    url: 'https://hubsourcing.ir/iran-market/products/pc-peat/',
-    priceCurrency: 'IRR',
-    availability: 'https://schema.org/InStock',
-    description: 'قیمت و موجودی بر اساس استعلام و تأیید تأمین‌کننده',
+  url: 'https://hubsourcing.ir/iran-market/products/pc-peat/',
+  inLanguage: 'fa-IR',
+  mainEntity: {
+    '@type': 'Product',
+    name: 'PC Peat بستر کشت تولیدشده از ضایعات نیشکر',
+    description,
+    category: 'بستر کشت و نهاده گلخانه‌ای',
   },
 };
 

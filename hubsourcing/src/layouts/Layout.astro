@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContactBar from '../components/FloatingContactBar.astro';
-import { ORG_JSONLD, SITE } from '../data/site';
+import { ORG_JSONLD, WEBSITE_JSONLD, SITE } from '../data/site';
 import '../styles/globals.css';
 
 interface Props {
@@ -10,14 +10,18 @@ interface Props {
   description: string;
   canonical?: string;
   jsonld?: object;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description, canonical, jsonld } = Astro.props;
-const canonicalUrl = canonical
-  ? `https://hubsourcing.ir${canonical}`
-  : `https://hubsourcing.ir${Astro.url.pathname}`;
+const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website' } = Astro.props;
 
-const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
+// Accept both absolute canonical URLs and site-relative paths.
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, `${SITE.url.replace(/\/$/, '')}/`).toString();
+const socialImageUrl = ogImage ? new URL(ogImage, SITE.url).toString() : undefined;
+
+const allJsonld = [ORG_JSONLD, WEBSITE_JSONLD, ...(jsonld ? [jsonld] : [])];
 ---
 
 <!doctype html>
@@ -25,23 +29,28 @@ const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <meta name="theme-color" content="#071b36" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
     <!-- Google Site Verification -->
     <meta name="google-site-verification" content="iBPAnxVt1p_gQIrczGwSeJS-nplMJrcDyocLq07GX8Y" />
-    
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:site_name" content="HubSourcing" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    {socialImageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
     <meta name="generator" content={Astro.generator} />
     <link
       rel="stylesheet"
@@ -52,11 +61,12 @@ const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
     ))}
   </head>
-  <body class="min-h-screen bg-gray-50 font-vazir text-foreground antialiased">
+  <body class="min-h-screen bg-background font-vazir text-foreground antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-[#0b2345] focus:shadow-xl">رفتن به محتوای اصلی</a>
     <Header />
-    <main>
+    <div id="main-content">
       <slot />
-    </main>
+    </div>
     <Footer />
     <FloatingContactBar />
   </body>

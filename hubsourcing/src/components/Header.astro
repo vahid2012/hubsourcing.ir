@@ -24,19 +24,19 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
   item.title || item.label || '';
 ---
 
-<header dir="rtl" class="sticky top-0 z-[70] w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-xl">
+<header dir="rtl" class="sticky top-0 z-[100] w-full border-b border-slate-200/80 bg-white shadow-[0_8px_30px_-24px_rgba(15,35,65,0.45)]">
 
   <!-- MAIN HEADER -->
-  <div class="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-3 px-4 lg:px-8">
+  <div class="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-2 px-3 sm:px-5 xl:px-8">
 
     <!-- BRAND -->
     <a href="/" class="flex shrink-0 items-center gap-3">
-      <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#19365b] text-xl font-black text-white shadow-md">
+      <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#244b78] via-[#19365b] to-[#102642] text-xl font-black text-white shadow-[0_8px_18px_-8px_rgba(25,54,91,0.75)] ring-1 ring-white/20">
         H
       </span>
 
       <span class="flex flex-col">
-        <span class="text-xl font-extrabold tracking-tight text-[#19365b]">
+        <span class="text-[19px] font-black tracking-tight text-[#19365b]">
           HubSourcing
         </span>
         <span class="hidden text-[9px] font-semibold tracking-wide text-slate-500 sm:block">
@@ -46,7 +46,7 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
     </a>
 
     <!-- DESKTOP MENU -->
-    <nav class="hidden items-center gap-0.5 xl:flex" aria-label="منوی اصلی">
+    <nav class="hidden min-w-0 items-center gap-0.5 xl:flex" aria-label="منوی اصلی">
 
       {NAV_LINKS.map((item) => {
         const children = menuGroups[item.href];
@@ -58,10 +58,10 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
               href={item.href}
               aria-haspopup="true"
               class:list={[
-                'flex items-center gap-2 rounded-lg px-3 py-3 text-[13px] font-bold transition-colors',
+                'flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-3 text-[12px] font-extrabold transition-all duration-200',
                 isActive(item.href)
                   ? 'bg-blue-50 text-[#19365b]'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-[#19365b]',
+                  : 'text-slate-600 hover:bg-slate-100/90 hover:text-[#19365b]',
               ]}
             >
               {item.label}
@@ -70,7 +70,7 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
               </svg>
             </a>
 
-            <div class="invisible absolute right-0 top-full z-50 w-[360px] translate-y-2 rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div class="invisible absolute right-0 top-full z-50 w-[380px] translate-y-2 rounded-2xl border border-slate-200/80 bg-white p-4 opacity-0 shadow-[0_24px_70px_-24px_rgba(15,35,65,0.35)] ring-1 ring-slate-900/[0.03] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
 
               <div class="mb-3 rounded-xl bg-slate-50 p-4">
                 <p class="text-sm font-extrabold text-[#19365b]">
@@ -121,32 +121,29 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
     <!-- DESKTOP CTA -->
     <a
       href="/business-development/"
-      class="hidden shrink-0 items-center gap-2 rounded-xl bg-[#19365b] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#244a78] lg:flex"
+      class="hidden shrink-0 items-center gap-2 rounded-xl bg-[#19365b] px-3.5 py-3 text-[11px] font-extrabold text-white shadow-[0_8px_20px_-12px_rgba(25,54,91,0.8)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#244a78] xl:flex"
     >
       درخواست همکاری سازمانی
       <span aria-hidden="true">←</span>
     </a>
 
-    <!-- MOBILE TOGGLE -->
-    <button
-      id="mobile-menu-toggle"
-      type="button"
-      class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:bg-slate-50 xl:hidden"
-      aria-label="باز کردن منو"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg id="mobile-menu-svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path id="mobile-menu-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
-    </button>
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu-shell" class="relative flex h-full items-center xl:hidden">
+      <button type="button"
+        id="mobile-menu-toggle"
+        class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden"
+        aria-label="باز و بسته کردن منو"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
 
-  </div>
-
-  <!-- MOBILE FULLSCREEN MENU -->
   <nav
     id="mobile-menu"
-    class="fixed inset-x-0 bottom-0 top-[76px] z-[80] hidden overflow-y-auto border-t border-slate-200 bg-white xl:hidden"
+    class="hidden fixed inset-x-0 top-[72px] z-[110] w-screen max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-slate-200/80 bg-[#f7f9fc] shadow-2xl"
     aria-label="منوی موبایل"
   >
     <div class="mx-auto max-w-xl px-4 pb-10 pt-5">
@@ -272,56 +269,33 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
 
     </div>
   </nav>
+    </div>
+
+
 
 </header>
 
 <script>
-  const toggle = document.getElementById('mobile-menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const menuPath = document.getElementById('mobile-menu-path');
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
 
-  const closeMenu = () => {
-    menu?.classList.add('hidden');
-    toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'باز کردن منو');
-    menuPath?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-    document.body.style.overflow = '';
-  };
-
-  toggle?.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-
-    if (expanded) {
-      closeMenu();
-    } else {
-      menu?.classList.remove('hidden');
-      toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'بستن منو');
-      menuPath?.setAttribute('d', 'M6 6l12 12M18 6L6 18');
-      document.body.style.overflow = 'hidden';
+    const menuToggle = target.closest('#mobile-menu-toggle');
+    if (menuToggle) {
+      const menu = document.getElementById('mobile-menu');
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menu?.classList.toggle('hidden', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      return;
     }
-  });
 
-  document.querySelectorAll('.mobile-submenu-toggle').forEach((button) => {
-    button.addEventListener('click', () => {
-      const expanded = button.getAttribute('aria-expanded') === 'true';
-      const submenu = button.parentElement?.nextElementSibling;
-
-      button.setAttribute('aria-expanded', String(!expanded));
+    const submenuToggle = target.closest('.mobile-submenu-toggle');
+    if (submenuToggle) {
+      const expanded = submenuToggle.getAttribute('aria-expanded') === 'true';
+      const submenu = submenuToggle.parentElement?.nextElementSibling;
+      submenuToggle.setAttribute('aria-expanded', String(!expanded));
       submenu?.classList.toggle('hidden');
-      button.querySelector('svg')?.classList.toggle('rotate-180');
-    });
-  });
-
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1280) closeMenu();
+      submenuToggle.querySelector('svg')?.classList.toggle('rotate-180');
+    }
   });
 </script>
