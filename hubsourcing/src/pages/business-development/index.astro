@@ -1,6 +1,7 @@
 
 ---
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../data/site';
 
 const title = 'برون‌سپاری واحد توسعه بازار شرکت‌ها با کارشناس اختصاصی | HubSourcing';
@@ -146,6 +147,7 @@ const pageSchema = {
   canonical="/business-development/"
   jsonld={pageSchema}
 >
+  <Breadcrumbs crumbs={[{ label: 'خانه', href: '/' }, { label: 'توسعه بازار شرکت‌ها' }]} />
   <main dir="rtl" class="overflow-hidden bg-white text-slate-800">
 
     <!-- HERO -->
