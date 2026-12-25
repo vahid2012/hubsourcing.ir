@@ -58,7 +58,7 @@ const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
     ))}
   </head>
-  <body class="min-h-screen bg-gray-50 font-vazir text-foreground antialiased">
+  <body class="min-h-screen bg-background font-vazir text-foreground antialiased">
     <Header />
     <main>
       <slot />
