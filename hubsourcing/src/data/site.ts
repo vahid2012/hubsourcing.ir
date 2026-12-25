@@ -342,6 +342,7 @@ export const BLOG_POSTS: BlogPost[] = [
 export const ORG_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
   name: SITE.name,
   url: SITE.url,
   description: 'پلتفرم منبع‌یابی، تأمین کالا و ارتباط تجاری B2B برای خریداران، تولیدکنندگان و تأمین‌کنندگان.',
@@ -378,8 +379,6 @@ export const WEBSITE_JSONLD = {
   url: SITE.url,
   inLanguage: 'fa-IR',
   publisher: {
-    '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
+    '@id': `${SITE.url}/#organization`,
   },
 };
