@@ -13,9 +13,11 @@ interface Props {
 }
 
 const { title, description, canonical, jsonld } = Astro.props;
-const canonicalUrl = canonical
-  ? `https://hubsourcing.ir${canonical}`
-  : `https://hubsourcing.ir${Astro.url.pathname}`;
+
+// Accept both absolute canonical URLs and site-relative paths.
+// This prevents absolute URLs (such as the homepage canonical) from
+// being prefixed with the domain a second time.
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, `${SITE.url.replace(/\/$/, '')}/`).toString();
 
 const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
 ---
