@@ -128,7 +128,8 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
     </a>
 
     <!-- MOBILE MENU: native details keeps it functional without JavaScript -->
-    <details id="mobile-menu-shell" class="relative flex h-full items-center xl:hidden">
+    <div id="mobile-menu-shell" class="relative flex h-full items-center xl:hidden">
+      <details class="flex h-full items-center">
       <summary
         id="mobile-menu-toggle"
         class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:bg-slate-50 [&::-webkit-details-marker]:hidden"
@@ -139,6 +140,8 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
         </svg>
       </summary>
     
+      </details>
+
   <nav
     id="mobile-menu"
     class="fixed inset-x-0 top-[72px] z-[110] w-screen max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-slate-200/80 bg-[#f7f9fc] shadow-2xl"
@@ -267,10 +270,16 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
 
     </div>
   </nav>
-    </details>
-  </div>
+    </div>
 
 
+
+<style>
+  /* Keep the fixed panel outside the closed details content. */
+  #mobile-menu-shell:has(> details[open]) #mobile-menu {
+    display: block;
+  }
+</style>
 
 </header>
 
