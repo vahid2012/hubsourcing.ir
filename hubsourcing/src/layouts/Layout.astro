@@ -10,14 +10,15 @@ interface Props {
   description: string;
   canonical?: string;
   jsonld?: object;
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
-const { title, description, canonical, jsonld } = Astro.props;
+const { title, description, canonical, jsonld, ogImage, ogImageAlt } = Astro.props;
 
 // Accept both absolute canonical URLs and site-relative paths.
-// This prevents absolute URLs (such as the homepage canonical) from
-// being prefixed with the domain a second time.
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, `${SITE.url.replace(/\/$/, '')}/`).toString();
+const socialImageUrl = ogImage ? new URL(ogImage, SITE.url).toString() : undefined;
 
 const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
 ---
@@ -27,10 +28,10 @@ const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- Google Site Verification -->
     <meta name="google-site-verification" content="iBPAnxVt1p_gQIrczGwSeJS-nplMJrcDyocLq07GX8Y" />
-    
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -41,9 +42,12 @@ const allJsonld = [ORG_JSONLD, ...(jsonld ? [jsonld] : [])];
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    {socialImageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta name="twitter:card" content={socialImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
     <meta name="generator" content={Astro.generator} />
     <link
       rel="stylesheet"
