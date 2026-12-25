@@ -38,15 +38,16 @@ const faqs = [
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'ضایعات توتون و خاک توتون',
+  '@type': 'WebPage',
+  '@id': 'https://hubsourcing.ir/iran-market/products/tobacco-waste/#webpage',
+  name: title,
   description,
-  category: 'مواد اولیه و ضایعات فرآوری صنعتی',
-  offers: {
-    '@type': 'Offer',
-    url: 'https://hubsourcing.ir/iran-market/products/tobacco-waste/',
-    priceCurrency: 'IRR',
-    description: 'قیمت و شرایط عرضه بر اساس نوع محصول و استعلام از تأمین‌کننده',
+  url: 'https://hubsourcing.ir/iran-market/products/tobacco-waste/',
+  inLanguage: 'fa-IR',
+  about: {
+    '@type': 'Thing',
+    name: 'ضایعات توتون و خاک توتون',
+    description,
   },
 };
 ---
