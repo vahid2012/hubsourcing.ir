@@ -342,9 +342,44 @@ export const BLOG_POSTS: BlogPost[] = [
 export const ORG_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'HubSourcing',
-  url: 'https://hubsourcing.ir',
-  sameAs: ['https://instagram.com/Iran.sourcing.hub'],
-  email: 'sanat.abr@gmail.com',
-  telephone: '+989143403431',
+  name: SITE.name,
+  url: SITE.url,
+  description: 'پلتفرم منبع‌یابی، تأمین کالا و ارتباط تجاری B2B برای خریداران، تولیدکنندگان و تأمین‌کنندگان.',
+  sameAs: SITE.sameAs,
+  email: SITE.email,
+  telephone: SITE.telephone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address,
+    addressLocality: 'Urmia',
+    addressRegion: 'West Azerbaijan',
+    addressCountry: 'IR',
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: SITE.telephone,
+      contactType: 'business inquiries',
+      availableLanguage: ['Persian', 'English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: SITE.office,
+      contactType: 'customer service',
+      availableLanguage: ['Persian'],
+    },
+  ],
+};
+
+export const WEBSITE_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'fa-IR',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
 };
