@@ -1,5 +1,5 @@
 name = "hubsourcing-marketplace-api"
-main = "worker.ts"
+main = "worker.js"
 compatibility_date = "2026-12-28"
 
 [[d1_databases]]
