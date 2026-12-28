@@ -3,6 +3,7 @@ export interface Env {
   ADMIN_TOKEN: string;
   ADMIN_WHATSAPP_NUMBER?: string;
   TURNSTILE_SECRET?: string;
+  RATE_LIMIT_SECRET?: string;
   ALLOWED_ORIGIN?: string;
 }
 
@@ -38,7 +39,9 @@ export default {
       if (!request.headers.get('content-type')?.includes('application/json')) return json({ error: 'JSON required.' }, 415, allowedOrigin);
       const clientIp = request.headers.get('CF-Connecting-IP') || '';
       if (!clientIp) return json({ error: 'Unable to verify request source.' }, 400, allowedOrigin);
-      const ipDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clientIp));
+      if (!env.RATE_LIMIT_SECRET) return json({ error: 'Submission protection is not configured yet.' }, 503, allowedOrigin);
+      const rateKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.RATE_LIMIT_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const ipDigest = await crypto.subtle.sign('HMAC', rateKey, new TextEncoder().encode(clientIp));
       const ipHash = Array.from(new Uint8Array(ipDigest), byte => byte.toString(16).padStart(2, '0')).join('');
       const windowStart = Math.floor(Date.now() / 60000);
       const rate = await env.DB.prepare('INSERT INTO submission_rate_limits (ip_hash, window_start, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, window_start) DO UPDATE SET request_count = request_count + 1 RETURNING request_count').bind(ipHash, windowStart).first<{ request_count: number }>();
