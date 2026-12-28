@@ -1,193 +1,37 @@
 ---
 import { IRAN_MARKET_LINKS, SOURCING, BUYERS, SITE } from '../data/site';
-
 const pathname = Astro.url.pathname;
-const is{t('English', 'English')} = pathname === '/en' || pathname.startsWith('/en/');
-const labelFor = (href: string, fa: string) => isEnglish ? ({
-  '/sourcing/': 'Sourcing solutions', '/buyers/': 'Buyers', '/marketplace/': 'Wholesale marketplace', '/iran-market/': 'Iran market', '/blog/': 'Business insights', '/about/': 'About & contact',
-  '/business-development/': 'Business development', '/contact/': 'Contact us', '/iran-market/products/phyto-original/': 'Original Phyto tablets', '/iran-market/products/bioxin-products/': 'Bioxin products', '/iran-market/products/sheep-wool/': 'Sheep wool', '/iran-market/products/dried-apples/': 'Dried apples', '/iran-market/products/pc-peat/': 'PC Peat growing media', '/iran-market/products/cocopeat/': 'Coco peat', '/iran-market/products/tobacco-waste/': 'Tobacco waste', '/iran-market/products/hotel-supplies/': 'Hotel supplies', '/iran-market/products/diesel-export/': 'Export diesel supply',
-}[href] || fa) : fa;
-const t = (fa: string, en: string) => isEnglish ? en : fa;
 const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
-const isActive = (href: string) => href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href);
-const menuGroups: Record<string, Array<{href: string; label?: string; title?: string; shortDesc?: string}>> = {
-  '/sourcing/': SOURCING,
-  '/buyers/': BUYERS,
-  '/iran-market/': IRAN_MARKET_LINKS,
-  '/about/': [
-    { label: 'توسعه بازار شرکت‌ها', href: '/business-development/' },
-    { label: 'درباره هاب‌سورسینگ', href: '/about/' },
-    { label: '{t('تماس با ما', 'Contact us')}', href: '/contact/' },
-  ],
+const t = (fa: string, en: string) => isEnglish ? en : fa;
+const translations: Record<string,string> = {
+  '/sourcing/':'Sourcing solutions','/buyers/':'Buyers','/marketplace/':'Wholesale marketplace','/iran-market/':'Iran market','/blog/':'Business insights','/about/':'About & contact','/business-development/':'Business development','/contact/':'Contact us',
+  '/sourcing/iranian-manufacturers-directory/':'Iranian manufacturers directory','/sourcing/find-manufacturer-for-export/':'Find a manufacturer for export','/sourcing/manufacturer-buyer-platform/':'Manufacturer–buyer platform','/sourcing/register-manufacturer-and-product/':'Manufacturer and product registration','/sourcing/find-supplier-for-import/':'Find suppliers for import','/sourcing/direct-factory-contact/':'Contact Iranian factories','/sourcing/bulk-supplier-iran/':'Bulk suppliers in Iran','/sourcing/export-import-broker/':'Export and import brokerage','/sourcing/find-foreign-buyer-iraq/':'Find buyers in Iraq','/sourcing/sourcing-for-online-shops/':'Sourcing for online stores','/sourcing/industrial-suppliers-iran/':'Industrial suppliers in Iran','/sourcing/price-inquiry-iranian-manufacturer/':'Request a manufacturer quote',
+  '/buyers/apple/':'Apple buyers','/buyers/pistachio/':'Pistachio buyers','/buyers/denbalan/':'Denbalan buyers','/buyers/iron-ingot/':'Iron ingot buyers','/buyers/tobacco-waste/':'Tobacco waste buyers','/buyers/saffron/':'Saffron buyers','/buyers/handicrafts/':'Handicraft buyers','/buyers/stone/':'Stone buyers','/buyers/dried-fruits/':'Dried fruit buyers','/buyers/dates/':'Date buyers','/buyers/grease/':'Industrial grease buyers','/buyers/dried-fruit/':'Dried fruit buyers',
+  '/iran-market/products/phyto-original/':'Original Phyto tablets','/iran-market/products/bioxin-products/':'Bioxin products','/iran-market/products/sheep-wool/':'Sheep wool','/iran-market/products/dried-apples/':'Dried apples','/iran-market/products/pc-peat/':'PC Peat growing media','/iran-market/products/cocopeat/':'Coco peat','/iran-market/products/tobacco-waste/':'Tobacco waste','/iran-market/products/hotel-supplies/':'Hotel supplies','/iran-market/products/diesel-export/':'Export diesel supply'
 };
-const menuDescriptions: Record<string, string> = {
-  '/sourcing/': '{t('راهکارهای منبع‌یابی، شناسایی کارخانه و تأمین‌کننده', 'Find manufacturers and reliable suppliers')}',
-  '/buyers/': '{t('درخواست‌های خرید عمده و نیازهای واقعی بازار', 'Bulk purchasing requests and market demand')}',
-  '/iran-market/': '{t('دسته‌بندی کالاها و ظرفیت‌های عرضه در ایران', 'Product categories and supply opportunities in Iran')}',
-  '/about/': 'اطلاعات مجموعه، {t('همکاری سازمانی', 'Business partnerships')} و راه‌های ارتباط',
-};
-const getLabel = (item: {href: string; label?: string; title?: string}) => item.title || item.label || '';
-const primaryNav = [
-  { label: 'خانه', href: '/' },
-  { label: 'راهکارهای تأمین', href: '/sourcing/' },
-  { label: 'خریداران', href: '/buyers/' },
-  { label: 'بازار عمده', href: '/marketplace/' },
-  { label: 'محصولات ایران', href: '/iran-market/' },
-  { label: 'دانش تجاری', href: '/blog/' },
-  { label: 'درباره و تماس', href: '/about/' },
-];
+const label = (href: string, fa: string) => isEnglish ? (translations[href] || fa) : fa;
+const groups = {'/sourcing/': SOURCING, '/buyers/': BUYERS, '/iran-market/': IRAN_MARKET_LINKS, '/about/': [{label:'توسعه بازار شرکت‌ها',href:'/business-development/'},{label:'درباره هاب‌سورسینگ',href:'/about/'},{label:'تماس با ما',href:'/contact/'}]};
+const nav = [{label:t('خانه','Home'),href:isEnglish?'/en/':'/'},{label:t('راهکارهای تأمین','Sourcing'),href:'/sourcing/'},{label:t('خریداران','Buyers'),href:'/buyers/'},{label:t('بازار عمده','Wholesale market'),href:'/marketplace/'},{label:t('محصولات ایران','Iran products'),href:'/iran-market/'},{label:t('دانش تجاری','Insights'),href:'/blog/'},{label:t('درباره و تماس','About & contact'),href:'/about/'}];
+const isActive=(href:string)=>pathname===href||pathname.startsWith(href);
 ---
-
-<header dir={isEnglish ? 'ltr' : 'rtl'} class="sticky top-0 z-[100] w-full border-b border-slate-200/80 bg-white/95 shadow-[0_10px_35px_-28px_rgba(7,27,54,.65)] backdrop-blur-xl">
-  <div class="hidden border-b border-slate-100 bg-[#071b36] text-white sm:block">
-    <div class="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-2 text-[11px]">
-      <p class="font-medium text-slate-200">{t('شبکه منبع‌یابی، تأمین کالا و ارتباطات تجاری B2B ایران', 'Iran-based B2B sourcing, supply and trade network')}</p>
-      <div class="flex items-center gap-5 text-slate-300">
-        <a href={`tel:${SITE.mobilePhone}`} class="transition hover:text-white" dir="ltr">{SITE.mobilePhone}</a>
-        <a href={`mailto:${SITE.email}`} class="transition hover:text-white">{SITE.email}</a>
-        <a href={pathname.startsWith('/en/') ? '/' : '/en/marketplace/'} class="font-extrabold text-orange-300 transition hover:text-white">
-          {pathname.startsWith('/en/') ? '{t('{t('نسخه فارسی', 'فارسی')}', 'فارسی')}' : 'English'}
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="mx-auto flex min-h-[76px] max-w-[1500px] items-center justify-between gap-3 px-3 sm:px-5 xl:px-8">
-    <a href="/" class="group flex shrink-0 items-center gap-3" aria-label="HubSourcing - {t('صفحه اصلی', 'Home')}">
-      <span class="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#315d8d] via-[#19365b] to-[#071b36] text-2xl font-black text-white shadow-lg shadow-blue-950/20 ring-1 ring-blue-900/10 transition group-hover:-translate-y-0.5">
-        H
-        <span class="absolute -bottom-1 -left-1 h-5 w-5 rounded-full bg-orange-500 ring-2 ring-white"></span>
-      </span>
-      <span class="flex flex-col leading-tight">
-        <span class="text-[19px] font-black tracking-tight text-[#102b4d] sm:text-[21px]">HubSourcing</span>
-        <span class="mt-1 hidden text-[9px] font-bold tracking-[.13em] text-slate-500 sm:block">IRAN B2B SOURCING NETWORK</span>
-      </span>
-    </a>
-
-    <nav class="hidden min-w-0 items-center gap-0.5 xl:flex" aria-label={t('منوی اصلی', 'Main navigation')}>
-      {primaryNav.map((item) => {
-        const children = menuGroups[item.href];
-        return children ? (
-          <div class="group relative">
-            <a href={item.href} aria-haspopup="true" aria-expanded="false"
-              class:list={['flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-3 text-[12px] font-extrabold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400', isActive(item.href) ? 'bg-blue-50 text-[#19365b]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#19365b]']}>
-              {item.label}
-              <svg class="h-3.5 w-3.5 text-slate-400 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg>
-            </a>
-            <div class="invisible absolute start-0 top-full z-50 w-[360px] translate-y-2 rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-[0_28px_80px_-28px_rgba(7,27,54,.4)] transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              <div class="mb-3 rounded-xl bg-gradient-to-l from-[#102b4d] to-[#244b78] p-4 text-white">
-                <p class="text-sm font-black">{item.label}</p>
-                <p class="mt-1 text-[11px] leading-6 text-blue-100">{menuDescriptions[item.href]}</p>
-                <a href={item.href} class="mt-2 inline-flex text-[11px] font-extrabold text-orange-300 hover:text-white">{t('مشاهده همه موارد ←', 'View all →')}</a>
-              </div>
-              <div class="grid max-h-[330px] grid-cols-2 gap-1 overflow-y-auto">
-                {children.map((child) => (
-                  <a href={child.href} class:list={['rounded-lg px-3 py-2.5 text-[11px] leading-5 transition', isActive(child.href) ? 'bg-blue-50 font-extrabold text-blue-900' : 'text-slate-600 hover:bg-slate-50 hover:text-blue-800']}>{labelFor(child.href, getLabel(child))}</a>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}
-            class:list={['whitespace-nowrap rounded-xl px-3 py-3 text-[12px] font-extrabold transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400', isActive(item.href) ? 'bg-blue-50 text-[#19365b]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#19365b]']}>
-            {item.label}
-          </a>
-        );
-      })}
-    </nav>
-
-    <div class="hidden shrink-0 items-center gap-2 xl:flex">
-      <a href="/business-development/" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-[11px] font-black text-white shadow-md shadow-orange-900/15 transition hover:-translate-y-0.5 hover:bg-orange-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
-        {t('درخواست همکاری', 'Business inquiry')}
-        <span aria-hidden="true">←</span>
-      </a>
-    </div>
-
-    <div class="relative flex items-center gap-2 xl:hidden">
-      <a href={pathname.startsWith('/en/') ? '/' : '/en/marketplace/'} lang={pathname.startsWith('/en/') ? 'fa' : 'en'} aria-label={pathname.startsWith('/en/') ? 'Switch to Persian' : 'Switch to English'}
-        class="inline-flex h-10 items-center justify-center rounded-xl border border-orange-200 bg-orange-50 px-3 text-xs font-black text-orange-700 transition hover:bg-orange-100 sm:hidden">
-        {pathname.startsWith('/en/') ? 'فا' : 'EN'}
-      </a>
-      <button type="button" id="mobile-menu-toggle" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:border-blue-200 hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400" aria-label="{t('باز و بسته کردن منوی اصلی', 'Toggle main menu')}" aria-expanded="false" aria-controls="mobile-menu">
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <nav id="mobile-menu" class="hidden fixed inset-x-0 top-[76px] z-[110] max-h-[calc(100dvh-76px)] sm:top-[105px] sm:max-h-[calc(100dvh-105px)] overflow-y-auto border-t border-slate-200 bg-[#f7f9fc] shadow-2xl xl:hidden" aria-label="منوی موبایل">
-    <div class="mx-auto max-w-xl px-4 pb-8 pt-4">
-      <div class="mb-4 rounded-2xl bg-gradient-to-l from-[#071b36] via-[#19365b] to-[#315d8d] p-5 text-white shadow-lg">
-        <div class="flex items-center justify-between gap-3">
-          <div><p class="text-lg font-black">HubSourcing</p><p class="mt-1 text-[11px] text-blue-100">{t('بازار و شبکه تأمین B2B ایران', 'Iran B2B sourcing marketplace')}</p></div>
-          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl font-black ring-1 ring-white/15">H</span>
-        </div>
-        <a href="/marketplace/" class="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-black text-white transition hover:bg-orange-600">{t('ورود به بازار خرید و فروش عمده ←', 'Explore the wholesale marketplace →')}</a>
-      </div>
-
-      <div class="space-y-2">
-        {primaryNav.map((item) => {
-          const children = menuGroups[item.href];
-          return children ? (
-            <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div class="flex items-center">
-                <a href={item.href} class="flex-1 px-4 py-3.5 text-sm font-extrabold text-[#19365b]">{item.label}</a>
-                <button type="button" class="mobile-submenu-toggle flex h-12 w-12 items-center justify-center text-slate-500" aria-label={`{t('نمایش زیرمنوی', 'Show submenu for')} ${item.label}`} aria-expanded="false">
-                  <svg class="h-4 w-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg>
-                </button>
-              </div>
-              <div class="mobile-submenu hidden border-t border-slate-100 bg-slate-50 p-2">
-                <a href={item.href} class="block rounded-lg px-3 py-2.5 text-xs font-black text-blue-800">مشاهده همه موارد ←</a>
-                {children.map((child) => <a href={child.href} class="block rounded-lg px-3 py-2.5 text-xs text-slate-600 transition hover:bg-white hover:text-blue-800">{getLabel(child)}</a>)}
-              </div>
-            </div>
-          ) : (
-            <a href={item.href} class:list={['block rounded-xl border px-4 py-3.5 text-sm font-extrabold transition', isActive(item.href) ? 'border-blue-100 bg-blue-50 text-[#19365b]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50']}>{item.label}</a>
-          );
-        })}
-      </div>
-
-      <div class="mt-4 grid grid-cols-2 gap-2">
-        <a href="/business-development/" class="flex min-h-12 items-center justify-center rounded-xl bg-[#19365b] px-3 py-3 text-xs font-extrabold text-white">همکاری سازمانی</a>
-        <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-12 items-center justify-center rounded-xl border border-green-200 bg-green-50 px-3 py-3 text-xs font-extrabold text-green-800">{t('ارتباط در واتساپ', 'WhatsApp')}</a>
-      </div>
-      <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-4 text-xs text-slate-500">
-        <a href={`tel:${SITE.mobilePhone}`} dir="ltr" class="font-bold text-slate-700">{SITE.mobilePhone}</a>
-        <a href={pathname.startsWith('/en/') ? '/' : '/en/marketplace/'} class="font-extrabold text-orange-700">{pathname.startsWith('/en/') ? 'نسخه فارسی' : 'English'}</a>
-      </div>
-    </div>
+<header dir={isEnglish?'ltr':'rtl'} class="sticky top-0 z-[100] w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-xl">
+ <div class="hidden border-b border-slate-100 bg-[#071b36] text-white sm:block"><div class="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-2 text-[11px]">
+  <p class="font-medium text-slate-200">{t('شبکه منبع‌یابی، تأمین کالا و ارتباطات تجاری B2B ایران','Iran-based B2B sourcing, supply and trade network')}</p>
+  <div class="flex items-center gap-5 text-slate-300"><a href={`tel:${SITE.mobilePhone}`} dir="ltr">{SITE.mobilePhone}</a><a href={`mailto:${SITE.email}`}>{SITE.email}</a><a href={isEnglish?'/':'/en/'} class="font-extrabold text-orange-300">{t('English','فارسی')}</a></div>
+ </div></div>
+ <div class="mx-auto flex min-h-[76px] max-w-[1500px] items-center justify-between gap-3 px-3 sm:px-5 xl:px-8">
+  <a href={isEnglish?'/en/':'/'} class="flex shrink-0 items-center gap-3" aria-label="HubSourcing"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#315d8d] to-[#071b36] text-2xl font-black text-white">H</span><span class="flex flex-col"><strong class="text-xl font-black text-[#102b4d]">HubSourcing</strong><small class="mt-1 text-[9px] font-bold tracking-[.13em] text-slate-500">IRAN B2B SOURCING NETWORK</small></span></a>
+  <nav class="hidden items-center gap-1 xl:flex" aria-label={t('منوی اصلی','Main navigation')}>
+   {nav.map(item=>{const children=groups[item.href];return children?<div class="group relative"><a href={item.href} class="flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-3 text-xs font-extrabold text-slate-700 hover:bg-slate-50">{item.label}<span>⌄</span></a><div class="invisible absolute start-0 top-full z-50 w-[370px] translate-y-2 rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-2xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"><div class="mb-3 rounded-xl bg-[#102b4d] p-4 text-white"><strong>{item.label}</strong><p class="mt-1 text-xs text-blue-100">{t('مشاهده خدمات و صفحات مرتبط','Explore related services and pages')}</p><a href={item.href} class="mt-2 inline-block text-xs font-bold text-orange-300">{t('مشاهده همه موارد ←','View all →')}</a></div><div class="grid max-h-72 grid-cols-2 gap-1 overflow-y-auto">{children.map(child=><a href={child.href} class="rounded-lg px-3 py-2 text-[11px] text-slate-700 hover:bg-slate-50">{label(child.href,child.title||child.label||'')}</a>)}</div></div></div>:<a href={item.href} class:list={['whitespace-nowrap rounded-xl px-3 py-3 text-xs font-extrabold transition',isActive(item.href)?'bg-blue-50 text-blue-900':'text-slate-700 hover:bg-slate-50']}>{item.label}</a>})}
   </nav>
+  <div class="hidden xl:block"><a href="/business-development/" class="rounded-xl bg-orange-500 px-4 py-3 text-xs font-black text-white hover:bg-orange-600">{t('درخواست همکاری','Business inquiry')}</a></div>
+  <div class="flex items-center gap-2 xl:hidden"><a href={isEnglish?'/':'/en/'} class="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-black text-orange-700">{t('EN','فا')}</a><button id="mobile-menu-toggle" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-xl text-[#19365b]" aria-label={t('باز کردن منو','Open menu')} aria-expanded="false" aria-controls="mobile-menu">☰</button></div>
+ </div>
+ <nav id="mobile-menu" class="hidden fixed inset-x-0 top-[76px] z-[110] max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-slate-200 bg-[#f7f9fc] p-4 shadow-2xl xl:hidden" aria-label={t('منوی موبایل','Mobile navigation')}>
+  <div class="mx-auto max-w-xl space-y-2">{nav.map(item=><div class="rounded-xl border border-slate-200 bg-white"><a href={item.href} class="block px-4 py-3 text-sm font-bold text-[#19365b]">{item.label}</a>{groups[item.href]&&<div class="border-t border-slate-100 bg-slate-50 p-2">{groups[item.href].map(child=><a href={child.href} class="block rounded-lg px-3 py-2 text-xs text-slate-600">{label(child.href,child.title||child.label||'')}</a>)}</div>}</div>)}<a href="/business-development/" class="block rounded-xl bg-orange-500 p-3 text-center text-sm font-bold text-white">{t('درخواست همکاری','Business inquiry')}</a></div>
+ </nav>
 </header>
-
 <script>
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const menuToggle = target.closest('#mobile-menu-toggle');
-    if (menuToggle) {
-      const menu = document.getElementById('mobile-menu');
-      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-      menu?.classList.toggle('hidden', isOpen);
-      menuToggle.setAttribute('aria-expanded', String(!isOpen));
-      return;
-    }
-    const submenuToggle = target.closest('.mobile-submenu-toggle');
-    if (submenuToggle) {
-      const expanded = submenuToggle.getAttribute('aria-expanded') === 'true';
-      const submenu = submenuToggle.parentElement?.nextElementSibling;
-      submenuToggle.setAttribute('aria-expanded', String(!expanded));
-      submenu?.classList.toggle('hidden', expanded);
-      submenuToggle.querySelector('svg')?.classList.toggle('rotate-180', !expanded);
-      return;
-    }
-    if (target.closest('#mobile-menu a')) {
-      document.getElementById('mobile-menu')?.classList.add('hidden');
-      document.getElementById('mobile-menu-toggle')?.setAttribute('aria-expanded', 'false');
-    }
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      document.getElementById('mobile-menu')?.classList.add('hidden');
-      document.getElementById('mobile-menu-toggle')?.setAttribute('aria-expanded', 'false');
-    }
-  });
+ document.addEventListener('click',(event)=>{const target=event.target;if(!(target instanceof Element))return;const toggle=target.closest('#mobile-menu-toggle');if(toggle){const menu=document.getElementById('mobile-menu');const open=toggle.getAttribute('aria-expanded')==='true';menu?.classList.toggle('hidden',open);toggle.setAttribute('aria-expanded',String(!open));return;}if(target.closest('#mobile-menu a')){document.getElementById('mobile-menu')?.classList.add('hidden');document.getElementById('mobile-menu-toggle')?.setAttribute('aria-expanded','false');}});
+ document.addEventListener('keydown',(event)=>{if(event.key==='Escape'){document.getElementById('mobile-menu')?.classList.add('hidden');document.getElementById('mobile-menu-toggle')?.setAttribute('aria-expanded','false');}});
 </script>
