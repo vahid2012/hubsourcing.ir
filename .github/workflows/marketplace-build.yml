@@ -6,11 +6,6 @@ on:
     paths:
       - 'hubsourcing/**'
       - '.github/workflows/marketplace-build.yml'
-  push:
-    branches: [feature/domestic-b2b-marketplace]
-    paths:
-      - 'hubsourcing/**'
-      - '.github/workflows/marketplace-build.yml'
 
 jobs:
   astro-build:
