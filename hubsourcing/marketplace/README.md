@@ -41,7 +41,7 @@ Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also app
 - Do not expose D1 admin endpoints to browsers without the bearer token.
 - Do not put contact details in public HTML, JSON, metadata, sitemap or structured data.
 - D1 throttling currently limits each client IP HMAC to five submissions per rolling minute bucket. Add Cloudflare edge WAF/rate limiting rules as a second layer before production launch.
-- Turnstile's public sitekey is embedded in both forms and `TURNSTILE_SECRET` is stored as a Worker secret. Both forms send the token for server-side verification.
+- Turnstile's public sitekey is embedded in both forms and `TURNSTILE_SECRET` is stored as a Worker secret. Both forms send the token for server-side verification and reset the widget after a failed submission so the user can retry.
 - A Persian moderation dashboard is available at `/marketplace/admin/`. It accepts the existing `ADMIN_TOKEN` in-memory for the current tab only and calls the protected moderation API; it does not store the token in localStorage/sessionStorage.
 - The dashboard is a lightweight bearer-token interface, not an identity provider or multi-user role system. Restrict access to trusted devices, keep the token private, and rotate it immediately if exposed.
 - Add image upload to private R2 with file-type, size and malware checks in a later milestone.
@@ -49,4 +49,4 @@ Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also app
 - Never publish unreviewed listings. The API intentionally returns only approved records.
 
 ## Current scope
-This phase adds the bilingual marketplace entry points, no-account form UI, D1 schema and Worker API source. The Worker script is uploaded to Cloudflare but intentionally has no public route yet. The form becomes operational only after Turnstile, rate limiting, an administrator workflow and end-to-end tests are complete.
+This phase adds the bilingual marketplace entry points, no-account form UI, D1 schema and Worker API source. The Worker script is uploaded to Cloudflare but intentionally has no public route yet. The form becomes operational only after the production API route is attached and end-to-end tests pass. Turnstile and D1-backed throttling are configured; the admin dashboard still requires the administrator's bearer token.
