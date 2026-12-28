@@ -18,11 +18,20 @@
 Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also apply migrations `0002_add_whatsapp_phone.sql` and `0003_add_supplier_type_country_city.sql`. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
 
 ## Deployment prerequisites
+
+### Cloudflare status (2026-12-28)
+- The Worker script `hubsourcing-marketplace-api` has been uploaded to the Cloudflare account and is bound to the existing D1 database.
+- `ADMIN_TOKEN` has been generated randomly and stored as a Worker secret; its value is intentionally not committed or echoed.
+- `ADMIN_WHATSAPP_NUMBER` and `ALLOWED_ORIGIN` are configured as Worker variables.
+- The Worker is not attached to a production route. The workers.dev subdomain is disabled. Public forms therefore are not live yet.
+- Turnstile and rate limiting are not configured. Do not attach the production route until both protections and end-to-end tests are complete.
+- `worker.js` is the deployable JavaScript entry point; `worker.ts` remains the typed source. `wrangler.toml` points to `worker.js`.
+
 1. D1 database `hubsourcing-marketplace` has been created in Cloudflare (WEUR) and `schema.sql` has been applied.
 2. The D1 database ID is now recorded in `wrangler.toml`. Apply migrations `0002_add_whatsapp_phone.sql` and `0003_add_supplier_type_country_city.sql` to existing D1 databases before deploying the updated Worker.
-3. Set `ADMIN_TOKEN` as a Worker secret using a strong random value. Set `ADMIN_WHATSAPP_NUMBER` as a Worker variable to the administrator's WhatsApp number in international format (digits only, e.g. 98912xxxxxxx).
+3. For a fresh environment, set `ADMIN_TOKEN` as a Worker secret using a strong random value. The current Cloudflare account already has this secret configured. Set `ADMIN_WHATSAPP_NUMBER` as a Worker variable in international format (digits only).
 4. Configure a Turnstile widget and set `TURNSTILE_SECRET`; until enabled, basic honeypot and server-side validation are active.
-5. Deploy the Worker and bind route `hubsourcing.ir/api/*`.
+5. The Worker has been uploaded, but do not bind route `hubsourcing.ir/api/*` until Turnstile and rate limiting are active.
 6. Test submission, private-field isolation, admin approval, public listing visibility, CORS and rate limiting before advertising the form.
 
 ## Security and launch gates
@@ -36,4 +45,4 @@ Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also app
 - Never publish unreviewed listings. The API intentionally returns only approved records.
 
 ## Current scope
-This phase adds the bilingual marketplace entry points, no-account form UI, D1 schema and Worker API source. The Worker is not deployed by this commit; the form becomes operational only after the Cloudflare resources and route are provisioned and tested.
+This phase adds the bilingual marketplace entry points, no-account form UI, D1 schema and Worker API source. The Worker script is uploaded to Cloudflare but intentionally has no public route yet. The form becomes operational only after Turnstile, rate limiting, an administrator workflow and end-to-end tests are complete.
