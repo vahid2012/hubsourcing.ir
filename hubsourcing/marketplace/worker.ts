@@ -1,6 +1,7 @@
 export interface Env {
   DB: D1Database;
   ADMIN_TOKEN: string;
+  ADMIN_WHATSAPP_NUMBER?: string;
   TURNSTILE_SECRET?: string;
   ALLOWED_ORIGIN?: string;
 }
@@ -39,17 +40,30 @@ export default {
       if (clean(body.website, 200)) return json({ ok: true }, 202, allowedOrigin);
       const listing_type = clean(body.listing_type, 8), category = clean(body.category, 100);
       const title = clean(body.title, 140), description = clean(body.description, 5000);
-      const contact_name = clean(body.contact_name, 120), phone = clean(body.phone, 30), email = clean(body.email, 160);
-      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || !validEmail(email)) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
+      const contact_name = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp_phone = clean(body.whatsapp_phone, 30), email = clean(body.email, 160);
+      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || whatsapp_phone.replace(/\\D/g, '').length < 8 || !validEmail(email)) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
       if (env.TURNSTILE_SECRET) {
         const token = clean(body.turnstileToken, 2048);
         if (!token || !await verifyTurnstile(token, env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP') || '')) return json({ error: 'Security verification failed.' }, 403, allowedOrigin);
       }
       const id = crypto.randomUUID();
-      await env.DB.prepare("INSERT INTO listings (id, listing_type, category, title, description, quantity, unit, location, price_terms, contact_name, company, phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
-        .bind(id, listing_type, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), clean(body.location, 120), clean(body.price_terms, 160), contact_name, clean(body.company, 160), phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
+      await env.DB.prepare("INSERT INTO listings (id, listing_type, category, title, description, quantity, unit, location, price_terms, contact_name, company, phone, whatsapp_phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
+        .bind(id, listing_type, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), clean(body.location, 120), clean(body.price_terms, 160), contact_name, clean(body.company, 160), phone, whatsapp_phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
       await env.DB.prepare("INSERT INTO listing_events (listing_id, event_type) VALUES (?, 'submitted')").bind(id).run();
-      return json({ ok: true, id, status: 'pending' }, 201, allowedOrigin);
+      const adminNumber = (env.ADMIN_WHATSAPP_NUMBER || '').replace(/\\D/g, '');
+      const summary = [
+        'درخواست آگهی جدید در هاب‌سورسینگ',
+        'کد پیگیری: ' + id,
+        'نوع: ' + (listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش'),
+        'عنوان: ' + title,
+        'نام متقاضی: ' + contact_name,
+        'تلفن: ' + phone,
+        'واتساپ متقاضی: ' + whatsapp_phone,
+        'شرکت: ' + clean(body.company, 160),
+        'لطفاً آگهی را در پنل مدیریت بررسی کنید.'
+      ].join('\\n');
+      const adminWhatsAppUrl = adminNumber ? 'https://wa.me/' + adminNumber + '?text=' + encodeURIComponent(summary) : null;
+      return json({ ok: true, id, status: 'pending', adminWhatsAppUrl }, 201, allowedOrigin);
     }
 
     if (url.pathname.startsWith('/api/admin/listings')) {
