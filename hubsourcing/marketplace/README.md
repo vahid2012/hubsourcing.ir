@@ -1,0 +1,39 @@
+# HubSourcing Domestic B2B Marketplace — Phase 1
+
+## Product decisions
+- Initial market: wholesale trade inside Iran.
+- UI languages: Persian and English, with separate crawlable routes.
+- Buyers and suppliers can submit listings without accounts.
+- Every submission enters `pending`; public API returns only `approved` records.
+- Submitter name, company, phone and email are private fields and are never included in the public listing response.
+- Public contact CTA is the HubSourcing trade desk, not the submitter's number.
+
+## Routes
+- `/marketplace/` and `/en/marketplace/`: marketplace landing pages.
+- `/marketplace/submit/` and `/en/marketplace/submit/`: no-account listing forms.
+- `/api/listings`: public approved-listings API and new submission endpoint.
+- `/api/admin/listings`: token-protected moderation API.
+
+## Data model
+Apply `schema.sql` to a Cloudflare D1 database. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
+
+## Deployment prerequisites
+1. Create the D1 database and apply `schema.sql`.
+2. Replace the placeholder database ID in `wrangler.toml`.
+3. Set `ADMIN_TOKEN` as a Worker secret using a strong random value.
+4. Configure a Turnstile widget and set `TURNSTILE_SECRET`; until enabled, basic honeypot and server-side validation are active.
+5. Deploy the Worker and bind route `hubsourcing.ir/api/*`.
+6. Test submission, private-field isolation, admin approval, public listing visibility, CORS and rate limiting before advertising the form.
+
+## Security and launch gates
+- Do not expose D1 admin endpoints to browsers without the bearer token.
+- Do not put contact details in public HTML, JSON, metadata, sitemap or structured data.
+- Add Cloudflare rate limiting/WAF rules before production launch.
+- Configure Turnstile on both forms before accepting public traffic.
+- Add an admin UI with secure authentication and role-based access; current admin API is an integration foundation, not a finished dashboard.
+- Add image upload to private R2 with file-type, size and malware checks in a later milestone.
+- Obtain legal review for privacy notice, consent wording, brokerage terms and commission agreement.
+- Never publish unreviewed listings. The API intentionally returns only approved records.
+
+## Current scope
+This phase adds the bilingual marketplace entry points, no-account form UI, D1 schema and Worker API source. The Worker is not deployed by this commit; the form becomes operational only after the Cloudflare resources and route are provisioned and tested.
