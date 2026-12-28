@@ -1,0 +1,86 @@
+const json = (data, status = 200, origin = '*') =>
+  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS', 'access-control-allow-headers': 'Content-Type,Authorization' } });
+
+const clean = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
+const validEmail = (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const allowedType = (v) => v === 'buy' || v === 'sell';
+
+async function verifyTurnstile(token, secret, ip) {
+  const body = new FormData(); body.set('secret', secret); body.set('response', token); if (ip) body.set('remoteip', ip);
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+  const result = await res.json();
+  return result.success === true;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get('Origin') || '';
+    const allowedOrigin = env.ALLOWED_ORIGIN || url.origin;
+    if (origin && origin !== allowedOrigin) return json({ error: 'Origin not allowed.' }, 403, allowedOrigin);
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': allowedOrigin, 'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS', 'access-control-allow-headers': 'Content-Type,Authorization', 'access-control-max-age': '86400' } });
+
+    if (url.pathname === '/api/listings' && request.method === 'GET') {
+      const { results } = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, locale, created_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
+      return json({ listings: results }, 200, allowedOrigin);
+    }
+
+    if (url.pathname === '/api/listings' && request.method === 'POST') {
+      if (!request.headers.get('content-type')?.includes('application/json')) return json({ error: 'JSON required.' }, 415, allowedOrigin);
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
+      if (clean(body.website, 200)) return json({ ok: true }, 202, allowedOrigin);
+      const listing_type = clean(body.listing_type, 8), category = clean(body.category, 100);
+      const title = clean(body.title, 140), description = clean(body.description, 5000);
+      const supplier_type = clean(body.supplier_type, 20), country = clean(body.country, 80), city = clean(body.city, 100);
+      const location = [city, country].filter(Boolean).join(', ');
+      const contact_name = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp_phone = clean(body.whatsapp_phone, 30), email = clean(body.email, 160);
+      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || whatsapp_phone.replace(/\D/g, '').length < 8 || !country || !city || (listing_type === 'sell' && !['supplier', 'manufacturer'].includes(supplier_type)) || (listing_type === 'buy' && supplier_type) || !validEmail(email)) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
+      if (env.TURNSTILE_SECRET) {
+        const token = clean(body.turnstileToken, 2048);
+        if (!token || !await verifyTurnstile(token, env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP') || '')) return json({ error: 'Security verification failed.' }, 403, allowedOrigin);
+      }
+      const id = crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO listings (id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, contact_name, company, phone, whatsapp_phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
+        .bind(id, listing_type, supplier_type || null, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), country, city, location, clean(body.price_terms, 160), contact_name, clean(body.company, 160), phone, whatsapp_phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
+      await env.DB.prepare("INSERT INTO listing_events (listing_id, event_type) VALUES (?, 'submitted')").bind(id).run();
+      const adminNumber = (env.ADMIN_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+      const summary = [
+        'درخواست آگهی جدید در هاب‌سورسینگ',
+        'کد پیگیری: ' + id,
+        'نوع: ' + (listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش'),
+        'نقش فروشنده: ' + (supplier_type === 'manufacturer' ? 'تولیدکننده مستقیم' : supplier_type === 'supplier' ? 'تأمین‌کننده / بازرگان' : '—'),
+        'موقعیت: ' + location,
+        'عنوان: ' + title,
+        'نام متقاضی: ' + contact_name,
+        'تلفن: ' + phone,
+        'واتساپ متقاضی: ' + whatsapp_phone,
+        'شرکت: ' + clean(body.company, 160),
+        'لطفاً آگهی را در پنل مدیریت بررسی کنید.'
+      ].join('\n');
+      const adminWhatsAppUrl = adminNumber ? 'https://wa.me/' + adminNumber + '?text=' + encodeURIComponent(summary) : null;
+      return json({ ok: true, id, status: 'pending', adminWhatsAppUrl }, 201, allowedOrigin);
+    }
+
+    if (url.pathname.startsWith('/api/admin/listings')) {
+      const auth = request.headers.get('Authorization') || '';
+      if (!env.ADMIN_TOKEN || auth !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: 'Unauthorized.' }, 401, allowedOrigin);
+      if (url.pathname === '/api/admin/listings' && request.method === 'GET') {
+        const status = clean(url.searchParams.get('status') || 'pending', 16);
+        const { results } = await env.DB.prepare('SELECT * FROM listings WHERE status = ? ORDER BY created_at ASC LIMIT 200').bind(status).all();
+        return json({ listings: results }, 200, allowedOrigin);
+      }
+      const match = url.pathname.match(/^\/api\/admin\/listings\/([0-9a-f-]{36})$/i);
+      if (match && request.method === 'PATCH') {
+        let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
+        const status = clean(body.status, 16), note = clean(body.reviewer_note, 1000);
+        if (!['approved', 'rejected', 'archived'].includes(status)) return json({ error: 'Invalid review status.' }, 422, allowedOrigin);
+        const result = await env.DB.prepare("UPDATE listings SET status = ?, reviewed_at = CURRENT_TIMESTAMP, reviewer_note = ? WHERE id = ? AND status = 'pending'").bind(status, note, match[1]).run();
+        if (!result.meta.changes) return json({ error: 'Listing not found or already reviewed.' }, 404, allowedOrigin);
+        await env.DB.prepare('INSERT INTO listing_events (listing_id, event_type, note, actor) VALUES (?, ?, ?, ?)').bind(match[1], status, note, 'admin').run();
+        return json({ ok: true, id: match[1], status }, 200, allowedOrigin);
+      }
+    }
+    return json({ error: 'Not found.' }, 404, allowedOrigin);
+  }
+};
