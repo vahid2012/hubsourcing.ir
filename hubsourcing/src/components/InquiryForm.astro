@@ -102,6 +102,6 @@ const {
       return;
     }
     if (status) status.textContent = "در حال باز کردن واتساپ برای ارسال درخواست…";
-    window.location.assign(`${target}?text=${encodeURIComponent(lines.join("\\n"))}`);
+    window.location.assign(`${target}?text=${encodeURIComponent(lines.join("\n"))}`);
   });
 </script>
