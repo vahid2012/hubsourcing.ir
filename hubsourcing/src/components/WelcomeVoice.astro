@@ -1,5 +1,5 @@
 <script>
-  const welcomeText = 'Welcome to HubSourcing. We connect businesses and suppliers directly. We wish you a successful and productive experience.';
+  const welcomeText = 'Welcome to Hub sourcing!';
   let spoken = false;
   let pending = false;
 
@@ -9,8 +9,8 @@
 
     const utterance = new SpeechSynthesisUtterance(welcomeText);
     utterance.lang = 'en-US';
-    utterance.rate = 0.95;
-    utterance.pitch = 1;
+    utterance.rate = 0.88;
+    utterance.pitch = 1.25;
 
     const voices = window.speechSynthesis.getVoices();
     const englishVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith('en'));
