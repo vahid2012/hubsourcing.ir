@@ -51,6 +51,7 @@ const description = 'Submit a free buy request or sell offer in Iran without cre
     syncSupplierType();
     const params = new URLSearchParams(window.location.search);
     if (params.get('type') === 'buy' || params.get('type') === 'sell') type.value = params.get('type')!;
+    syncSupplierType();
     form?.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
