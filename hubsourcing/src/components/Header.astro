@@ -2,6 +2,12 @@
 import { IRAN_MARKET_LINKS, SOURCING, BUYERS, SITE } from '../data/site';
 
 const pathname = Astro.url.pathname;
+const is{t('English', 'English')} = pathname === '/en' || pathname.startsWith('/en/');
+const labelFor = (href: string, fa: string) => isEnglish ? ({
+  '/sourcing/': 'Sourcing solutions', '/buyers/': 'Buyers', '/marketplace/': 'Wholesale marketplace', '/iran-market/': 'Iran market', '/blog/': 'Business insights', '/about/': 'About & contact',
+  '/business-development/': 'Business development', '/contact/': 'Contact us', '/iran-market/products/phyto-original/': 'Original Phyto tablets', '/iran-market/products/bioxin-products/': 'Bioxin products', '/iran-market/products/sheep-wool/': 'Sheep wool', '/iran-market/products/dried-apples/': 'Dried apples', '/iran-market/products/pc-peat/': 'PC Peat growing media', '/iran-market/products/cocopeat/': 'Coco peat', '/iran-market/products/tobacco-waste/': 'Tobacco waste', '/iran-market/products/hotel-supplies/': 'Hotel supplies', '/iran-market/products/diesel-export/': 'Export diesel supply',
+}[href] || fa) : fa;
+const t = (fa: string, en: string) => isEnglish ? en : fa;
 const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
 const isActive = (href: string) => href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href);
 const menuGroups: Record<string, Array<{href: string; label?: string; title?: string; shortDesc?: string}>> = {
@@ -11,14 +17,14 @@ const menuGroups: Record<string, Array<{href: string; label?: string; title?: st
   '/about/': [
     { label: 'توسعه بازار شرکت‌ها', href: '/business-development/' },
     { label: 'درباره هاب‌سورسینگ', href: '/about/' },
-    { label: 'تماس با ما', href: '/contact/' },
+    { label: '{t('تماس با ما', 'Contact us')}', href: '/contact/' },
   ],
 };
 const menuDescriptions: Record<string, string> = {
-  '/sourcing/': 'راهکارهای منبع‌یابی، شناسایی کارخانه و تأمین‌کننده',
-  '/buyers/': 'درخواست‌های خرید عمده و نیازهای واقعی بازار',
-  '/iran-market/': 'دسته‌بندی کالاها و ظرفیت‌های عرضه در ایران',
-  '/about/': 'اطلاعات مجموعه، همکاری سازمانی و راه‌های ارتباط',
+  '/sourcing/': '{t('راهکارهای منبع‌یابی، شناسایی کارخانه و تأمین‌کننده', 'Find manufacturers and reliable suppliers')}',
+  '/buyers/': '{t('درخواست‌های خرید عمده و نیازهای واقعی بازار', 'Bulk purchasing requests and market demand')}',
+  '/iran-market/': '{t('دسته‌بندی کالاها و ظرفیت‌های عرضه در ایران', 'Product categories and supply opportunities in Iran')}',
+  '/about/': 'اطلاعات مجموعه، {t('همکاری سازمانی', 'Business partnerships')} و راه‌های ارتباط',
 };
 const getLabel = (item: {href: string; label?: string; title?: string}) => item.title || item.label || '';
 const primaryNav = [
@@ -32,22 +38,22 @@ const primaryNav = [
 ];
 ---
 
-<header dir="rtl" class="sticky top-0 z-[100] w-full border-b border-slate-200/80 bg-white/95 shadow-[0_10px_35px_-28px_rgba(7,27,54,.65)] backdrop-blur-xl">
+<header dir={isEnglish ? 'ltr' : 'rtl'} class="sticky top-0 z-[100] w-full border-b border-slate-200/80 bg-white/95 shadow-[0_10px_35px_-28px_rgba(7,27,54,.65)] backdrop-blur-xl">
   <div class="hidden border-b border-slate-100 bg-[#071b36] text-white sm:block">
     <div class="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-2 text-[11px]">
-      <p class="font-medium text-slate-200">شبکه منبع‌یابی، تأمین کالا و ارتباطات تجاری B2B ایران</p>
+      <p class="font-medium text-slate-200">{t('شبکه منبع‌یابی، تأمین کالا و ارتباطات تجاری B2B ایران', 'Iran-based B2B sourcing, supply and trade network')}</p>
       <div class="flex items-center gap-5 text-slate-300">
         <a href={`tel:${SITE.mobilePhone}`} class="transition hover:text-white" dir="ltr">{SITE.mobilePhone}</a>
         <a href={`mailto:${SITE.email}`} class="transition hover:text-white">{SITE.email}</a>
         <a href={pathname.startsWith('/en/') ? '/' : '/en/marketplace/'} class="font-extrabold text-orange-300 transition hover:text-white">
-          {pathname.startsWith('/en/') ? 'نسخه فارسی' : 'English'}
+          {pathname.startsWith('/en/') ? '{t('{t('نسخه فارسی', 'فارسی')}', 'فارسی')}' : 'English'}
         </a>
       </div>
     </div>
   </div>
 
   <div class="mx-auto flex min-h-[76px] max-w-[1500px] items-center justify-between gap-3 px-3 sm:px-5 xl:px-8">
-    <a href="/" class="group flex shrink-0 items-center gap-3" aria-label="HubSourcing - صفحه اصلی">
+    <a href="/" class="group flex shrink-0 items-center gap-3" aria-label="HubSourcing - {t('صفحه اصلی', 'Home')}">
       <span class="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#315d8d] via-[#19365b] to-[#071b36] text-2xl font-black text-white shadow-lg shadow-blue-950/20 ring-1 ring-blue-900/10 transition group-hover:-translate-y-0.5">
         H
         <span class="absolute -bottom-1 -left-1 h-5 w-5 rounded-full bg-orange-500 ring-2 ring-white"></span>
@@ -58,7 +64,7 @@ const primaryNav = [
       </span>
     </a>
 
-    <nav class="hidden min-w-0 items-center gap-0.5 xl:flex" aria-label="منوی اصلی">
+    <nav class="hidden min-w-0 items-center gap-0.5 xl:flex" aria-label={t('منوی اصلی', 'Main navigation')}>
       {primaryNav.map((item) => {
         const children = menuGroups[item.href];
         return children ? (
@@ -68,15 +74,15 @@ const primaryNav = [
               {item.label}
               <svg class="h-3.5 w-3.5 text-slate-400 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg>
             </a>
-            <div class="invisible absolute right-0 top-full z-50 w-[360px] translate-y-2 rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-[0_28px_80px_-28px_rgba(7,27,54,.4)] transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div class="invisible absolute start-0 top-full z-50 w-[360px] translate-y-2 rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-[0_28px_80px_-28px_rgba(7,27,54,.4)] transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <div class="mb-3 rounded-xl bg-gradient-to-l from-[#102b4d] to-[#244b78] p-4 text-white">
                 <p class="text-sm font-black">{item.label}</p>
                 <p class="mt-1 text-[11px] leading-6 text-blue-100">{menuDescriptions[item.href]}</p>
-                <a href={item.href} class="mt-2 inline-flex text-[11px] font-extrabold text-orange-300 hover:text-white">مشاهده همه موارد ←</a>
+                <a href={item.href} class="mt-2 inline-flex text-[11px] font-extrabold text-orange-300 hover:text-white">{t('مشاهده همه موارد ←', 'View all →')}</a>
               </div>
               <div class="grid max-h-[330px] grid-cols-2 gap-1 overflow-y-auto">
                 {children.map((child) => (
-                  <a href={child.href} class:list={['rounded-lg px-3 py-2.5 text-[11px] leading-5 transition', isActive(child.href) ? 'bg-blue-50 font-extrabold text-blue-900' : 'text-slate-600 hover:bg-slate-50 hover:text-blue-800']}>{getLabel(child)}</a>
+                  <a href={child.href} class:list={['rounded-lg px-3 py-2.5 text-[11px] leading-5 transition', isActive(child.href) ? 'bg-blue-50 font-extrabold text-blue-900' : 'text-slate-600 hover:bg-slate-50 hover:text-blue-800']}>{labelFor(child.href, getLabel(child))}</a>
                 ))}
               </div>
             </div>
@@ -92,7 +98,7 @@ const primaryNav = [
 
     <div class="hidden shrink-0 items-center gap-2 xl:flex">
       <a href="/business-development/" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-[11px] font-black text-white shadow-md shadow-orange-900/15 transition hover:-translate-y-0.5 hover:bg-orange-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
-        درخواست همکاری
+        {t('درخواست همکاری', 'Business inquiry')}
         <span aria-hidden="true">←</span>
       </a>
     </div>
@@ -102,7 +108,7 @@ const primaryNav = [
         class="inline-flex h-10 items-center justify-center rounded-xl border border-orange-200 bg-orange-50 px-3 text-xs font-black text-orange-700 transition hover:bg-orange-100 sm:hidden">
         {pathname.startsWith('/en/') ? 'فا' : 'EN'}
       </a>
-      <button type="button" id="mobile-menu-toggle" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:border-blue-200 hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400" aria-label="باز و بسته کردن منوی اصلی" aria-expanded="false" aria-controls="mobile-menu">
+      <button type="button" id="mobile-menu-toggle" class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#19365b] transition hover:border-blue-200 hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400" aria-label="{t('باز و بسته کردن منوی اصلی', 'Toggle main menu')}" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -112,10 +118,10 @@ const primaryNav = [
     <div class="mx-auto max-w-xl px-4 pb-8 pt-4">
       <div class="mb-4 rounded-2xl bg-gradient-to-l from-[#071b36] via-[#19365b] to-[#315d8d] p-5 text-white shadow-lg">
         <div class="flex items-center justify-between gap-3">
-          <div><p class="text-lg font-black">HubSourcing</p><p class="mt-1 text-[11px] text-blue-100">بازار و شبکه تأمین B2B ایران</p></div>
+          <div><p class="text-lg font-black">HubSourcing</p><p class="mt-1 text-[11px] text-blue-100">{t('بازار و شبکه تأمین B2B ایران', 'Iran B2B sourcing marketplace')}</p></div>
           <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-xl font-black ring-1 ring-white/15">H</span>
         </div>
-        <a href="/marketplace/" class="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-black text-white transition hover:bg-orange-600">ورود به بازار خرید و فروش عمده ←</a>
+        <a href="/marketplace/" class="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-orange-500 px-4 py-3 text-sm font-black text-white transition hover:bg-orange-600">{t('ورود به بازار خرید و فروش عمده ←', 'Explore the wholesale marketplace →')}</a>
       </div>
 
       <div class="space-y-2">
@@ -125,7 +131,7 @@ const primaryNav = [
             <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
               <div class="flex items-center">
                 <a href={item.href} class="flex-1 px-4 py-3.5 text-sm font-extrabold text-[#19365b]">{item.label}</a>
-                <button type="button" class="mobile-submenu-toggle flex h-12 w-12 items-center justify-center text-slate-500" aria-label={`نمایش زیرمنوی ${item.label}`} aria-expanded="false">
+                <button type="button" class="mobile-submenu-toggle flex h-12 w-12 items-center justify-center text-slate-500" aria-label={`{t('نمایش زیرمنوی', 'Show submenu for')} ${item.label}`} aria-expanded="false">
                   <svg class="h-4 w-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg>
                 </button>
               </div>
@@ -142,7 +148,7 @@ const primaryNav = [
 
       <div class="mt-4 grid grid-cols-2 gap-2">
         <a href="/business-development/" class="flex min-h-12 items-center justify-center rounded-xl bg-[#19365b] px-3 py-3 text-xs font-extrabold text-white">همکاری سازمانی</a>
-        <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-12 items-center justify-center rounded-xl border border-green-200 bg-green-50 px-3 py-3 text-xs font-extrabold text-green-800">ارتباط در واتساپ</a>
+        <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="flex min-h-12 items-center justify-center rounded-xl border border-green-200 bg-green-50 px-3 py-3 text-xs font-extrabold text-green-800">{t('ارتباط در واتساپ', 'WhatsApp')}</a>
       </div>
       <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-4 text-xs text-slate-500">
         <a href={`tel:${SITE.mobilePhone}`} dir="ltr" class="font-bold text-slate-700">{SITE.mobilePhone}</a>
