@@ -1,0 +1,46 @@
+<script>
+  const welcomeText = 'به هاب سورسینگ خوش آمدید. پلتفرم ارتباط مستقیم کسب‌وکارها و تأمین‌کنندگان. امیدواریم تجربه‌ای موفق و سازنده داشته باشید.';
+  const welcomeEnglish = 'Welcome to HubSourcing. The platform connecting businesses and suppliers directly. We wish you a successful experience.';
+  const notice = document.querySelector('[data-welcome-notice]');
+  const closeButton = document.querySelector('[data-welcome-close]');
+  const replayButton = document.querySelector('[data-welcome-replay]');
+  const isEnglish = document.documentElement.lang === 'en';
+  const text = isEnglish ? welcomeEnglish : welcomeText;
+
+  function speakWelcome() {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = isEnglish ? 'en-US' : 'fa-IR';
+    utterance.rate = 0.92;
+    utterance.pitch = 1;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find((voice) => voice.lang.toLowerCase().startsWith(isEnglish ? 'en' : 'fa'));
+    if (preferred) utterance.voice = preferred;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  if (notice && !sessionStorage.getItem('hubsourcing-welcome-shown')) {
+    sessionStorage.setItem('hubsourcing-welcome-shown', '1');
+    window.setTimeout(() => {
+      notice.hidden = false;
+      speakWelcome();
+    }, 900);
+  }
+
+  closeButton?.addEventListener('click', () => {
+    notice.hidden = true;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  });
+  replayButton?.addEventListener('click', speakWelcome);
+</script>
+
+<div data-welcome-notice hidden class="fixed bottom-24 left-4 z-[150] flex max-w-[min(92vw,24rem)] items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-right text-slate-800 shadow-2xl" role="status" aria-live="polite">
+  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0b2345] text-lg text-white" aria-hidden="true">🔊</span>
+  <div class="min-w-0 flex-1">
+    <p class="text-sm font-bold" dir="auto">{Astro.props.isEnglish ? 'Welcome to HubSourcing' : 'به هاب سورسینگ خوش آمدید'}</p>
+    <p class="mt-1 text-xs leading-5 text-slate-600" dir="auto">{Astro.props.isEnglish ? 'Connecting businesses and suppliers directly.' : 'ارتباط مستقیم کسب‌وکارها و تأمین‌کنندگان'}</p>
+    <button data-welcome-replay type="button" class="mt-2 text-xs font-semibold text-[#0b5792] underline underline-offset-2">{Astro.props.isEnglish ? 'Play welcome message again' : 'پخش دوباره پیام خوشامدگویی'}</button>
+  </div>
+  <button data-welcome-close type="button" class="self-start rounded p-1 text-slate-500 hover:bg-slate-100" aria-label={Astro.props.isEnglish ? 'Close welcome message' : 'بستن پیام خوشامدگویی'}>✕</button>
+</div>
