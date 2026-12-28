@@ -58,6 +58,9 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
             <label class="block text-sm font-bold">شماره تماس
               <input name="phone" required type="tel" maxlength="30" dir="ltr" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="09xxxxxxxxx"/>
             </label>
+            <label class="block text-sm font-bold">شماره واتساپ
+              <input name="whatsapp_phone" required type="tel" maxlength="30" dir="ltr" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="98912xxxxxxx"/>
+            </label>
             <label class="block text-sm font-bold">ایمیل (اختیاری)
               <input name="email" type="email" maxlength="160" dir="ltr" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="name@example.com"/>
             </label>
@@ -93,7 +96,18 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'ارسال درخواست انجام نشد.');
         form.reset();
-        status!.textContent = 'درخواست شما با موفقیت ثبت شد. پس از بررسی کارشناسان، در صورت تأیید منتشر خواهد شد. کد پیگیری: ' + result.id;
+        status!.textContent = 'درخواست شما با موفقیت ثبت شد و در انتظار بررسی کارشناسان است. کد پیگیری: ' + result.id;
+        if (result.adminWhatsAppUrl) {
+          const link = document.createElement('a');
+          link.href = result.adminWhatsAppUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'mt-3 inline-flex rounded-lg bg-green-700 px-4 py-3 font-bold text-white';
+          link.textContent = 'ارسال درخواست ثبت‌شده به واتساپ مدیر';
+          status!.append(document.createElement('br'), link);
+        } else {
+          status!.append(document.createTextNode(' برای اطلاع مدیر از ثبت آگهی، شماره واتساپ مدیر هنوز در سامانه تنظیم نشده است.'));
+        }
       } catch (error) {
         status!.textContent = error instanceof Error ? error.message : 'خطا در ارسال. لطفاً بعداً تلاش کنید.';
       } finally {
