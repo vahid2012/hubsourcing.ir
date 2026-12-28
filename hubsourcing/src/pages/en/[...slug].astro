@@ -45,9 +45,7 @@ const english: Record<string,{title:string,description:string}> = {
  '/iran-market/products/hotel-supplies/':{title:'Hotel supplies',description:'Explore bulk supply options for hospitality and accommodation businesses.'},
  '/iran-market/products/diesel-export/':{title:'Export diesel supply',description:'Submit an inquiry about export fuel supply, subject to applicable laws and permits.'}
 };
-const paths = [...NAV_LINKS,...SOURCING,...BUYERS,...IRAN_MARKET_LINKS].map(x=>x.href).concat(['/marketplace/submit/']);
-const unique = [...new Set(paths)].filter(x=>x!=='/' && english[x]);
-export function getStaticPaths(){return unique.map(href=>({params:{slug:href.slice(1,-1)},props:{href,...english[href]}}));}
+export function getStaticPaths(){const paths = [...NAV_LINKS,...SOURCING,...BUYERS,...IRAN_MARKET_LINKS].map(x=>x.href).concat(['/marketplace/submit/']); const unique = [...new Set(paths)].filter(x=>x!=='/' && english[x]); return unique.map(href=>({params:{slug:href.slice(1,-1)},props:{href,...english[href]}}));}
 const {href,title,description}=Astro.props;
 ---
 <Layout title={`${title} | HubSourcing`} description={description} canonical={`https://hubsourcing.ir/en${href}`}>
