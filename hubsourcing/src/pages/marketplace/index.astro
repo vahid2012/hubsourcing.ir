@@ -59,7 +59,7 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
       <p class="mx-auto max-w-7xl px-4 pb-8 text-xs leading-6 text-slate-500 sm:px-6 lg:px-8">اطلاعات تماس ثبت‌کنندگان محرمانه است و در آگهی عمومی نمایش داده نمی‌شود. انتشار هر آگهی منوط به بررسی و تأیید کارشناسان است.</p>
     </section>
     <script>
-      type Listing = { id?: string | number; listing_type?: string; category?: string; title?: string; description?: string; quantity?: string; unit?: string; location?: string; city?: string; country?: string; country_code?: string };
+      type Listing = { id?: string | number; listing_type?: string; category?: string; title?: string; description?: string; quantity?: string; unit?: string; location?: string; city?: string; country?: string; country_code?: string; reviewed_at?: string };
       const root = document.querySelector<HTMLElement>('#listing-results')!;
       const search = document.querySelector<HTMLInputElement>('#listing-search')!;
       const typeFilter = document.querySelector<HTMLSelectElement>('#listing-type')!;
