@@ -15,7 +15,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         <p class="mt-4 text-xs leading-6 text-slate-500">کلید را در مرورگر عمومی یا دستگاه مشترک ذخیره نکنید. کلید فقط در حافظه موقت همین تب نگهداری می‌شود.</p>
       </section>
       <section id="dashboard" class="hidden">
-        <div class="mb-4 flex flex-wrap gap-2"><button data-status="pending" class="status-tab rounded-lg bg-slate-900 px-4 py-2 font-bold text-white">در انتظار بررسی</button><button data-status="approved" class="status-tab rounded-lg border bg-white px-4 py-2 font-bold">آگهی‌های منتشرشده</button></div>
+        <section class="mb-6 rounded-2xl border border-orange-200 bg-orange-50 p-4"><h2 class="text-lg font-black">مدیریت آگهی‌ها</h2><p class="mt-1 text-sm text-slate-600">برای مشاهده، ویرایش یا خارج‌کردن آگهی‌های منتشرشده، بخش نارنجی را انتخاب کنید.</p><div class="mt-4 flex flex-wrap gap-3"><button data-status="pending" class="status-tab rounded-xl bg-slate-900 px-5 py-3 font-bold text-white">آگهی‌های در انتظار بررسی</button><button data-status="approved" class="status-tab rounded-xl border-2 border-orange-600 bg-orange-600 px-5 py-3 font-bold text-white">مدیریت آگهی‌های منتشرشده</button></div></section>
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3"><p id="count" class="font-bold"></p><div class="flex gap-2"><button id="refresh" class="rounded-lg border bg-white px-4 py-2 font-bold">به‌روزرسانی</button><button id="logout" class="rounded-lg border bg-white px-4 py-2 font-bold">خروج</button></div></div>
         <div id="listings" class="grid gap-4"></div>
         <p id="empty" class="hidden rounded-xl bg-white p-8 text-center text-slate-500">آگهی‌ای در این بخش وجود ندارد.</p>
