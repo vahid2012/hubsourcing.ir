@@ -61,7 +61,7 @@ export default {
     }
 
     if (url.pathname === '/api/listings' && request.method === 'GET') {
-      const { results } = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, locale, created_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
+      const { results } = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, locale, created_at, reviewed_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
       return json({ listings: results }, 200, allowedOrigin);
     }
 
