@@ -29,8 +29,9 @@ jobs:
       - run: npm ci
       - name: Upgrade Astro toolchain and schema validator
         run: |
-          npm install 'astro@^7.5.3' '@astrojs/react@latest' '@astrojs/sitemap@latest' 'zod@^4.6.7' 'autoprefixer@^10.4.21'
-          npm uninstall @astrojs/tailwind
+          npm pkg delete 'dependencies.@astrojs/tailwind'
+          rm -rf node_modules package-lock.json
+          npm install 'astro@7.5.3' '@astrojs/react@7.1.11' '@astrojs/sitemap@3.7.8' 'zod@4.6.7' 'autoprefixer@10.4.21'
       - name: Apply non-forced compatible security updates
         # npm audit exits non-zero when remaining fixes require breaking major upgrades.
         # Keep the build check running; remaining advisories are reported separately below.
