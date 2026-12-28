@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 const title = 'ثبت آگهی خرید یا فروش عمده | هاب‌سورسینگ';
 const description = 'ثبت رایگان درخواست خرید یا پیشنهاد فروش عمده بدون ساخت حساب کاربری.';
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <Layout title={title} description={description} canonical="https://hubsourcing.ir/marketplace/submit/">
   <main class="min-h-screen bg-slate-50 px-4 py-12 text-slate-900">
@@ -74,6 +75,7 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
             با ذخیره و استفاده از اطلاعات تماس برای بررسی آگهی و پیگیری درخواست توسط هاب‌سورسینگ موافقم.
           </label>
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden"/>
+          {turnstileSiteKey ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="listing_submit"></div> : <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">ثبت آگهی تا زمان تنظیم تأیید امنیتی فعال نیست.</p>}
           <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-extrabold text-white hover:bg-[#12365f]">ارسال برای بررسی</button>
           <p id="form-status" role="status" aria-live="polite" class="text-sm leading-7 text-slate-600"></p>
         </form>
@@ -99,8 +101,11 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
       button.disabled = true;
       button.textContent = 'در حال ارسال...';
       status!.textContent = '';
-      const payload = Object.fromEntries(new FormData(form).entries());
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload.turnstileToken = formData.get('cf-turnstile-response') || '';
       delete payload.consent;
+      if (!payload.turnstileToken) { status!.textContent = 'لطفاً ابتدا تأیید امنیتی را تکمیل کنید.'; button.disabled = false; button.textContent = 'ارسال برای بررسی'; return; }
       try {
         const response = await fetch('/api/listings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const result = await response.json();
@@ -127,4 +132,5 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
       }
     });
   </script>
+  {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </Layout>
