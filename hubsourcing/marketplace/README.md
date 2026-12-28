@@ -18,8 +18,8 @@
 Apply `schema.sql` to a Cloudflare D1 database. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
 
 ## Deployment prerequisites
-1. Create the D1 database and apply `schema.sql`.
-2. Replace the placeholder database ID in `wrangler.toml`.
+1. D1 database `hubsourcing-marketplace` has been created in Cloudflare (WEUR) and `schema.sql` has been applied.
+2. The D1 database ID is now recorded in `wrangler.toml`.
 3. Set `ADMIN_TOKEN` as a Worker secret using a strong random value.
 4. Configure a Turnstile widget and set `TURNSTILE_SECRET`; until enabled, basic honeypot and server-side validation are active.
 5. Deploy the Worker and bind route `hubsourcing.ir/api/*`.
