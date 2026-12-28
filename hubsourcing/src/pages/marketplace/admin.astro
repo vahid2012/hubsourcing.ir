@@ -15,16 +15,16 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         <p class="mt-4 text-xs leading-6 text-slate-500">کلید را در مرورگر عمومی یا دستگاه مشترک ذخیره نکنید. کلید فقط در حافظه موقت همین تب نگهداری می‌شود.</p>
       </section>
       <section id="dashboard" class="hidden">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3"><p id="count" class="font-bold"></p><div class="flex gap-2"><button id="refresh" class="rounded-lg border bg-white px-4 py-2 font-bold">به‌روزرسانی</button><button id="logout" class="rounded-lg border bg-white px-4 py-2 font-bold">خروج</button></div></div>
+        <div class="mb-4 flex flex-wrap gap-2"><button data-status="pending" class="status-tab rounded-lg bg-slate-900 px-4 py-2 font-bold text-white">در انتظار بررسی</button><button data-status="approved" class="status-tab rounded-lg border bg-white px-4 py-2 font-bold">آگهی‌های منتشرشده</button></div>\n        <div class="mb-5 flex flex-wrap items-center justify-between gap-3"><p id="count" class="font-bold"></p><div class="flex gap-2"><button id="refresh" class="rounded-lg border bg-white px-4 py-2 font-bold">به‌روزرسانی</button><button id="logout" class="rounded-lg border bg-white px-4 py-2 font-bold">خروج</button></div></div>
         <div id="listings" class="grid gap-4"></div>
-        <p id="empty" class="hidden rounded-xl bg-white p-8 text-center text-slate-500">در حال حاضر آگهی در انتظار بررسی وجود ندارد.</p>
+        <p id="empty" class="hidden rounded-xl bg-white p-8 text-center text-slate-500">آگهی‌ای در این بخش وجود ندارد.</p>
         <p id="dashboard-error" role="alert" class="mt-4 text-sm text-red-700"></p>
       </section>
     </div>
   </main>
   <script>
     const $ = (selector: string): any => document.querySelector(selector);
-    let token = '';
+    let token = '';\n    let currentStatus = 'pending';
     const api = async (path, options = {}) => {
       const response = await fetch(path, { ...options, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token, ...(options.headers || {}) } });
       const data = await response.json().catch(() => ({}));
@@ -35,9 +35,9 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
     const showDashboard = (yes) => { $('#login').classList.toggle('hidden', yes); $('#dashboard').classList.toggle('hidden', !yes); };
     async function load() {
       $('#dashboard-error').textContent = '';
-      const data = await api('/api/admin/listings?status=pending');
+      const data = await api('/api/admin/listings?status=' + currentStatus);
       const root = $('#listings'); root.replaceChildren();
-      $('#count').textContent = data.listings.length + ' آگهی در انتظار بررسی';
+      $('#count').textContent = data.listings.length + (currentStatus === 'approved' ? ' آگهی منتشرشده' : ' آگهی در انتظار بررسی');
       $('#empty').classList.toggle('hidden', data.listings.length !== 0);
       for (const item of data.listings) {
         const card = el('article', 'rounded-2xl border border-slate-200 bg-white p-6');
@@ -54,7 +54,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         for (const [label, value] of rows) details.append(el('p', '', label + ': ' + value));
         const note = document.createElement('textarea'); note.className = 'mt-4 w-full rounded-xl border border-slate-300 p-3'; note.rows = 2; note.placeholder = 'یادداشت داخلی مدیر (اختیاری)';
         const actions = el('div', 'mt-4 flex flex-wrap gap-2');
-        for (const [status, label, cls] of [['approved','تأیید و انتشار','bg-emerald-700'],['rejected','رد آگهی','bg-red-700'],['archived','بایگانی','bg-slate-700']]) {
+        if (currentStatus === 'approved') {\n          const editTitle = document.createElement('input'); editTitle.value = item.title || ''; editTitle.className = 'mt-4 w-full rounded-xl border border-slate-300 p-3'; editTitle.placeholder = 'عنوان آگهی';\n          const editDescription = document.createElement('textarea'); editDescription.value = item.description || ''; editDescription.className = 'mt-2 w-full rounded-xl border border-slate-300 p-3'; editDescription.rows = 4; editDescription.placeholder = 'توضیحات آگهی';\n          const save = el('button', 'rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold text-white', 'ذخیره ویرایش');\n          save.addEventListener('click', async () => { save.disabled = true; try { await api('/api/admin/listings/' + item.id, { method: 'PATCH', body: JSON.stringify({ status: 'approved', title: editTitle.value, description: editDescription.value, reviewer_note: note.value }) }); await load(); } catch (error) { $('#dashboard-error').textContent = error.message; save.disabled = false; } });\n          actions.append(save); card.append(editTitle, editDescription);\n        }\n        for (const [status, label, cls] of (currentStatus === 'pending' ? [['approved','تأیید و انتشار','bg-emerald-700'],['rejected','رد آگهی','bg-red-700'],['archived','بایگانی','bg-slate-700']] : [['archived','خارج‌کردن از انتشار','bg-slate-700'],['rejected','رد آگهی','bg-red-700']])) {
           const button = el('button', 'rounded-lg px-4 py-2 text-sm font-bold text-white ' + cls, label);
           button.addEventListener('click', async () => {
             button.disabled = true;
@@ -66,7 +66,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         card.append(tag, heading, desc, details, note, actions); root.append(card);
       }
     }
-    $('#connect').addEventListener('click', async () => {
+    document.querySelectorAll('.status-tab').forEach(button => button.addEventListener('click', async () => { currentStatus = button.dataset.status; document.querySelectorAll('.status-tab').forEach(tab => { tab.className = 'status-tab rounded-lg border bg-white px-4 py-2 font-bold'; }); button.className = 'status-tab rounded-lg bg-slate-900 px-4 py-2 font-bold text-white'; try { await load(); } catch (error) { $('#dashboard-error').textContent = error.message; } }));\n    $('#connect').addEventListener('click', async () => {
       token = $('#admin-token').value.trim();
       $('#login-error').textContent = '';
       try { await load(); showDashboard(true); $('#admin-token').value = ''; }
