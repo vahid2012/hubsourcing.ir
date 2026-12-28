@@ -1,0 +1,55 @@
+name: Marketplace branch build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/domestic-b2b-marketplace]
+    paths:
+      - 'hubsourcing/**'
+      - '.github/workflows/marketplace-build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  astro-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hubsourcing
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/domestic-b2b-marketplace
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: hubsourcing/package-lock.json
+      - name: Upgrade Astro toolchain and schema validator
+        run: |
+          npm pkg delete 'dependencies.@astrojs/tailwind'
+          rm -rf node_modules package-lock.json
+          npm install 'astro@7.5.3' '@astrojs/react@7.1.11' '@astrojs/sitemap@3.7.8' 'zod@4.6.7' 'autoprefixer@10.4.21'
+      - name: Apply non-forced compatible security updates
+        # npm audit exits non-zero when remaining fixes require breaking major upgrades.
+        # Keep the build check running; remaining advisories are reported separately below.
+        run: npm audit fix || echo "Non-breaking fixes applied where possible; remaining advisories require review."
+      - name: Report remaining advisories
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e "const a=require('/tmp/npm-audit.json'); console.log('Dependency vulnerabilities:', JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) { console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable, via:(item.via || []).map(v => typeof v === 'string' ? v : {title:v.title, url:v.url, range:v.range, severity:v.severity})})); }"
+      - name: Build site
+        run: npm run build
+      - name: Commit dependency changes on feature branch
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hubsourcing/package.json hubsourcing/package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "security: update marketplace dependencies"
+            git push origin feature/domestic-b2b-marketplace
+          else
+            echo "No dependency changes."
+          fi

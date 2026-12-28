@@ -36,6 +36,7 @@ export const NAV_LINKS: NavItem[] = [
   { label: 'خانه', href: '/' },
   { label: 'راهکارهای تأمین', href: '/sourcing/' },
   { label: 'خریداران و فرصت‌های خرید', href: '/buyers/' },
+  { label: 'بازار خرید و فروش عمده', href: '/marketplace/' },
   { label: 'بازار ایران', href: '/iran-market/' },
   { label: 'توسعه بازار شرکت‌ها', href: '/business-development/' },
   { label: 'دانش تجاری', href: '/blog/' },

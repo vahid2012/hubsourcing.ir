@@ -13,9 +13,10 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
+  noIndex?: boolean;
 }
 
-const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website' } = Astro.props;
+const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website', noIndex = false } = Astro.props;
 
 // Accept both absolute canonical URLs and site-relative paths.
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, `${SITE.url.replace(/\/$/, '')}/`).toString();
@@ -37,6 +38,7 @@ const allJsonld = [ORG_JSONLD, WEBSITE_JSONLD, ...(jsonld ? [jsonld] : [])];
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noIndex && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={ogType} />
