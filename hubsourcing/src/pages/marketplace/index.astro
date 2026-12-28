@@ -102,7 +102,7 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
           card.append(tag, heading, desc, meta, cta); root.append(card);
         });
       }
-      [search, typeFilter, categoryFilter, cityFilter].forEach(el => el.addEventListener('input', render));
+      [search, typeFilter, categoryFilter, cityFilter].forEach(el => el.addEventListener('input', () => { if (el === search) googleFallbackRequested = false; render(); }));
       search.addEventListener('change', () => { googleFallbackRequested = true; render(); });
       document.querySelector<HTMLButtonElement>('#listing-reset')!.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; render(); });
       fetch('/api/listings').then(r => { if (!r.ok) throw new Error('API unavailable'); return r.json(); }).then(data => {
