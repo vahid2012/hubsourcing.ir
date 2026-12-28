@@ -135,6 +135,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       const name = field.name;
       const value = field.value.trim();
       if (field.disabled) return '';
+      if (field instanceof HTMLInputElement && field.type === 'checkbox' && field.required && !field.checked) return 'برای ثبت آگهی، تأیید این گزینه الزامی است.';
       if (field.required && !value) return 'تکمیل این فیلد الزامی است.';
       if (name === 'title' && value.length < 5) return 'عنوان آگهی باید حداقل ۵ نویسه داشته باشد.';
       if (name === 'description' && value.length < 30) return 'شرح کالا باید حداقل ۳۰ نویسه باشد؛ مشخصات را کامل‌تر بنویسید.';
