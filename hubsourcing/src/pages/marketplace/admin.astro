@@ -24,7 +24,8 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
   </main>
   <script>
     const $ = (selector: string): any => document.querySelector(selector);
-    let token = '';\n    let currentStatus = 'pending';
+    let token = '';
+    let currentStatus = 'pending';
     const api = async (path, options = {}) => {
       const response = await fetch(path, { ...options, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token, ...(options.headers || {}) } });
       const data = await response.json().catch(() => ({}));
