@@ -111,6 +111,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'ارسال درخواست انجام نشد.');
         form.reset();
+        (window as any).turnstile?.reset();
         syncSupplierType();
         status!.textContent = 'درخواست شما با موفقیت ثبت شد و در انتظار بررسی کارشناسان است. کد پیگیری: ' + result.id;
         if (result.adminWhatsAppUrl) {
@@ -125,6 +126,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
           status!.append(document.createTextNode(' برای اطلاع مدیر از ثبت آگهی، شماره واتساپ مدیر هنوز در سامانه تنظیم نشده است.'));
         }
       } catch (error) {
+        (window as any).turnstile?.reset();
         status!.textContent = error instanceof Error ? error.message : 'خطا در ارسال. لطفاً بعداً تلاش کنید.';
       } finally {
         button.disabled = false;
