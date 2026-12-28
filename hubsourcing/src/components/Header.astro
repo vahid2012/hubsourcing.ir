@@ -127,6 +127,16 @@ const getLabel = (item: {href: string; label?: string; title?: string}) =>
       <span aria-hidden="true">←</span>
     </a>
 
+    <!-- LANGUAGE SWITCHER -->
+    <a
+      href={pathname.startsWith('/en/') ? '/' : '/en/marketplace/'}
+      lang={pathname.startsWith('/en/') ? 'fa' : 'en'}
+      aria-label={pathname.startsWith('/en/') ? 'Switch to Persian' : 'Switch to English'}
+      class="inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-extrabold text-[#19365b] transition hover:border-orange-300 hover:bg-orange-50"
+    >
+      {pathname.startsWith('/en/') ? 'فارسی' : 'EN'}
+    </a>
+
     <!-- MOBILE MENU -->
     <div id="mobile-menu-shell" class="relative flex h-full items-center xl:hidden">
       <button type="button"
