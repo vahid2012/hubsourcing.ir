@@ -23,24 +23,25 @@ Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also app
 ### Cloudflare status (2026-12-28)
 - The Worker script `hubsourcing-marketplace-api` has been uploaded to the Cloudflare account and is bound to the existing D1 database.
 - `ADMIN_TOKEN` has been generated randomly and stored as a Worker secret; its value is intentionally not committed or echoed.
-- `ADMIN_WHATSAPP_NUMBER` and `ALLOWED_ORIGIN` are configured as Worker variables.
+- `ADMIN_WHATSAPP_NUMBER` and `ALLOWED_ORIGIN` are configured as Worker variables; CORS permits both `https://hubsourcing.ir` and `https://www.hubsourcing.ir`.
+- `RATE_LIMIT_SECRET` is stored as a separate Worker secret and used for keyed HMAC IP pseudonyms.
 - The Worker is not attached to a production route. The workers.dev subdomain is disabled. Public forms therefore are not live yet.
 - Turnstile widget `HubSourcing marketplace listing forms` has been created for `hubsourcing.ir` and `www.hubsourcing.ir` in Managed mode. Its public sitekey is embedded in both forms and its secret is stored as the Worker secret `TURNSTILE_SECRET`. The Worker verifies token success, hostname and action (`listing_submit`) and fails closed if the secret or valid token is missing.
-- Per-IP rate limiting is implemented in D1: five submissions per minute, using a SHA-256 hash of the client IP (raw IP is not stored). Migration 0004 has been applied to the connected D1 database. Cloudflare edge-level WAF/rate limiting is still recommended as a second layer.
+- Per-IP rate limiting is implemented in D1: five submissions per minute, using an HMAC-SHA-256 digest of the client IP with a private `RATE_LIMIT_SECRET` Worker secret (raw IP is not stored and the digest is not reversible without the secret). Migration 0004 has been applied to the connected D1 database. Cloudflare edge-level WAF/rate limiting is still recommended as a second layer.
 - `worker.js` is the deployable JavaScript entry point; `worker.ts` remains the typed source. `wrangler.toml` points to `worker.js`.
 
 1. D1 database `hubsourcing-marketplace` has been created in Cloudflare (WEUR) and `schema.sql` has been applied.
 2. The D1 database ID is now recorded in `wrangler.toml`. Apply migrations `0002_add_whatsapp_phone.sql`, `0003_add_supplier_type_country_city.sql` and `0004_submission_rate_limits.sql` to existing D1 databases before deploying the updated Worker.
 3. For a fresh environment, set `ADMIN_TOKEN` as a Worker secret using a strong random value. The current Cloudflare account already has this secret configured. Set `ADMIN_WHATSAPP_NUMBER` as a Worker variable in international format (digits only).
 4. Turnstile is configured for `hubsourcing.ir` and `www.hubsourcing.ir`: the public sitekey is embedded in both forms and the secret is stored as Worker secret `TURNSTILE_SECRET`. If domains change, update the widget hostnames and the Worker's hostname allowlist.
-5. The latest Worker code has been uploaded. D1-backed throttling is active in the Worker code, but no production route is attached. Do not bind `hubsourcing.ir/api/*` until Turnstile keys are configured and tests pass.
+5. The latest Worker code has been uploaded. D1-backed throttling uses a private HMAC secret. Both apex and `www` origins are permitted. No production route is attached. Do not bind `hubsourcing.ir/api/*` until end-to-end tests pass.
 6. Test submission, private-field isolation, admin approval, public listing visibility, CORS and rate limiting before advertising the form.
 
 ## Security and launch gates
 - Do not expose D1 admin endpoints to browsers without the bearer token.
 - Do not put contact details in public HTML, JSON, metadata, sitemap or structured data.
-- D1 throttling currently limits each client IP hash to five submissions per rolling minute bucket. Add Cloudflare edge WAF/rate limiting rules as a second layer before production launch.
-- Configure `PUBLIC_TURNSTILE_SITE_KEY` at site build time and `TURNSTILE_SECRET` as a Worker secret. Both forms include the widget slot and send the token for server-side verification.
+- D1 throttling currently limits each client IP HMAC to five submissions per rolling minute bucket. Add Cloudflare edge WAF/rate limiting rules as a second layer before production launch.
+- Turnstile's public sitekey is embedded in both forms and `TURNSTILE_SECRET` is stored as a Worker secret. Both forms send the token for server-side verification.
 - A Persian moderation dashboard is available at `/marketplace/admin/`. It accepts the existing `ADMIN_TOKEN` in-memory for the current tab only and calls the protected moderation API; it does not store the token in localStorage/sessionStorage.
 - The dashboard is a lightweight bearer-token interface, not an identity provider or multi-user role system. Restrict access to trusted devices, keep the token private, and rotate it immediately if exposed.
 - Add image upload to private R2 with file-type, size and malware checks in a later milestone.
