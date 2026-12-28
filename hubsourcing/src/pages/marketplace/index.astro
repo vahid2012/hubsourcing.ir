@@ -67,6 +67,9 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
       const cityFilter = document.querySelector<HTMLSelectElement>('#listing-city')!;
       const count = document.querySelector<HTMLElement>('#listing-count')!;
       let listings: Listing[] = [];
+      const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
+      search.value = initialQuery;
+
       const norm = (value: unknown) => String(value ?? '').trim().toLocaleLowerCase('fa');
       function fillOptions(select: HTMLSelectElement, values: string[], first: string) {
         select.replaceChildren(new Option(first, ''));
