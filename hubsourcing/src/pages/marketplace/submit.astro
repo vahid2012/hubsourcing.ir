@@ -91,6 +91,7 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
     syncSupplierType();
     const params = new URLSearchParams(window.location.search);
     if (params.get('type') === 'buy' || params.get('type') === 'sell') type.value = params.get('type')!;
+    syncSupplierType();
     form?.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
