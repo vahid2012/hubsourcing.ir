@@ -65,7 +65,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         const desc = el('p', 'mt-4 whitespace-pre-wrap leading-8 text-slate-700', item.description);
         const details = el('div', 'mt-4 grid gap-2 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-2');
         const rows = [
-          ['شناسه', item.id], ['ثبت‌کننده', item.contact_name], ['شرکت', item.company || '—'],
+          ['شناسه', item.id], ['تاریخ انتشار', item.status === 'approved' && item.reviewed_at ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date(item.reviewed_at.includes('Z') || /[+-]\d\d:\d\d$/.test(item.reviewed_at) ? item.reviewed_at : item.reviewed_at.replace(' ', 'T') + 'Z')) : '—'], ['ثبت‌کننده', item.contact_name], ['شرکت', item.company || '—'],
           ['نوع فروشنده', item.supplier_type === 'manufacturer' ? 'تولیدکننده' : item.supplier_type === 'supplier' ? 'تأمین‌کننده' : '—'],
           ['کشور / شهر', [item.country, item.city].filter(Boolean).join(' / ')], ['مقدار', [item.quantity, item.unit].filter(Boolean).join(' ') || '—'],
           ['تلفن', item.phone], ['واتساپ', item.whatsapp_phone], ['ایمیل', item.email || '—'], ['شرایط قیمت', item.price_terms || '—']
