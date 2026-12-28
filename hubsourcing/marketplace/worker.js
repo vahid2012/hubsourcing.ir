@@ -85,9 +85,13 @@ export default {
         let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
         const status = clean(body.status, 16), note = clean(body.reviewer_note, 1000);
         if (!['approved', 'rejected', 'archived'].includes(status)) return json({ error: 'Invalid review status.' }, 422, allowedOrigin);
-        const result = await env.DB.prepare("UPDATE listings SET status = ?, reviewed_at = CURRENT_TIMESTAMP, reviewer_note = ? WHERE id = ? AND status = 'pending'").bind(status, note, match[1]).run();
-        if (!result.meta.changes) return json({ error: 'Listing not found or already reviewed.' }, 404, allowedOrigin);
-        await env.DB.prepare('INSERT INTO listing_events (listing_id, event_type, note, actor) VALUES (?, ?, ?, ?)').bind(match[1], status, note, 'admin').run();
+        const title = body.title === undefined ? null : clean(body.title, 140);
+        const description = body.description === undefined ? null : clean(body.description, 5000);
+        if (title !== null && title.length < 5) return json({ error: 'عنوان آگهی باید حداقل ۵ کاراکتر باشد.' }, 422, allowedOrigin);
+        if (description !== null && description.length < 30) return json({ error: 'توضیحات آگهی باید حداقل ۳۰ کاراکتر باشد.' }, 422, allowedOrigin);
+        const result = await env.DB.prepare("UPDATE listings SET status = ?, title = COALESCE(?, title), description = COALESCE(?, description), reviewed_at = CURRENT_TIMESTAMP, reviewer_note = ? WHERE id = ? AND status IN ('pending', 'approved')").bind(status, title, description, note, match[1]).run();
+        if (!result.meta.changes) return json({ error: 'Listing not found or cannot be updated.' }, 404, allowedOrigin);
+        await env.DB.prepare('INSERT INTO listing_events (listing_id, event_type, note, actor) VALUES (?, ?, ?, ?)').bind(match[1], status === 'approved' ? (title || description ? 'updated' : status) : status, note, 'admin').run();
         return json({ ok: true, id: match[1], status }, 200, allowedOrigin);
       }
     }
