@@ -1,8 +1,8 @@
 name: Marketplace branch build
 
 on:
-  pull_request:
-    branches: [main]
+  push:
+    branches: [feature/domestic-b2b-marketplace]
     paths:
       - 'hubsourcing/**'
       - '.github/workflows/marketplace-build.yml'
