@@ -29,7 +29,7 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': allowedOrigin, 'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS', 'access-control-allow-headers': 'Content-Type,Authorization', 'access-control-max-age': '86400' } });
 
     if (url.pathname === '/api/listings' && request.method === 'GET') {
-      const { results } = await env.DB.prepare("SELECT id, listing_type, category, title, description, quantity, unit, location, price_terms, locale, created_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
+      const { results } = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, locale, created_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
       return json({ listings: results }, 200, allowedOrigin);
     }
 
