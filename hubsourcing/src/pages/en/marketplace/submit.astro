@@ -26,6 +26,7 @@ const description = 'Submit a free buy request or sell offer in Iran without cre
           <label class="block text-sm font-bold">Full name<input name="contact_name" required maxlength="120" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
           <label class="block text-sm font-bold">Company (optional)<input name="company" maxlength="160" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
           <label class="block text-sm font-bold">Phone<input name="phone" required type="tel" maxlength="30" dir="ltr" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">WhatsApp number<input name="whatsapp_phone" required type="tel" maxlength="30" dir="ltr" placeholder="98912xxxxxxx" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
           <label class="block text-sm font-bold">Email (optional)<input name="email" type="email" maxlength="160" dir="ltr" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
         </div>
         <label class="flex items-start gap-3 text-sm leading-7 text-slate-600"><input name="consent" type="checkbox" required class="mt-2"/>I agree that HubSourcing may use my contact details to review and follow up on this listing.</label>
@@ -50,7 +51,12 @@ const description = 'Submit a free buy request or sell offer in Iran without cre
       try {
         const response = await fetch('/api/listings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Submission failed.');
-        form.reset(); status!.textContent = 'Your listing was submitted for review. Tracking ID: ' + result.id;
+        form.reset(); status!.textContent = 'Your listing was submitted and is awaiting review. Tracking ID: ' + result.id;
+        if (result.adminWhatsAppUrl) {
+          const link = document.createElement('a'); link.href = result.adminWhatsAppUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          link.className = 'mt-3 inline-flex rounded-lg bg-green-700 px-4 py-3 font-bold text-white'; link.textContent = 'Send submission notification to admin on WhatsApp';
+          status!.append(document.createElement('br'), link);
+        } else status!.append(document.createTextNode(' The admin WhatsApp number has not been configured yet.'));
       } catch (error) { status!.textContent = error instanceof Error ? error.message : 'Unable to submit. Please try again later.'; }
       finally { button.disabled = false; button.textContent = 'Submit for review'; }
     });
