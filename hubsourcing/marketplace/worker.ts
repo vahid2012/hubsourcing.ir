@@ -40,21 +40,25 @@ export default {
       if (clean(body.website, 200)) return json({ ok: true }, 202, allowedOrigin);
       const listing_type = clean(body.listing_type, 8), category = clean(body.category, 100);
       const title = clean(body.title, 140), description = clean(body.description, 5000);
+      const supplier_type = clean(body.supplier_type, 20), country = clean(body.country, 80), city = clean(body.city, 100);
+      const location = [city, country].filter(Boolean).join(', ');
       const contact_name = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp_phone = clean(body.whatsapp_phone, 30), email = clean(body.email, 160);
-      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || whatsapp_phone.replace(/\D/g, '').length < 8 || !validEmail(email)) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
+      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || whatsapp_phone.replace(/\D/g, '').length < 8 || !country || !city || (listing_type === 'sell' && !['supplier', 'manufacturer'].includes(supplier_type)) || (listing_type === 'buy' && supplier_type) || !validEmail(email)) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
       if (env.TURNSTILE_SECRET) {
         const token = clean(body.turnstileToken, 2048);
         if (!token || !await verifyTurnstile(token, env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP') || '')) return json({ error: 'Security verification failed.' }, 403, allowedOrigin);
       }
       const id = crypto.randomUUID();
-      await env.DB.prepare("INSERT INTO listings (id, listing_type, category, title, description, quantity, unit, location, price_terms, contact_name, company, phone, whatsapp_phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
-        .bind(id, listing_type, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), clean(body.location, 120), clean(body.price_terms, 160), contact_name, clean(body.company, 160), phone, whatsapp_phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
+      await env.DB.prepare("INSERT INTO listings (id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, contact_name, company, phone, whatsapp_phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
+        .bind(id, listing_type, supplier_type || null, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), country, city, location, clean(body.price_terms, 160), contact_name, clean(body.company, 160), phone, whatsapp_phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
       await env.DB.prepare("INSERT INTO listing_events (listing_id, event_type) VALUES (?, 'submitted')").bind(id).run();
       const adminNumber = (env.ADMIN_WHATSAPP_NUMBER || '').replace(/\D/g, '');
       const summary = [
         'درخواست آگهی جدید در هاب‌سورسینگ',
         'کد پیگیری: ' + id,
         'نوع: ' + (listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش'),
+        'نقش فروشنده: ' + (supplier_type === 'manufacturer' ? 'تولیدکننده مستقیم' : supplier_type === 'supplier' ? 'تأمین‌کننده / بازرگان' : '—'),
+        'موقعیت: ' + location,
         'عنوان: ' + title,
         'نام متقاضی: ' + contact_name,
         'تلفن: ' + phone,
