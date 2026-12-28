@@ -14,88 +14,70 @@ const {
 } = Astro.props;
 ---
 
-<div class="rounded-xl border border-border bg-card p-6 shadow-sm lg:p-8">
-  <h2 class="mb-2 text-xl font-bold text-primary">{formTitle}</h2>
-  <p class="mb-6 text-sm text-muted-foreground">{formDescription}</p>
+<div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,35,69,0.12)]">
+  <div class="relative overflow-hidden bg-gradient-to-l from-[#071B36] via-[#10345C] to-[#16446D] px-6 py-7 text-white sm:px-8">
+    <div aria-hidden="true" class="absolute -left-10 -top-16 h-44 w-44 rounded-full border-[22px] border-white/[0.06]"></div>
+    <div class="relative flex items-start gap-4">
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-orange-200/30 bg-orange-400/15 text-2xl text-orange-200">✦</span>
+      <div>
+        <p class="text-[11px] font-black tracking-[.18em] text-orange-300">HUBSOURCING · BUSINESS DESK</p>
+        <h3 class="mt-2 text-xl font-black leading-8 sm:text-2xl">{formTitle}</h3>
+        <p class="mt-2 text-sm leading-7 text-slate-300">{formDescription}</p>
+      </div>
+    </div>
+    <div class="relative mt-6 flex flex-wrap gap-2 text-[11px] font-bold">
+      <span class="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-emerald-200">خریداران عمده</span>
+      <span class="rounded-full border border-sky-300/20 bg-sky-400/10 px-3 py-1.5 text-sky-200">تولیدکنندگان و تأمین‌کنندگان</span>
+    </div>
+  </div>
 
-  <form action="https://api.formsreach.com/submit" method="POST" class="space-y-4">
+  <form action="https://api.formsreach.com/submit" method="POST" class="space-y-5 p-5 sm:p-8">
     <input type="hidden" name="whatsapp_number" value={SITE.whatsapp} />
     <input type="hidden" name="api_key" value="YOUR_FORMSREACH_API_KEY" />
 
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <div>
-        <label for="name" class="mb-1.5 block text-sm font-medium text-foreground">نام و نام خانوادگی</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          placeholder="نام کامل خود را وارد کنید"
-          class="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-secondary focus:ring-2 focus:ring-secondary/20"
-        />
+        <label for="name" class="mb-2 block text-sm font-extrabold text-slate-800">نام و نام خانوادگی <span class="text-rose-500">*</span></label>
+        <input type="text" id="name" name="name" required autocomplete="name" placeholder="نام کامل خود را وارد کنید" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100" />
       </div>
       <div>
-        <label for="phone" class="mb-1.5 block text-sm font-medium text-foreground">شماره تماس</label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          required
-          placeholder="مثال: 09123456789"
-          class="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-secondary focus:ring-2 focus:ring-secondary/20"
-          dir="ltr"
-        />
+        <label for="phone" class="mb-2 block text-sm font-extrabold text-slate-800">شماره تماس <span class="text-rose-500">*</span></label>
+        <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="مثال: 09123456789" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-left text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100" dir="ltr" />
       </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <div>
-        <label for="email" class="mb-1.5 block text-sm font-medium text-foreground">ایمیل</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="example@email.com"
-          class="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-secondary focus:ring-2 focus:ring-secondary/20"
-          dir="ltr"
-        />
+        <label for="email" class="mb-2 block text-sm font-extrabold text-slate-800">ایمیل <span class="font-normal text-slate-400">(اختیاری)</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="example@email.com" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-left text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100" dir="ltr" />
       </div>
       <div>
-        <label for="inquiry_type" class="mb-1.5 block text-sm font-medium text-foreground">نوع درخواست</label>
-        <select
-          id="inquiry_type"
-          name="inquiry_type"
-          required
-          class="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-secondary focus:ring-2 focus:ring-secondary/20"
-        >
-          <option value="">انتخاب کنید...</option>
-          <option value="supplier">تولیدکننده / تامین‌کننده</option>
-          <option value="buyer">خریدار</option>
+        <label for="inquiry_type" class="mb-2 block text-sm font-extrabold text-slate-800">نوع درخواست <span class="text-rose-500">*</span></label>
+        <select id="inquiry_type" name="inquiry_type" required class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition hover:border-slate-300 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100">
+          <option value="">نوع همکاری را انتخاب کنید</option>
+          <option value="buyer">🟢 خریدار — ثبت نیاز خرید</option>
+          <option value="supplier">🔵 تولیدکننده / تأمین‌کننده — معرفی محصول</option>
         </select>
       </div>
     </div>
 
     <div>
-      <label for="message" class="mb-1.5 block text-sm font-medium text-foreground">پیام شما</label>
-      <textarea
-        id="message"
-        name="message"
-        required
-        rows="4"
-        placeholder="شرح کامل درخواست، نوع کالا، مقدار و مشخصات..."
-        class="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-secondary focus:ring-2 focus:ring-secondary/20"
-      ></textarea>
+      <label for="message" class="mb-2 block text-sm font-extrabold text-slate-800">شرح درخواست و مشخصات کالا <span class="text-rose-500">*</span></label>
+      <textarea id="message" name="message" required rows="5" placeholder="نام کالا، مقدار مورد نیاز یا ظرفیت عرضه، مشخصات فنی، محل تحویل و شرایط مدنظر را بنویسید..." class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm leading-7 text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"></textarea>
     </div>
 
-    <button
-      type="submit"
-      class="w-full rounded-lg bg-secondary px-6 py-3 text-sm font-semibold text-secondary-foreground transition-transform hover:scale-[1.02] sm:w-auto"
-    >
-      {buttonLabel}
+    <div class="rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs leading-6 text-blue-900">
+      <span class="font-extrabold">محرمانگی اطلاعات:</span>
+      اطلاعات تماس برای بررسی درخواست استفاده می‌شود و در آگهی عمومی نمایش داده نخواهد شد.
+    </div>
+
+    <button type="submit" class="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-l from-orange-600 via-orange-500 to-amber-400 px-7 py-4 text-base font-black text-white shadow-[0_8px_24px_rgba(234,88,12,0.28)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(234,88,12,0.38)] focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
+      <span>{buttonLabel}</span>
+      <span aria-hidden="true" class="text-xl transition-transform group-hover:-translate-x-1">←</span>
     </button>
 
-    <p class="pt-2 text-xs text-muted-foreground">
-      اطلاعات شما مستقیماً به واتساپ <span dir="ltr" class="font-medium">09143403431</span> ارسال می‌شود.
+    <p class="text-center text-xs leading-6 text-slate-500">
+      پس از ارسال، درخواست برای بررسی و پیگیری به تیم HubSourcing ارجاع می‌شود.
     </p>
   </form>
 </div>
