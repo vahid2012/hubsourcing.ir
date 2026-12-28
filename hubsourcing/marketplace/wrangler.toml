@@ -1,0 +1,11 @@
+name = "hubsourcing-marketplace-api"
+main = "worker.js"
+compatibility_date = "2026-12-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hubsourcing-marketplace"
+database_id = "85d4f159-026b-48fb-865d-5b8f872d0e65"
+
+[vars]
+ALLOWED_ORIGIN = "https://hubsourcing.ir,https://www.hubsourcing.ir"

@@ -1,0 +1,81 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+const title = 'Submit a Wholesale Listing | HubSourcing';
+const description = 'Submit a free buy request or sell offer in Iran without creating an account.';
+const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
+---
+<Layout title={title} description={description} canonical="https://hubsourcing.ir/en/marketplace/submit/">
+  <main class="min-h-screen bg-slate-50 px-4 py-12 text-slate-900" lang="en"><div class="mx-auto max-w-3xl">
+    <a href="/en/marketplace/" class="text-sm font-bold text-orange-700">← Back to marketplace</a>
+    <div class="mt-5 rounded-2xl border bg-white p-6 shadow-sm sm:p-9"><h1 class="text-3xl font-black">Submit a business listing</h1><p class="mt-3 leading-8 text-slate-600">No registration required. Your contact details are private and used only by our team to review and follow up.</p>
+      <form id="listing-form" class="mt-8 space-y-5">
+        <input type="hidden" name="locale" value="en"/>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-bold">Listing type<select name="listing_type" id="listing_type" required class="mt-2 w-full rounded-lg border px-3 py-3"><option value="sell">Sell offer</option><option value="buy">Buy request</option></select></label>
+          <label class="block text-sm font-bold">Category<select name="category" required class="mt-2 w-full rounded-lg border bg-white px-3 py-3"><option value="">Select</option><option>Agriculture & Food</option><option>Raw Materials & Petrochemicals</option><option>Metals & Minerals</option><option>Machinery & Equipment</option><option>Building Materials</option><option>Consumer Goods</option><option>Other</option></select></label>
+        </div>
+        <div id="supplier-type-wrap"><label class="block text-sm font-bold">Seller status
+          <select name="supplier_type" id="supplier_type" required class="mt-2 w-full rounded-lg border px-3 py-3"><option value="">Select</option><option value="manufacturer">Direct manufacturer</option><option value="supplier">Supplier / Trader</option></select>
+        </label><p class="mt-1 text-xs text-slate-500">For sell offers, specify whether you manufacture or supply/trade the product.</p></div>
+        <label class="block text-sm font-bold">Listing title<input name="title" required maxlength="140" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+        <label class="block text-sm font-bold">Product details<textarea name="description" required minlength="30" maxlength="5000" rows="5" class="mt-2 w-full rounded-lg border px-3 py-3"></textarea></label>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-bold">Quantity<input name="quantity" maxlength="100" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">Unit<input name="unit" maxlength="40" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">Country<input name="country" required maxlength="80" value="Iran" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">City<input name="city" required maxlength="100" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">Price / Terms<input name="price_terms" maxlength="160" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+        </div>
+        <div class="border-t pt-5"><h2 class="text-lg font-extrabold">Private contact details</h2><p class="mt-1 text-sm text-slate-500">These details will never appear in the public listing.</p></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-bold">Full name<input name="contact_name" required maxlength="120" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">Company (optional)<input name="company" maxlength="160" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">Phone<input name="phone" required type="tel" maxlength="30" dir="ltr" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">WhatsApp number<input name="whatsapp_phone" required type="tel" maxlength="30" dir="ltr" placeholder="98912xxxxxxx" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+          <label class="block text-sm font-bold">Email (optional)<input name="email" type="email" maxlength="160" dir="ltr" class="mt-2 w-full rounded-lg border px-3 py-3"/></label>
+        </div>
+        <label class="flex items-start gap-3 text-sm leading-7 text-slate-600"><input name="consent" type="checkbox" required class="mt-2"/>I agree that HubSourcing may use my contact details to review and follow up on this listing.</label>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden"/>
+        {turnstileSiteKey ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="listing_submit"></div> : <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Listing submissions are disabled until security verification is configured.</p>}
+        <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-extrabold text-white">Submit for review</button>
+        <p id="form-status" role="status" aria-live="polite" class="text-sm leading-7 text-slate-600"></p>
+      </form>
+    </div>
+  </div></main>
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#listing-form');
+    const status = document.querySelector<HTMLElement>('#form-status');
+    const type = document.querySelector<HTMLSelectElement>('#listing_type');
+    const supplierWrap = document.querySelector<HTMLElement>('#supplier-type-wrap');
+    const supplierType = document.querySelector<HTMLSelectElement>('#supplier_type');
+    const syncSupplierType = () => { const isSell = type.value === 'sell'; supplierWrap!.hidden = !isSell; supplierType!.disabled = !isSell; supplierType!.required = isSell; if (!isSell) supplierType!.value = ''; };
+    type.addEventListener('change', syncSupplierType);
+    syncSupplierType();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type') === 'buy' || params.get('type') === 'sell') type.value = params.get('type')!;
+    syncSupplierType();
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true; button.textContent = 'Submitting...'; status!.textContent = '';
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload.turnstileToken = formData.get('cf-turnstile-response') || '';
+      delete payload.consent;
+      if (!payload.turnstileToken) { status!.textContent = 'Please complete the security check first.'; button.disabled = false; button.textContent = 'Submit for review'; return; }
+      try {
+        const response = await fetch('/api/listings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Submission failed.');
+        form.reset(); (window as any).turnstile?.reset(); syncSupplierType(); status!.textContent = 'Your listing was submitted and is awaiting review. Tracking ID: ' + result.id;
+        if (result.adminWhatsAppUrl) {
+          const link = document.createElement('a'); link.href = result.adminWhatsAppUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          link.className = 'mt-3 inline-flex rounded-lg bg-green-700 px-4 py-3 font-bold text-white'; link.textContent = 'Send submission notification to admin on WhatsApp';
+          status!.append(document.createElement('br'), link);
+        } else status!.append(document.createTextNode(' The admin WhatsApp number has not been configured yet.'));
+      } catch (error) { (window as any).turnstile?.reset(); status!.textContent = error instanceof Error ? error.message : 'Unable to submit. Please try again later.'; }
+      finally { button.disabled = false; button.textContent = 'Submit for review'; }
+    });
+  </script>
+  {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Layout>

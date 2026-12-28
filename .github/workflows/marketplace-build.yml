@@ -1,0 +1,28 @@
+name: Marketplace branch build
+
+on:
+  push:
+    branches: [feature/domestic-b2b-marketplace]
+    paths:
+      - 'hubsourcing/**'
+      - '.github/workflows/marketplace-build.yml'
+
+jobs:
+  astro-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hubsourcing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: hubsourcing/package-lock.json
+      - run: npm ci
+      - name: Report dependency audit summary
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e "const a=require('/tmp/npm-audit.json'); console.log('Dependency vulnerabilities:', JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, item] of Object.entries(a.vulnerabilities || {})) { console.log(JSON.stringify({name, severity:item.severity, direct:item.isDirect, range:item.range, fixAvailable:item.fixAvailable, via:(item.via || []).map(v => typeof v === 'string' ? v : {title:v.title, url:v.url, range:v.range, severity:v.severity})})); }"
+      - run: npm run build
