@@ -67,13 +67,13 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       try {
         const response = await fetch('/api/listings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Submission failed.');
-        form.reset(); syncSupplierType(); status!.textContent = 'Your listing was submitted and is awaiting review. Tracking ID: ' + result.id;
+        form.reset(); (window as any).turnstile?.reset(); syncSupplierType(); status!.textContent = 'Your listing was submitted and is awaiting review. Tracking ID: ' + result.id;
         if (result.adminWhatsAppUrl) {
           const link = document.createElement('a'); link.href = result.adminWhatsAppUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
           link.className = 'mt-3 inline-flex rounded-lg bg-green-700 px-4 py-3 font-bold text-white'; link.textContent = 'Send submission notification to admin on WhatsApp';
           status!.append(document.createElement('br'), link);
         } else status!.append(document.createTextNode(' The admin WhatsApp number has not been configured yet.'));
-      } catch (error) { status!.textContent = error instanceof Error ? error.message : 'Unable to submit. Please try again later.'; }
+      } catch (error) { (window as any).turnstile?.reset(); status!.textContent = error instanceof Error ? error.message : 'Unable to submit. Please try again later.'; }
       finally { button.disabled = false; button.textContent = 'Submit for review'; }
     });
   </script>
