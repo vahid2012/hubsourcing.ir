@@ -26,7 +26,6 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: hubsourcing/package-lock.json
-      - run: npm ci
       - name: Upgrade Astro toolchain and schema validator
         run: |
           npm pkg delete 'dependencies.@astrojs/tailwind'
