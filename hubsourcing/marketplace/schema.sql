@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS listings (
   contact_name TEXT NOT NULL,
   company TEXT,
   phone TEXT NOT NULL,
+  whatsapp_phone TEXT NOT NULL,
   email TEXT,
   status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'archived')),
   locale TEXT NOT NULL DEFAULT 'fa' CHECK (locale IN ('fa', 'en')),
