@@ -27,6 +27,14 @@ export default {
 
     if (url.pathname === '/api/listings' && request.method === 'POST') {
       if (!request.headers.get('content-type')?.includes('application/json')) return json({ error: 'JSON required.' }, 415, allowedOrigin);
+      const clientIp = request.headers.get('CF-Connecting-IP') || '';
+      if (!clientIp) return json({ error: 'Unable to verify request source.' }, 400, allowedOrigin);
+      const ipDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clientIp));
+      const ipHash = Array.from(new Uint8Array(ipDigest), byte => byte.toString(16).padStart(2, '0')).join('');
+      const windowStart = Math.floor(Date.now() / 60000);
+      const rate = await env.DB.prepare('INSERT INTO submission_rate_limits (ip_hash, window_start, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, window_start) DO UPDATE SET request_count = request_count + 1 RETURNING request_count').bind(ipHash, windowStart).first();
+      if ((rate?.request_count || 0) > 5) return json({ error: 'Too many submissions. Please try again in a minute.' }, 429, allowedOrigin);
+      if (windowStart % 10 === 0) await env.DB.prepare('DELETE FROM submission_rate_limits WHERE window_start < ?').bind(windowStart - 1440).run();
       let body;
       try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
       if (!env.TURNSTILE_SECRET) return json({ error: 'Submission protection is not configured yet.' }, 503, allowedOrigin);
