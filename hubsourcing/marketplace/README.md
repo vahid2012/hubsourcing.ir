@@ -3,7 +3,7 @@
 ## Product decisions
 - Initial market: wholesale trade inside Iran.
 - UI languages: Persian and English, with separate crawlable routes.
-- Buyers and suppliers can submit listings without accounts.
+- Buyers and suppliers can submit listings without accounts. Sell offers identify the submitter as a direct manufacturer or supplier/trader; every listing records country and city.
 - Every submission enters `pending`; public API returns only `approved` records.
 - Submitter name, company, phone, WhatsApp number and email are private fields and are never included in the public listing response. After a successful submission, the form offers a prefilled WhatsApp message to the administrator; the submitter must tap the link and press Send in WhatsApp.
 - Public contact CTA is the HubSourcing trade desk, not the submitter's number.
@@ -15,11 +15,11 @@
 - `/api/admin/listings`: token-protected moderation API.
 
 ## Data model
-Apply `schema.sql` to a Cloudflare D1 database. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
+Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also apply migrations `0002_add_whatsapp_phone.sql` and `0003_add_supplier_type_country_city.sql`. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
 
 ## Deployment prerequisites
 1. D1 database `hubsourcing-marketplace` has been created in Cloudflare (WEUR) and `schema.sql` has been applied.
-2. The D1 database ID is now recorded in `wrangler.toml`. Apply `migrations/0002_add_whatsapp_phone.sql` to existing D1 databases before deploying the updated Worker.
+2. The D1 database ID is now recorded in `wrangler.toml`. Apply migrations `0002_add_whatsapp_phone.sql` and `0003_add_supplier_type_country_city.sql` to existing D1 databases before deploying the updated Worker.
 3. Set `ADMIN_TOKEN` as a Worker secret using a strong random value. Set `ADMIN_WHATSAPP_NUMBER` as a Worker variable to the administrator's WhatsApp number in international format (digits only, e.g. 98912xxxxxxx).
 4. Configure a Turnstile widget and set `TURNSTILE_SECRET`; until enabled, basic honeypot and server-side validation are active.
 5. Deploy the Worker and bind route `hubsourcing.ir/api/*`.
