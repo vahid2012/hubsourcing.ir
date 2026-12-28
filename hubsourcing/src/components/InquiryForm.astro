@@ -31,9 +31,7 @@ const {
     </div>
   </div>
 
-  <form action="https://api.formsreach.com/submit" method="POST" class="space-y-5 p-5 sm:p-8">
-    <input type="hidden" name="whatsapp_number" value={SITE.whatsapp} />
-    <input type="hidden" name="api_key" value="YOUR_FORMSREACH_API_KEY" />
+  <form id="inquiry-form" data-whatsapp={SITE.whatsapp} class="space-y-5 p-5 sm:p-8">
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <div>
@@ -76,8 +74,34 @@ const {
       <span aria-hidden="true" class="text-xl transition-transform group-hover:-translate-x-1">←</span>
     </button>
 
-    <p class="text-center text-xs leading-6 text-slate-500">
-      پس از ارسال، درخواست برای بررسی و پیگیری به تیم HubSourcing ارجاع می‌شود.
+    <p id="inquiry-form-status" role="status" aria-live="polite" class="text-center text-xs leading-6 text-slate-500">
+      با فشردن دکمه، متن درخواست در واتساپ آماده ارسال می‌شود.
     </p>
   </form>
 </div>
+
+<script>
+  const inquiryForm = document.querySelector<HTMLFormElement>("#inquiry-form");
+  inquiryForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!inquiryForm.reportValidity()) return;
+    const values = new FormData(inquiryForm);
+    const lines = [
+      "درخواست همکاری جدید از وب‌سایت HubSourcing",
+      `نام: ${String(values.get("name") || "")}`,
+      `تلفن: ${String(values.get("phone") || "")}`,
+      `ایمیل: ${String(values.get("email") || "—")}`,
+      `نوع درخواست: ${String(values.get("inquiry_type") || "") === "buyer" ? "خریدار" : "تأمین‌کننده"}`,
+      "شرح درخواست:",
+      String(values.get("message") || ""),
+    ];
+    const target = inquiryForm.dataset.whatsapp;
+    const status = document.querySelector<HTMLElement>("#inquiry-form-status");
+    if (!target) {
+      if (status) status.textContent = "امکان انتقال به واتساپ وجود ندارد؛ لطفاً از راه‌های تماس صفحه استفاده کنید.";
+      return;
+    }
+    if (status) status.textContent = "در حال باز کردن واتساپ برای ارسال درخواست…";
+    window.location.assign(`${target}?text=${encodeURIComponent(lines.join("\n"))}`);
+  });
+</script>
