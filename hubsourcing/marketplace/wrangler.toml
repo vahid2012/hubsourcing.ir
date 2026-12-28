@@ -8,4 +8,4 @@ database_name = "hubsourcing-marketplace"
 database_id = "85d4f159-026b-48fb-865d-5b8f872d0e65"
 
 [vars]
-ALLOWED_ORIGIN = "https://hubsourcing.ir"
+ALLOWED_ORIGIN = "https://hubsourcing.ir,https://www.hubsourcing.ir"
