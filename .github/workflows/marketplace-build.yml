@@ -1,6 +1,7 @@
 name: Marketplace branch build
 
 on:
+  workflow_dispatch:
   push:
     branches: [feature/domestic-b2b-marketplace]
     paths:
