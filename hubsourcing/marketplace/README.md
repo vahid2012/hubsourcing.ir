@@ -13,6 +13,7 @@
 - `/marketplace/submit/` and `/en/marketplace/submit/`: no-account listing forms.
 - `/api/listings`: public approved-listings API and new submission endpoint.
 - `/api/admin/listings`: token-protected moderation API.
+- `/marketplace/admin/`: Persian moderation dashboard (requires the Worker API route and `ADMIN_TOKEN`).
 
 ## Data model
 Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also apply migrations `0002_add_whatsapp_phone.sql` and `0003_add_supplier_type_country_city.sql`. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
@@ -39,7 +40,8 @@ Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also app
 - Do not put contact details in public HTML, JSON, metadata, sitemap or structured data.
 - Add Cloudflare rate limiting/WAF rules before production launch.
 - Configure Turnstile on both forms before accepting public traffic.
-- Add an admin UI with secure authentication and role-based access; current admin API is an integration foundation, not a finished dashboard.
+- A Persian moderation dashboard is available at `/marketplace/admin/`. It accepts the existing `ADMIN_TOKEN` in-memory for the current tab only and calls the protected moderation API; it does not store the token in localStorage/sessionStorage.
+- The dashboard is a lightweight bearer-token interface, not an identity provider or multi-user role system. Restrict access to trusted devices, keep the token private, and rotate it immediately if exposed.
 - Add image upload to private R2 with file-type, size and malware checks in a later milestone.
 - Obtain legal review for privacy notice, consent wording, brokerage terms and commission agreement.
 - Never publish unreviewed listings. The API intentionally returns only approved records.
