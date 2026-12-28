@@ -23,7 +23,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
     </div>
   </main>
   <script>
-    const $ = (selector) => document.querySelector(selector);
+    const $ = (selector: string): any => document.querySelector(selector);
     let token = '';
     const api = async (path, options = {}) => {
       const response = await fetch(path, { ...options, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token, ...(options.headers || {}) } });
