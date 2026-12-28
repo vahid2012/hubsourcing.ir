@@ -1,5 +1,5 @@
 ---
-import { NAV_LINKS, IRAN_MARKET_LINKS, SOURCING, BUYERS, SITE } from '../data/site';
+import { IRAN_MARKET_LINKS, SOURCING, BUYERS, SITE } from '../data/site';
 
 const pathname = Astro.url.pathname;
 const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
@@ -108,7 +108,7 @@ const primaryNav = [
     </div>
   </div>
 
-  <nav id="mobile-menu" class="hidden fixed inset-x-0 top-[76px] z-[110] max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-slate-200 bg-[#f7f9fc] shadow-2xl xl:hidden" aria-label="منوی موبایل">
+  <nav id="mobile-menu" class="hidden fixed inset-x-0 top-[76px] z-[110] max-h-[calc(100dvh-76px)] sm:top-[105px] sm:max-h-[calc(100dvh-105px)] overflow-y-auto border-t border-slate-200 bg-[#f7f9fc] shadow-2xl xl:hidden" aria-label="منوی موبایل">
     <div class="mx-auto max-w-xl px-4 pb-8 pt-4">
       <div class="mb-4 rounded-2xl bg-gradient-to-l from-[#071b36] via-[#19365b] to-[#315d8d] p-5 text-white shadow-lg">
         <div class="flex items-center justify-between gap-3">
