@@ -47,7 +47,7 @@ const english: Record<string,{title:string,description:string}> = {
 };
 const paths = [...NAV_LINKS,...SOURCING,...BUYERS,...IRAN_MARKET_LINKS].map(x=>x.href).concat(['/marketplace/submit/']);
 const unique = [...new Set(paths)].filter(x=>x!=='/' && english[x]);
-export function getStaticPaths(){return unique.map(href=>({params:{slug:href.replace(/^\\//,'').replace(/\\/$/,'')},props:{href,...english[href]}}));}
+export function getStaticPaths(){return unique.map(href=>({params:{slug:href.slice(1,-1)},props:{href,...english[href]}}));}
 const {href,title,description}=Astro.props;
 ---
 <Layout title={`${title} | HubSourcing`} description={description} canonical={`https://hubsourcing.ir/en${href}`}>
