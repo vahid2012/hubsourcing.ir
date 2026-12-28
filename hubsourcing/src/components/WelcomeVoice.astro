@@ -3,21 +3,29 @@
   const welcomeEnglish = 'Welcome to HubSourcing. The platform connecting businesses and suppliers directly. We wish you a successful experience.';
   const notice = document.querySelector('[data-welcome-notice]');
   const closeButton = document.querySelector('[data-welcome-close]');
-  const replayButton = document.querySelector('[data-welcome-replay]');
   const isEnglish = document.documentElement.lang === 'en';
   const text = isEnglish ? welcomeEnglish : welcomeText;
+  let spoken = false;
+  let dismissed = false;
 
   function speakWelcome() {
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
-    window.speechSynthesis.cancel();
+    if (spoken || dismissed || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return false;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = isEnglish ? 'en-US' : 'fa-IR';
     utterance.rate = 0.92;
     utterance.pitch = 1;
     const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find((voice) => voice.lang.toLowerCase().startsWith(isEnglish ? 'en' : 'fa'));
+    const prefix = isEnglish ? 'en' : 'fa';
+    const preferred = voices.find((voice) => voice.lang.toLowerCase().startsWith(prefix));
     if (preferred) utterance.voice = preferred;
-    window.speechSynthesis.speak(utterance);
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      spoken = true;
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   if (notice && !sessionStorage.getItem('hubsourcing-welcome-shown')) {
@@ -25,14 +33,25 @@
     window.setTimeout(() => {
       notice.hidden = false;
       speakWelcome();
-    }, 900);
+      if (!spoken) {
+        const unlockAndSpeak = () => {
+          if (!speakWelcome()) return;
+          window.removeEventListener('pointerdown', unlockAndSpeak, true);
+          window.removeEventListener('keydown', unlockAndSpeak, true);
+          window.removeEventListener('touchstart', unlockAndSpeak, true);
+        };
+        window.addEventListener('pointerdown', unlockAndSpeak, true);
+        window.addEventListener('keydown', unlockAndSpeak, true);
+        window.addEventListener('touchstart', unlockAndSpeak, { capture: true, passive: true });
+      }
+    }, 500);
   }
 
   closeButton?.addEventListener('click', () => {
-    notice.hidden = true;
+    dismissed = true;
+    if (notice) notice.hidden = true;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   });
-  replayButton?.addEventListener('click', speakWelcome);
 </script>
 
 <div data-welcome-notice hidden class="fixed bottom-24 left-4 z-[150] flex max-w-[min(92vw,24rem)] items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-right text-slate-800 shadow-2xl" role="status" aria-live="polite">
@@ -40,7 +59,6 @@
   <div class="min-w-0 flex-1">
     <p class="text-sm font-bold" dir="auto">{Astro.props.isEnglish ? 'Welcome to HubSourcing' : 'به هاب سورسینگ خوش آمدید'}</p>
     <p class="mt-1 text-xs leading-5 text-slate-600" dir="auto">{Astro.props.isEnglish ? 'Connecting businesses and suppliers directly.' : 'ارتباط مستقیم کسب‌وکارها و تأمین‌کنندگان'}</p>
-    <button data-welcome-replay type="button" class="mt-2 text-xs font-semibold text-[#0b5792] underline underline-offset-2">{Astro.props.isEnglish ? 'Play welcome message again' : 'پخش دوباره پیام خوشامدگویی'}</button>
   </div>
   <button data-welcome-close type="button" class="self-start rounded p-1 text-slate-500 hover:bg-slate-100" aria-label={Astro.props.isEnglish ? 'Close welcome message' : 'بستن پیام خوشامدگویی'}>✕</button>
 </div>
