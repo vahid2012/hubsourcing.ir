@@ -9,7 +9,7 @@ async function verifyTurnstile(token, secret, ip) {
   const body = new FormData(); body.set('secret', secret); body.set('response', token); if (ip) body.set('remoteip', ip);
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
   const result = await res.json();
-  return result.success === true;
+  return result.success === true && ['hubsourcing.ir', 'www.hubsourcing.ir'].includes(result.hostname || '') && result.action === 'listing_submit';
 }
 
 export default {
