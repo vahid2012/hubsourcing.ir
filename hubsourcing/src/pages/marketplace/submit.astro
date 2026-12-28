@@ -85,7 +85,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
             با ذخیره و استفاده از اطلاعات تماس برای بررسی آگهی و پیگیری درخواست توسط هاب‌سورسینگ موافقم.
           </label>
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden"/>
-          {turnstileSiteKey ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="listing_submit"></div> : <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">ثبت آگهی تا زمان تنظیم تأیید امنیتی فعال نیست.</p>}
+          {turnstileSiteKey ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="listing_submit" data-appearance="interaction-only"></div> : <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">ثبت آگهی تا زمان تنظیم تأیید امنیتی فعال نیست.</p>}
           <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-extrabold text-white hover:bg-[#12365f]">ارسال برای بررسی</button>
           <p id="form-status" role="status" aria-live="polite" class="text-sm leading-7 text-slate-600"></p>
         </form>
