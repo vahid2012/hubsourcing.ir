@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { BUYERS, SOURCING, SITE } from '../../data/site';
+const title = 'HubSourcing | Iran B2B Sourcing & Wholesale Marketplace';
+const description = 'Find Iranian manufacturers and suppliers, submit bulk purchase requests, explore products and connect with B2B sourcing opportunities through HubSourcing.';
+---
+<Layout title={title} description={description} canonical="https://hubsourcing.ir/en/">
+ <main class="overflow-hidden bg-white text-slate-900" dir="ltr">
+  <section class="relative isolate overflow-hidden bg-[#071B36] text-white">
+   <div class="pointer-events-none absolute inset-0 opacity-[.13]" style="background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:56px 56px"></div>
+   <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:px-8 lg:py-24">
+    <div class="max-w-2xl">
+     <span class="inline-flex rounded-full border border-orange-300/30 bg-orange-300/10 px-4 py-2 text-[11px] font-extrabold tracking-[.16em] text-orange-200">IRAN SOURCING · B2B TRADE</span>
+     <h1 class="mt-7 text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">Source and supply products in Iran <span class="text-orange-400">with HubSourcing</span></h1>
+     <p class="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">Connect with Iranian manufacturers and suppliers, submit wholesale purchase requests, introduce your products and explore business opportunities across Iran.</p>
+     <form action="/en/marketplace/" method="get" role="search" aria-label="Search the marketplace" class="mt-7 flex max-w-2xl items-center gap-2 rounded-full border border-slate-200 bg-white p-2">
+      <input name="q" type="search" placeholder="Search products, materials or suppliers..." class="h-11 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-slate-900 outline-none" />
+      <button type="submit" class="h-11 rounded-full bg-blue-600 px-6 text-sm font-bold text-white">Search</button>
+     </form>
+     <div class="mt-8 flex flex-wrap gap-3"><a href="/en/marketplace/" class="rounded-xl bg-orange-500 px-6 py-4 text-sm font-extrabold text-white hover:bg-orange-600">Explore wholesale marketplace</a><a href="/en/sourcing/" class="rounded-xl border border-white/20 px-6 py-4 text-sm font-bold text-white hover:bg-white/10">Sourcing services</a></div>
+    </div>
+    <figure class="mx-auto w-full max-w-[540px] overflow-hidden rounded-[2rem] border border-white/15 bg-white/[.04] p-3 shadow-2xl"><img src="/images/iran-flag-wave.svg" alt="Iranian flag waving in the wind" class="w-full rounded-[1.5rem]" fetchpriority="high"/><figcaption class="px-3 pb-2 pt-3 text-center text-xs font-semibold tracking-[.18em] text-slate-300">IRAN · B2B SOURCING & TRADE</figcaption></figure>
+   </div>
+  </section>
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+   <div class="mb-8"><span class="text-xs font-black tracking-[.2em] text-orange-600">CHOOSE YOUR PATH</span><h2 class="mt-2 text-3xl font-black text-[#0B2345]">How can we help your business?</h2><p class="mt-3 max-w-2xl text-sm leading-7 text-slate-600">Choose the route that matches your business need. Every inquiry is reviewed before the next step.</p></div>
+   <div class="grid gap-5 md:grid-cols-3">
+    <a href="/en/buyers/" class="rounded-2xl border border-slate-200 bg-[#F5F8FC] p-6 transition hover:-translate-y-1 hover:shadow-lg"><span class="text-xs font-black tracking-widest text-blue-800">01 / BUYER</span><h3 class="mt-5 text-xl font-black text-[#102B4D]">I need to buy</h3><p class="mt-2 text-sm leading-7 text-slate-600">Submit your bulk purchase requirements and let us review potential supply options.</p><span class="mt-5 inline-block text-sm font-bold text-blue-800">View buyer requests →</span></a>
+    <a href="/en/marketplace/" class="rounded-2xl border border-orange-200 bg-orange-50 p-6 transition hover:-translate-y-1 hover:shadow-lg"><span class="text-xs font-black tracking-widest text-orange-700">02 / SUPPLIER</span><h3 class="mt-5 text-xl font-black text-[#102B4D]">I have products to supply</h3><p class="mt-2 text-sm leading-7 text-slate-600">Introduce your products and supply capacity for review and potential publication.</p><span class="mt-5 inline-block text-sm font-bold text-orange-700">List a product →</span></a>
+    <a href="/en/sourcing/" class="rounded-2xl border border-slate-200 bg-[#F5F8FC] p-6 transition hover:-translate-y-1 hover:shadow-lg"><span class="text-xs font-black tracking-widest text-blue-800">03 / SOURCING</span><h3 class="mt-5 text-xl font-black text-[#102B4D]">I need sourcing support</h3><p class="mt-2 text-sm leading-7 text-slate-600">Get help identifying manufacturers, suppliers and business partners in Iran.</p><span class="mt-5 inline-block text-sm font-bold text-blue-800">Explore sourcing →</span></a>
+   </div>
+  </section>
+  <section class="bg-[#F4F7FB] py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><span class="text-xs font-black tracking-[.2em] text-orange-600">OUR SERVICES</span><h2 class="mt-2 text-3xl font-black text-[#0B2345]">Sourcing and trade facilitation</h2><div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[{h:'Manufacturer sourcing',p:'Identify manufacturers and suppliers based on product specifications and order requirements.'},{h:'Wholesale trade',p:'Connect buyers, factories, producers and suppliers in the Iranian domestic market.'},{h:'Export and import support',p:'Coordinate commercial communication and explore cross-border trade opportunities.'},{h:'Business development',p:'Introduce Iranian products and develop relationships with potential buyers.'}].map(item=><article class="rounded-2xl border border-slate-200 bg-white p-6"><h3 class="font-extrabold text-[#102B4D]">{item.h}</h3><p class="mt-3 text-sm leading-7 text-slate-600">{item.p}</p></article>)}</div></div></section>
+  <section class="mx-auto max-w-5xl px-4 py-16 text-center"><h2 class="text-3xl font-black text-[#0B2345]">Start a business inquiry</h2><p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600">Tell us what you need to buy, what you can supply or which sourcing service you are looking for. Our team will review your request and coordinate the next step.</p><a href={SITE.whatsappUrl} class="mt-7 inline-flex rounded-xl bg-orange-500 px-7 py-4 text-sm font-extrabold text-white hover:bg-orange-600">Contact HubSourcing</a></section>
+ </main>
+</Layout>

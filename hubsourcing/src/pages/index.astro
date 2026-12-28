@@ -4,9 +4,9 @@ import Layout from '../layouts/Layout.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { BUYERS, SOURCING, SITE } from '../data/site';
 
-const title = 'HubSourcing | منبع‌یابی و تأمین کالا، تجارت B2B ایران';
+const title = 'HubSourcing | منبع‌یابی و تأمین کالا در ایران';
 const description =
-  'منبع‌یابی و تأمین عمده کالا در ایران؛ ارتباط خریداران با تولیدکنندگان و تأمین‌کنندگان، توسعه بازار و هماهنگی تجارت و صادرات با HubSourcing.';
+  'بازار B2B ایران برای منبع‌یابی کالا، خرید عمده و ارتباط با تولیدکنندگان و تأمین‌کنندگان؛ ثبت درخواست خرید، معرفی محصول و توسعه بازار با هاب‌سورسینگ.';
 
 const services = [
   {
@@ -175,11 +175,11 @@ const homeJsonLd = {
             IRAN SOURCING · B2B TRADE
           </div>
           <h1 id="home-title" class="mt-7 max-w-2xl text-4xl font-black leading-[1.55] tracking-tight sm:text-5xl lg:text-[3.65rem]">
-            منبع یابی کالا و محصولات{' '}
-            <span class="text-orange-400">با هاب سورسینگ</span>
+            منبع‌یابی و تأمین کالا در ایران{' '}
+            <span class="text-orange-400">در بازار B2B هاب‌سورسینگ</span>
           </h1>
           <p class="mt-6 max-w-xl text-base leading-9 text-slate-300 sm:text-lg">
-            HubSourcing ارتباط میان خریداران، تولیدکنندگان و تأمین‌کنندگان را برای خرید عمده، شناسایی منابع تأمین و توسعه بازار تسهیل می‌کند.
+            برای خرید عمده، یافتن تولیدکننده و تأمین‌کننده، معرفی محصولات ایرانی و توسعه بازار، درخواست خود را ثبت کنید و مسیر همکاری تجاری را آغاز کنید.
           </p>
 
           <form action="/marketplace/" method="get" role="search" aria-label="جست‌وجو در بازار ایران" class="mt-7 flex w-full max-w-2xl items-center gap-2 rounded-full border border-slate-200 bg-white p-2 shadow-[0_8px_30px_rgba(0,0,0,0.22)] transition focus-within:border-blue-300 focus-within:shadow-[0_8px_34px_rgba(66,133,244,0.24)]">
@@ -187,7 +187,7 @@ const homeJsonLd = {
             <span class="flex h-11 w-11 shrink-0 items-center justify-center text-slate-400" aria-hidden="true">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
             </span>
-            <input id="home-market-search" name="q" type="search" placeholder="جست‌وجوی کالا یا محصول..." class="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0" />
+            <input id="home-market-search" name="q" type="search" placeholder="نام کالا، محصول یا تأمین‌کننده را جست‌وجو کنید..." class="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0" />
             <button type="submit" aria-label="جست‌وجو در بازار" title="جست‌وجو" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4285F4] text-white shadow-sm transition hover:bg-[#3367D6] focus:outline-none focus:ring-4 focus:ring-blue-200">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
             </button>
@@ -195,10 +195,10 @@ const homeJsonLd = {
 
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای ثبت درخواست خرید یا منبع‌یابی کالا با HubSourcing تماس می‌گیرم.')}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-orange-500 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-600">
-              ثبت درخواست تجاری <span aria-hidden="true">←</span>
+              ثبت درخواست خرید یا تأمین <span aria-hidden="true">←</span>
             </a>
             <a href="/iran-market/" class="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] px-7 py-4 text-sm font-bold text-white transition hover:border-white/40 hover:bg-white/10">
-              بررسی بازار و محصولات ایران
+              مشاهده بازار خرید و فروش عمده
             </a>
           </div>
 
@@ -300,6 +300,83 @@ const homeJsonLd = {
           <div>
             <p class="font-bold text-slate-900">بررسی درخواست‌ها</p>
             <p class="mt-1 text-xs text-slate-500">ارزیابی امکان همکاری پیش از معرفی</p>
+          </div>
+        </div>
+        <figure class="relative mx-auto w-full max-w-[540px] overflow-hidden rounded-[2rem] border border-white/15 bg-white/[0.04] p-3 shadow-2xl shadow-black/25">
+          <img src="/images/iran-flag-wave.svg" alt="Iranian flag waving in the wind" class="w-full rounded-[1.5rem]" loading="eager" fetchpriority="high" />
+          <figcaption class="px-3 pb-2 pt-3 text-center text-xs font-semibold tracking-[.18em] text-slate-300">IRAN · B2B SOURCING & TRADE</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- START HERE: BUYER / SUPPLIER PATHWAYS -->
+    <section aria-labelledby="start-here-title" class="relative z-10 -mt-1 bg-white pb-10 pt-12 sm:pb-14 sm:pt-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="text-[11px] font-black tracking-[.2em] text-orange-600">YOUR NEXT BUSINESS MOVE</span>
+            <h2 id="start-here-title" class="mt-2 text-2xl font-black text-[#0B2345] sm:text-3xl">از کجا شروع کنیم؟</h2>
+            <p class="mt-2 text-sm leading-7 text-slate-500">مسیر مناسب خود را انتخاب کنید؛ درخواست شما بررسی و برای ادامه همکاری هماهنگ می‌شود.</p>
+          </div>
+          <a href="/marketplace/" class="text-sm font-extrabold text-blue-800 transition hover:text-orange-600">ورود به بازار B2B ←</a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <a href="/buyers/" class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F5F8FC] p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl">
+            <span class="absolute -left-7 -top-8 h-28 w-28 rounded-full bg-blue-100/80 transition group-hover:scale-125"></span>
+            <div class="relative flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#102B4D] text-2xl text-white">⌕</span>
+              <span class="text-xs font-black tracking-widest text-blue-800">01 / BUYER</span>
+            </div>
+            <h3 class="relative mt-6 text-xl font-black text-[#102B4D]">به دنبال خرید هستم</h3>
+            <p class="relative mt-2 text-sm leading-7 text-slate-600">نیاز خرید عمده خود را ثبت کنید و برای شناسایی منبع تأمین مناسب اقدام کنید.</p>
+            <span class="relative mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-blue-800 transition group-hover:gap-4">ثبت درخواست خرید <span>←</span></span>
+          </a>
+          <a href="/marketplace/submit/" class="group relative overflow-hidden rounded-2xl border border-orange-200 bg-orange-50/70 p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-400 hover:shadow-xl">
+            <span class="absolute -left-7 -top-8 h-28 w-28 rounded-full bg-orange-100 transition group-hover:scale-125"></span>
+            <div class="relative flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500 text-2xl text-white">＋</span>
+              <span class="text-xs font-black tracking-widest text-orange-700">02 / SELLER</span>
+            </div>
+            <h3 class="relative mt-6 text-xl font-black text-[#102B4D]">محصولی برای عرضه دارم</h3>
+            <p class="relative mt-2 text-sm leading-7 text-slate-600">کالا و ظرفیت عرضه خود را معرفی کنید تا پس از بررسی در بازار ثبت شود.</p>
+            <span class="relative mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-orange-700 transition group-hover:gap-4">معرفی محصول <span>←</span></span>
+          </a>
+          <a href="/sourcing/" class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F5F8FC] p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl">
+            <span class="absolute -left-7 -top-8 h-28 w-28 rounded-full bg-sky-100 transition group-hover:scale-125"></span>
+            <div class="relative flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#102B4D] text-2xl text-white">⇄</span>
+              <span class="text-xs font-black tracking-widest text-blue-800">03 / SOURCING</span>
+            </div>
+            <h3 class="relative mt-6 text-xl font-black text-[#102B4D]">به خدمات منبع‌یابی نیاز دارم</h3>
+            <p class="relative mt-2 text-sm leading-7 text-slate-600">برای یافتن تولیدکننده، تأمین‌کننده یا مسیر همکاری تجاری راهنمایی بگیرید.</p>
+            <span class="relative mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-blue-800 transition group-hover:gap-4">مشاهده خدمات <span>←</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET CATEGORIES QUICK LINKS -->
+    <section aria-label="دسته‌بندی‌های بازار" class="border-y border-slate-100 bg-[#F7F9FC] py-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-center">
+          <div class="shrink-0 lg:w-48">
+            <p class="text-xs font-black tracking-widest text-orange-600">EXPLORE THE MARKET</p>
+            <p class="mt-1 font-extrabold text-[#102B4D]">جست‌وجو بر اساس گروه کالا</p>
+          </div>
+          <div class="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            {[
+              ['مواد پلیمری', '/iran-market/products/polymer-granules/', '◈'],
+              ['محصولات غذایی', '/iran-market/products/dried-apples/', '✳'],
+              ['مواد اولیه', '/iran-market/products/sheep-wool/', '▤'],
+              ['کشاورزی', '/iran-market/products/pc-peat/', '❋'],
+              ['بستر کشت', '/iran-market/products/cocopeat/', '⌁'],
+              ['تأمین سازمانی', '/iran-market/', '▦'],
+            ].map(([label, href, symbol]) => (
+              <a href={href} class="group flex min-h-14 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-orange-300 hover:text-orange-700 hover:shadow-md">
+                <span class="text-lg text-orange-500 transition group-hover:scale-110">{symbol}</span>
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

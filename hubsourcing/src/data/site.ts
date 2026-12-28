@@ -383,4 +383,12 @@ export const WEBSITE_JSONLD = {
   publisher: {
     '@id': `${SITE.url}/#organization`,
   },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE.url}/marketplace/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };

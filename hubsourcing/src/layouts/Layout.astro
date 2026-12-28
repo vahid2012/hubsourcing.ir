@@ -17,16 +17,17 @@ interface Props {
 }
 
 const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website', noIndex = false } = Astro.props;
+const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
 
 // Accept both absolute canonical URLs and site-relative paths.
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, `${SITE.url.replace(/\/$/, '')}/`).toString();
 const socialImageUrl = ogImage ? new URL(ogImage, SITE.url).toString() : undefined;
 
-const allJsonld = [ORG_JSONLD, WEBSITE_JSONLD, ...(jsonld ? [jsonld] : [])];
+const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: isEnglish ? 'en' : 'fa-IR' }, ...(jsonld ? [jsonld] : [])];
 ---
 
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang={isEnglish ? 'en' : 'fa'} dir={isEnglish ? 'ltr' : 'rtl'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -42,7 +43,7 @@ const allJsonld = [ORG_JSONLD, WEBSITE_JSONLD, ...(jsonld ? [jsonld] : [])];
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:locale" content={isEnglish ? 'en_US' : 'fa_IR'} />
     <meta property="og:site_name" content="HubSourcing" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -64,7 +65,7 @@ const allJsonld = [ORG_JSONLD, WEBSITE_JSONLD, ...(jsonld ? [jsonld] : [])];
     ))}
   </head>
   <body class="min-h-screen bg-background font-vazir text-foreground antialiased">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-[#0b2345] focus:shadow-xl">رفتن به محتوای اصلی</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-[#0b2345] focus:shadow-xl">{isEnglish ? 'Skip to main content' : 'رفتن به محتوای اصلی'}</a>
     <Header />
     <div id="main-content">
       <slot />
