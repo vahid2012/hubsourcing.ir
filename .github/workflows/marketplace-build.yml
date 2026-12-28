@@ -28,7 +28,9 @@ jobs:
           cache-dependency-path: hubsourcing/package-lock.json
       - run: npm ci
       - name: Upgrade Astro toolchain and schema validator
-        run: npm install 'astro@^5' '@astrojs/react@^4' '@astrojs/sitemap@^3' '@astrojs/tailwind@^6' 'zod@^3.25.76'
+        run: |
+          npm install 'astro@^7.5.3' '@astrojs/react@latest' '@astrojs/sitemap@latest' 'zod@^4.6.7' 'autoprefixer@^10.4.21'
+          npm uninstall @astrojs/tailwind
       - name: Apply non-forced compatible security updates
         # npm audit exits non-zero when remaining fixes require breaking major upgrades.
         # Keep the build check running; remaining advisories are reported separately below.
