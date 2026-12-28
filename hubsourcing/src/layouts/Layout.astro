@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContactBar from '../components/FloatingContactBar.astro';
+import WelcomeVoice from '../components/WelcomeVoice.astro';
 import { ORG_JSONLD, WEBSITE_JSONLD, SITE } from '../data/site';
 import '../styles/globals.css';
 
@@ -72,5 +73,6 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: isEnglish ? 'en'
     </div>
     <Footer />
     <FloatingContactBar />
+    <WelcomeVoice isEnglish={isEnglish} />
   </body>
 </html>
