@@ -25,14 +25,14 @@ Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also app
 - `ADMIN_TOKEN` has been generated randomly and stored as a Worker secret; its value is intentionally not committed or echoed.
 - `ADMIN_WHATSAPP_NUMBER` and `ALLOWED_ORIGIN` are configured as Worker variables.
 - The Worker is not attached to a production route. The workers.dev subdomain is disabled. Public forms therefore are not live yet.
-- Turnstile widget keys are not configured yet. The Worker now fails closed (503) if `TURNSTILE_SECRET` is absent and rejects missing/invalid tokens. Both forms render Turnstile when `PUBLIC_TURNSTILE_SITE_KEY` is provided at build time.
+- Turnstile widget `HubSourcing marketplace listing forms` has been created for `hubsourcing.ir` and `www.hubsourcing.ir` in Managed mode. Its public sitekey is embedded in both forms and its secret is stored as the Worker secret `TURNSTILE_SECRET`. The Worker verifies token success, hostname and action (`listing_submit`) and fails closed if the secret or valid token is missing.
 - Per-IP rate limiting is implemented in D1: five submissions per minute, using a SHA-256 hash of the client IP (raw IP is not stored). Migration 0004 has been applied to the connected D1 database. Cloudflare edge-level WAF/rate limiting is still recommended as a second layer.
 - `worker.js` is the deployable JavaScript entry point; `worker.ts` remains the typed source. `wrangler.toml` points to `worker.js`.
 
 1. D1 database `hubsourcing-marketplace` has been created in Cloudflare (WEUR) and `schema.sql` has been applied.
 2. The D1 database ID is now recorded in `wrangler.toml`. Apply migrations `0002_add_whatsapp_phone.sql`, `0003_add_supplier_type_country_city.sql` and `0004_submission_rate_limits.sql` to existing D1 databases before deploying the updated Worker.
 3. For a fresh environment, set `ADMIN_TOKEN` as a Worker secret using a strong random value. The current Cloudflare account already has this secret configured. Set `ADMIN_WHATSAPP_NUMBER` as a Worker variable in international format (digits only).
-4. Create a Turnstile widget for `hubsourcing.ir`, set `PUBLIC_TURNSTILE_SITE_KEY` in the static-site build environment, and store its secret as Worker secret `TURNSTILE_SECRET`. Until both keys are configured, submissions are intentionally blocked.
+4. Turnstile is configured for `hubsourcing.ir` and `www.hubsourcing.ir`: the public sitekey is embedded in both forms and the secret is stored as Worker secret `TURNSTILE_SECRET`. If domains change, update the widget hostnames and the Worker's hostname allowlist.
 5. The latest Worker code has been uploaded. D1-backed throttling is active in the Worker code, but no production route is attached. Do not bind `hubsourcing.ir/api/*` until Turnstile keys are configured and tests pass.
 6. Test submission, private-field isolation, admin approval, public listing visibility, CORS and rate limiting before advertising the form.
 
