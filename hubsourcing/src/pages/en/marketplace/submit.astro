@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 const title = 'Submit a Wholesale Listing | HubSourcing';
 const description = 'Submit a free buy request or sell offer in Iran without creating an account.';
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <Layout title={title} description={description} canonical="https://hubsourcing.ir/en/marketplace/submit/">
   <main class="min-h-screen bg-slate-50 px-4 py-12 text-slate-900" lang="en"><div class="mx-auto max-w-3xl">
@@ -35,6 +36,7 @@ const description = 'Submit a free buy request or sell offer in Iran without cre
         </div>
         <label class="flex items-start gap-3 text-sm leading-7 text-slate-600"><input name="consent" type="checkbox" required class="mt-2"/>I agree that HubSourcing may use my contact details to review and follow up on this listing.</label>
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden"/>
+        {turnstileSiteKey ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="listing_submit"></div> : <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Listing submissions are disabled until security verification is configured.</p>}
         <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-extrabold text-white">Submit for review</button>
         <p id="form-status" role="status" aria-live="polite" class="text-sm leading-7 text-slate-600"></p>
       </form>
@@ -57,7 +59,11 @@ const description = 'Submit a free buy request or sell offer in Iran without cre
       if (!form.reportValidity()) return;
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       button.disabled = true; button.textContent = 'Submitting...'; status!.textContent = '';
-      const payload = Object.fromEntries(new FormData(form).entries()); delete payload.consent;
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload.turnstileToken = formData.get('cf-turnstile-response') || '';
+      delete payload.consent;
+      if (!payload.turnstileToken) { status!.textContent = 'Please complete the security check first.'; button.disabled = false; button.textContent = 'Submit for review'; return; }
       try {
         const response = await fetch('/api/listings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Submission failed.');
@@ -71,4 +77,5 @@ const description = 'Submit a free buy request or sell offer in Iran without cre
       finally { button.disabled = false; button.textContent = 'Submit for review'; }
     });
   </script>
+  {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </Layout>
