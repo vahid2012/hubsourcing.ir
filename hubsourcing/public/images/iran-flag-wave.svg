@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">Waving Iranian flag</title><desc id="desc">The green, white and red flag of Iran flowing in the wind.</desc>
+<defs>
+ <linearGradient id="cloth" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#071b36" stop-opacity=".25"/></linearGradient>
+ <filter id="wave" x="-10%" y="-15%" width="125%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".008 .018" numOctaves="2" seed="7" result="noise"><animate attributeName="baseFrequency" values=".006 .014;.012 .025;.006 .014" dur="5s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="12;32;12" dur="5s" repeatCount="indefinite"/></feDisplacementMap></filter>
+ <clipPath id="flagClip"><path d="M120 72 Q260 100 390 74 T650 90 T850 68 L850 470 Q690 445 540 478 T270 450 T120 470Z"/></clipPath>
+</defs>
+<path d="M105 45V510" stroke="#cbd5e1" stroke-width="15" stroke-linecap="round"/><path d="M105 45V510" stroke="#64748b" stroke-width="4" stroke-linecap="round"/><circle cx="105" cy="36" r="17" fill="#e2e8f0" stroke="#94a3b8" stroke-width="5"/>
+<g filter="url(#wave)">
+ <g clip-path="url(#flagClip)">
+  <path d="M105 55H880V195H105Z" fill="#239f40"/>
+  <path d="M105 195H880V335H105Z" fill="#fff"/>
+  <path d="M105 335H880V490H105Z" fill="#da251d"/>
+  <path d="M105 55H880V490H105Z" fill="url(#cloth)"/>
+  <g fill="none" stroke="#fff" stroke-width="5" opacity=".85"><path d="M110 183h770" stroke-dasharray="8 6"/><path d="M110 347h770" stroke-dasharray="8 6"/></g>
+  <g transform="translate(490 270)" fill="#da251d"><path d="M0 -47c-13 19-20 31-20 50 0 20 9 36 20 45 11-9 20-25 20-45 0-19-7-31-20-50Zm-5 18v65h10v-65z"/><path d="M-31 -34c-22 17-31 39-29 64 2 19 13 35 29 45-9-14-13-29-12-46 1-22 7-43 12-63Zm62 0c22 17 31 39 29 64-2 19-13 35-29 45 9-14 13-29 12-46-1-22-7-43-12-63Z"/><path d="M-8 -58h16v9H-8z"/></g>
+ </g>
+</g>
+<path d="M120 72 Q260 100 390 74 T650 90 T850 68 L850 470 Q690 445 540 478 T270 450 T120 470Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+</svg>
