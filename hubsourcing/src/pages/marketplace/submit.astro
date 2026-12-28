@@ -24,6 +24,11 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
               </select>
             </label>
           </div>
+          <div id="supplier-type-wrap">
+            <label class="block text-sm font-bold">وضعیت متقاضی فروش
+              <select name="supplier_type" id="supplier_type" required class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3"><option value="">انتخاب کنید</option><option value="manufacturer">تولیدکننده مستقیم</option><option value="supplier">تأمین‌کننده / بازرگان</option></select>
+            </label><p class="mt-1 text-xs text-slate-500">برای آگهی فروش مشخص کنید خودتان تولیدکننده هستید یا تأمین‌کننده.</p>
+          </div>
           <label class="block text-sm font-bold">عنوان آگهی
             <input name="title" required maxlength="140" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="مثلاً فروش عمده پسته اکبری درجه یک"/>
           </label>
@@ -37,9 +42,8 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
             <label class="block text-sm font-bold">واحد
               <input name="unit" maxlength="40" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="تن، کیلوگرم، عدد..."/>
             </label>
-            <label class="block text-sm font-bold">استان / شهر
-              <input name="location" maxlength="120" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="مثلاً آذربایجان غربی، ارومیه"/>
-            </label>
+            <label class="block text-sm font-bold">کشور<input name="country" required maxlength="80" value="ایران" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="مثلاً ایران"/></label>
+            <label class="block text-sm font-bold">شهر<input name="city" required maxlength="100" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="مثلاً ارومیه"/></label>
             <label class="block text-sm font-bold">قیمت یا شرایط قیمت‌گذاری
               <input name="price_terms" maxlength="160" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="توافقی، هر کیلو ... تومان"/>
             </label>
@@ -80,6 +84,11 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
     const form = document.querySelector<HTMLFormElement>('#listing-form');
     const status = document.querySelector<HTMLElement>('#form-status');
     const type = document.querySelector<HTMLSelectElement>('#listing_type');
+    const supplierWrap = document.querySelector<HTMLElement>('#supplier-type-wrap');
+    const supplierType = document.querySelector<HTMLSelectElement>('#supplier_type');
+    const syncSupplierType = () => { const isSell = type.value === 'sell'; supplierWrap!.hidden = !isSell; supplierType!.disabled = !isSell; supplierType!.required = isSell; if (!isSell) supplierType!.value = ''; };
+    type.addEventListener('change', syncSupplierType);
+    syncSupplierType();
     const params = new URLSearchParams(window.location.search);
     if (params.get('type') === 'buy' || params.get('type') === 'sell') type.value = params.get('type')!;
     form?.addEventListener('submit', async (event) => {
@@ -96,6 +105,7 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'ارسال درخواست انجام نشد.');
         form.reset();
+        syncSupplierType();
         status!.textContent = 'درخواست شما با موفقیت ثبت شد و در انتظار بررسی کارشناسان است. کد پیگیری: ' + result.id;
         if (result.adminWhatsAppUrl) {
           const link = document.createElement('a');
