@@ -322,16 +322,49 @@ const homeJsonLd = {
             برای خرید عمده، یافتن تولیدکننده و تأمین‌کننده، معرفی محصولات ایرانی و توسعه بازار، درخواست خود را ثبت کنید و مسیر همکاری تجاری را آغاز کنید.
           </p>
 
-          <form action="/marketplace/" method="get" role="search" aria-label="جست‌وجو در بازار ایران" class="mt-7 flex w-full max-w-2xl items-center gap-2 rounded-full border border-slate-200 bg-white p-2 shadow-[0_8px_30px_rgba(0,0,0,0.22)] transition focus-within:border-blue-300 focus-within:shadow-[0_8px_34px_rgba(66,133,244,0.24)]">
+          <form action="/marketplace/" method="get" role="search" aria-label="جست‌وجو در بازار ایران" class="home-search mt-7 flex w-full max-w-2xl items-center gap-1.5 rounded-full border border-white/70 bg-white/95 p-2 shadow-[0_12px_36px_rgba(0,0,0,.25)] backdrop-blur-xl transition-all duration-300">
             <label for="home-market-search" class="sr-only">جست‌وجوی کالا یا محصول</label>
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center text-slate-400" aria-hidden="true">
+            <span class="home-search__leading flex h-11 w-10 shrink-0 items-center justify-center text-blue-600" aria-hidden="true">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
             </span>
             <input id="home-market-search" name="q" type="search" placeholder="نام کالا، محصول یا تأمین‌کننده را جست‌وجو کنید..." class="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0" />
-            <button type="submit" aria-label="جست‌وجو در بازار" title="جست‌وجو" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4285F4] text-white shadow-sm transition hover:bg-[#3367D6] focus:outline-none focus:ring-4 focus:ring-blue-200">
+            <label for="home-market-category" class="sr-only">فیلتر گروه کالا</label>
+            <span class="home-search__filter-wrap relative shrink-0">
+              <select id="home-market-category" name="category" aria-label="فیلتر گروه کالا" class="home-search__filter h-10 max-w-[7.6rem] cursor-pointer rounded-full border border-slate-200 bg-slate-50 px-2 text-[11px] font-extrabold text-slate-700 outline-none transition focus:border-blue-400 sm:max-w-[9rem] sm:px-3 sm:text-xs">
+                <option value="">همه گروه‌ها</option>
+              </select>
+            </span>
+            <button type="submit" aria-label="جست‌وجو در بازار" title="جست‌وجو" class="home-search__submit flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-[0_5px_14px_rgba(59,130,246,.35)] transition duration-300 hover:scale-105 hover:shadow-[0_7px_20px_rgba(59,130,246,.48)] focus:outline-none focus:ring-4 focus:ring-blue-200">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
             </button>
           </form>
+          <style>
+            .home-search{position:relative;isolation:isolate;border-color:rgba(191,219,254,.85);animation:home-search-enter .75s both;box-shadow:0 12px 36px rgba(0,0,0,.24),0 0 0 1px rgba(147,197,253,.18)}
+            .home-search::before{position:absolute;z-index:-1;inset:-3px;border-radius:999px;background:linear-gradient(110deg,#38bdf8,#818cf8,#fb923c,#38bdf8);background-size:250% 100%;content:"";opacity:0;filter:blur(9px);transition:opacity .35s ease;animation:home-search-glow 7s linear infinite}
+            .home-search:focus-within{transform:translateY(-2px);border-color:#93c5fd;box-shadow:0 16px 42px rgba(0,0,0,.28),0 0 0 4px rgba(96,165,250,.17)}
+            .home-search:focus-within::before{opacity:.8}
+            .home-search__leading{transition:transform .3s ease,color .3s ease}
+            .home-search:focus-within .home-search__leading{transform:scale(1.12);color:#f97316}
+            .home-search__filter{max-width:100%;text-overflow:ellipsis}
+            .home-search__filter:focus{box-shadow:0 0 0 3px rgba(59,130,246,.13)}
+            .home-search__submit:active{transform:scale(.94)}
+            @keyframes home-search-glow{to{background-position:250% 50%}}
+            @keyframes home-search-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+            @media(max-width:380px){.home-search{gap:.15rem;padding:.35rem}.home-search__leading{width:1.8rem}.home-search__filter{max-width:6.2rem;font-size:10px}}
+            @media(prefers-reduced-motion:reduce){.home-search,.home-search::before{animation:none!important}.home-search,.home-search__leading,.home-search__submit{transition:none!important}}
+          </style>
+          <script>
+            const homeCategorySelect=document.querySelector<HTMLSelectElement>('#home-market-category');
+            if(homeCategorySelect){
+              fetch('/api/listings',{headers:{Accept:'application/json'}})
+                .then(response=>{if(!response.ok)throw new Error('Categories unavailable');return response.json()})
+                .then(data=>{
+                  const categories=[...new Set((Array.isArray(data.listings)?data.listings:[]).map((item:{category?:string})=>(item.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'));
+                  categories.forEach(category=>homeCategorySelect.add(new Option(category,category)));
+                })
+                .catch(()=>{});
+            }
+          </script>
 
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             
@@ -450,33 +483,6 @@ const homeJsonLd = {
             <p class="relative mt-2 text-sm leading-7 text-slate-600">برای یافتن تولیدکننده، تأمین‌کننده یا مسیر همکاری تجاری راهنمایی بگیرید.</p>
             <span class="relative mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-blue-800 transition group-hover:gap-4">مشاهده خدمات <span>←</span></span>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARKET CATEGORIES QUICK LINKS -->
-    <section aria-label="دسته‌بندی‌های بازار" class="border-y border-slate-100 bg-[#F7F9FC] py-8">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-5 lg:flex-row lg:items-center">
-          <div class="shrink-0 lg:w-48">
-            <p class="text-xs font-black tracking-widest text-orange-600">EXPLORE THE MARKET</p>
-            <p class="mt-1 font-extrabold text-[#102B4D]">جست‌وجو بر اساس گروه کالا</p>
-          </div>
-          <div class="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-            {[
-              ['مواد پلیمری', '/iran-market/products/polymer-granules/', '◈'],
-              ['محصولات غذایی', '/iran-market/products/dried-apples/', '✳'],
-              ['مواد اولیه', '/iran-market/products/sheep-wool/', '▤'],
-              ['کشاورزی', '/iran-market/products/pc-peat/', '❋'],
-              ['بستر کشت', '/iran-market/products/cocopeat/', '⌁'],
-              ['تأمین سازمانی', '/iran-market/', '▦'],
-            ].map(([label, href, symbol]) => (
-              <a href={href} class="group flex min-h-14 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-xs font-extrabold text-slate-700 shadow-sm transition hover:border-orange-300 hover:text-orange-700 hover:shadow-md">
-                <span class="text-lg text-orange-500 transition group-hover:scale-110">{symbol}</span>
-                {label}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </section>
