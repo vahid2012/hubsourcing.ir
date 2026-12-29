@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS customs_brokers (
+ id TEXT PRIMARY KEY,
+ provider_type TEXT NOT NULL,
+ name TEXT NOT NULL,
+ company TEXT,
+ country TEXT NOT NULL,
+ country_code TEXT,
+ city TEXT NOT NULL,
+ experience_years TEXT,
+ license_type TEXT NOT NULL,
+ license_number TEXT NOT NULL,
+ license_issuer TEXT NOT NULL,
+ license_country TEXT NOT NULL,
+ license_expiry TEXT,
+ services TEXT NOT NULL,
+ customs_ports TEXT,
+ commodity_groups TEXT,
+ languages TEXT NOT NULL,
+ profile_description TEXT NOT NULL,
+ contact_name TEXT NOT NULL,
+ phone TEXT NOT NULL,
+ whatsapp_phone TEXT NOT NULL,
+ email TEXT,
+ status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected','archived')),
+ reviewer_note TEXT,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ reviewed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_customs_brokers_review ON customs_brokers(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_customs_brokers_location ON customs_brokers(country, city, status);
