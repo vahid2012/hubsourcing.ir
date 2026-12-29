@@ -72,7 +72,11 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         ];
         for (const [label, value] of rows) details.append(el('p', '', label + ': ' + value));
         const note = document.createElement('textarea'); note.className = 'mt-4 w-full rounded-xl border border-slate-300 p-3'; note.rows = 2; note.placeholder = 'یادداشت داخلی مدیر (اختیاری)';
-        const actions = el('div', 'mt-4 flex flex-wrap gap-2 no-print'); const printButton = el('button', 'rounded-lg border px-4 py-2 text-sm font-bold', 'چاپ / ذخیره PDF'); printButton.addEventListener('click', () => { document.querySelectorAll('.admin-print-card').forEach(node => node.classList.toggle('print-hide', node !== card)); window.print(); document.querySelectorAll('.admin-print-card').forEach(node => node.classList.remove('print-hide')); }); actions.append(printButton);
+        const actions = el('div', 'mt-4 flex flex-wrap gap-2 no-print');
+        const printOne = (asPdf) => { document.querySelectorAll('.admin-print-card').forEach(node => node.classList.toggle('print-hide', node !== card)); const oldTitle=document.title; if(asPdf) document.title='پرونده آگهی '+item.id; window.print(); document.title=oldTitle; document.querySelectorAll('.admin-print-card').forEach(node => node.classList.remove('print-hide')); };
+        const printButton=el('button','rounded-lg border px-4 py-2 text-sm font-bold','چاپ'); printButton.addEventListener('click',()=>printOne(false));
+        const pdfButton=el('button','rounded-lg border border-blue-300 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-800','ذخیره PDF'); pdfButton.addEventListener('click',()=>printOne(true));
+        const deleteButton=el('button','rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm font-bold text-red-700','حذف دائمی'); deleteButton.addEventListener('click',async()=>{if(!confirm('این آگهی برای همیشه حذف شود؟ این عملیات قابل بازگشت نیست.'))return;deleteButton.disabled=true;try{await api('/api/admin/listings/'+item.id,{method:'DELETE'});await load();}catch(error){$('#dashboard-error').textContent=error.message;deleteButton.disabled=false;}}); actions.append(printButton,pdfButton,deleteButton);
         const editSection = el('section', 'mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4');
         editSection.append(el('p', 'mb-2 text-sm font-black text-blue-900', 'ویرایش آگهی'));
         const editTitle = document.createElement('input'); editTitle.value = item.title || ''; editTitle.className = 'w-full rounded-xl border border-slate-300 bg-white p-3'; editTitle.placeholder = 'عنوان آگهی';
