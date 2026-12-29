@@ -1,0 +1,88 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { SITE } from '../../../data/site';
+import { INTERNATIONAL_MARKETS } from '../../../data/international-markets';
+
+export function getStaticPaths() {
+  return INTERNATIONAL_MARKETS.map((market) => ({
+    params: { country: market.slug },
+    props: { market },
+  }));
+}
+
+const { market } = Astro.props;
+const title = `Iran B2B Sourcing for ${market.name} | HubSourcing`;
+const description = `Explore a practical framework for sourcing products from Iran to ${market.name}: buyer qualification, product fit, import checks and trade inquiry preparation.`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'en',
+  about: { '@type': 'Country', name: market.name },
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+---
+<Layout title={title} description={description} jsonld={jsonld}>
+ <main dir="ltr" class="min-h-screen bg-white text-slate-900">
+  <section class="bg-[#071B36] px-4 py-16 text-white sm:px-6 lg:py-20">
+   <div class="mx-auto max-w-6xl">
+    <nav aria-label="Breadcrumb" class="text-sm text-slate-300"><a href="/en/" class="hover:text-white">Home</a><span class="px-2">/</span><a href="/en/markets/" class="hover:text-white">Target markets</a><span class="px-2">/</span><span class="text-white">{market.name}</span></nav>
+    <p class="mt-8 text-xs font-black tracking-[.2em] text-orange-300">INTERNATIONAL B2B SOURCING · IRAN</p>
+    <h1 class="mt-4 max-w-4xl text-3xl font-black leading-tight sm:text-5xl">Sourcing from Iran for buyers in {market.name}</h1>
+    <p class="mt-5 max-w-3xl text-base leading-8 text-slate-300">A market-entry and supplier-inquiry framework for businesses evaluating Iranian products. Product eligibility, buyer demand, pricing and delivery are confirmed case by case.</p>
+    <div class="mt-7 flex flex-wrap gap-3">
+     <a href="/en/marketplace/submit/" class="rounded-xl bg-orange-500 px-6 py-4 text-sm font-extrabold text-white hover:bg-orange-600">Submit a sourcing inquiry</a>
+     <a href="/en/marketplace/" class="rounded-xl border border-white/25 px-6 py-4 text-sm font-bold text-white hover:bg-white/10">Explore the marketplace</a>
+    </div>
+   </div>
+  </section>
+  <section class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.4fr_.6fr] lg:py-16">
+   <div>
+    <p class="text-xs font-black tracking-[.18em] text-orange-600">MARKET OVERVIEW</p>
+    <h2 class="mt-2 text-2xl font-black text-[#102B4D]">How to qualify a buyer in {market.name}</h2>
+    <p class="mt-4 leading-8 text-slate-700">{market.buyerContext}</p>
+    <h2 class="mt-10 text-2xl font-black text-[#102B4D]">Product groups to evaluate</h2>
+    <p class="mt-3 leading-7 text-slate-600">These are screening categories, not verified demand forecasts or confirmed available offers. Validate the grade, buyer requirement and import eligibility before quoting.</p>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+     {market.productFit.map((item) => <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold leading-6 text-slate-800"><span class="mr-2 text-orange-600">•</span>{item}</li>)}
+    </ul>
+    <h2 class="mt-10 text-2xl font-black text-[#102B4D]">Recommended market-entry workflow</h2>
+    <ol class="mt-4 space-y-3">
+     {market.entryPlan.map((item, index) => <li class="flex gap-4 rounded-xl border border-slate-200 p-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#102B4D] text-sm font-black text-white">{index + 1}</span><span class="pt-1 text-sm leading-7 text-slate-700">{item}</span></li>)}
+    </ol>
+    <h2 class="mt-10 text-2xl font-black text-[#102B4D]">Checks required before a firm quotation</h2>
+    <ul class="mt-4 space-y-3">
+     {market.verification.map((item) => <li class="flex gap-3 text-sm leading-7 text-slate-700"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-orange-500"></span><span>{item}</span></li>)}
+    </ul>
+    <div class="mt-10 rounded-2xl border border-amber-300 bg-amber-50 p-5">
+     <h2 class="font-black text-amber-950">Important trade-compliance note</h2>
+     <p class="mt-2 text-sm leading-7 text-amber-950">{market.caution}</p>
+     <p class="mt-3 text-xs leading-6 text-amber-900">This page is general commercial information, not legal, customs, tax or sanctions advice. Rules change and must be checked for the exact product, parties, destination and transaction date.</p>
+    </div>
+   </div>
+   <aside class="space-y-5">
+    <div class="rounded-2xl border border-slate-200 bg-[#F5F8FC] p-6">
+     <h2 class="text-lg font-black text-[#102B4D]">Market profile</h2>
+     <dl class="mt-4 space-y-4 text-sm">
+      <div><dt class="font-bold text-slate-500">Market</dt><dd class="mt-1 font-semibold text-slate-900">{market.name}</dd></div>
+      <div><dt class="font-bold text-slate-500">Region</dt><dd class="mt-1 text-slate-800">{market.region}</dd></div>
+      <div><dt class="font-bold text-slate-500">Working languages to consider</dt><dd class="mt-1 leading-6 text-slate-800">{market.languages}</dd></div>
+     </dl>
+    </div>
+    <div class="rounded-2xl bg-[#071B36] p-6 text-white">
+     <h2 class="text-lg font-black">Prepare a buyer-ready inquiry</h2>
+     <p class="mt-3 text-sm leading-7 text-slate-300">Include product name and grade, specification or standard, quantity, packaging, destination city, target delivery date and your company details.</p>
+     <a href="/en/marketplace/submit/" class="mt-5 inline-flex rounded-xl bg-orange-500 px-5 py-3 text-sm font-extrabold text-white">Start an inquiry</a>
+     <a href={SITE.whatsappUrl} class="mt-3 block text-sm font-bold text-emerald-300">Contact HubSourcing via WhatsApp</a>
+    </div>
+    <div class="rounded-2xl border border-slate-200 p-6">
+     <h2 class="font-black text-[#102B4D]">Related resources</h2>
+     <a class="mt-3 block text-sm font-semibold text-blue-700 hover:underline" href="/en/marketplace/">Iran wholesale B2B marketplace →</a>
+     <a class="mt-3 block text-sm font-semibold text-blue-700 hover:underline" href="/en/sourcing/">Supplier sourcing services →</a>
+     <a class="mt-3 block text-sm font-semibold text-blue-700 hover:underline" href="/en/contact/">Contact and company information →</a>
+    </div>
+   </aside>
+  </section>
+ </main>
+</Layout>
