@@ -19,7 +19,6 @@ const year = new Date().getFullYear();
         </div>
         <div class="flex w-full flex-col gap-3 sm:flex-row md:w-auto md:shrink-0">
           <a href={hrefFor('/marketplace/submit/')} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-400">{t('＋ ثبت آگهی رایگان','＋ Post a free listing')}</a>
-          <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[.07] px-5 py-3 text-sm font-bold text-white transition hover:bg-white/[.14]">{t('گفت‌وگو در واتساپ','Chat on WhatsApp')} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -41,17 +40,13 @@ const year = new Date().getFullYear();
           <span><strong class="block text-xl font-black tracking-tight">HubSourcing</strong><small class="mt-1 block text-[9px] font-bold tracking-[.16em] text-blue-200/60">IRAN B2B SOURCING NETWORK</small></span>
         </a>
         <p class="mt-5 max-w-md text-sm leading-8 text-blue-100/65">{t('هاب‌سورسینگ، شبکه منبع‌یابی و تسهیل تجارت B2B در ایران؛ همراه خریداران، تولیدکنندگان و تأمین‌کنندگان برای شکل‌گیری همکاری‌های تجاری.','HubSourcing is an Iran-focused B2B sourcing and trade facilitation network connecting buyers, manufacturers and suppliers.')}</p>
-        <div class="mt-5 flex flex-wrap gap-2">
-          <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[.06] text-sm font-bold text-white transition hover:border-orange-300/50 hover:bg-white/10">ig</a>
-          <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[.06] text-sm font-bold text-white transition hover:border-orange-300/50 hover:bg-white/10">wa</a>
-          <a href={`mailto:${SITE.email}`} aria-label="Email" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[.06] text-sm font-bold text-white transition hover:border-orange-300/50 hover:bg-white/10">@</a>
-        </div>
       </div>
 
       <div class="min-w-0">
         <h3 class="mb-4 flex items-center gap-2 text-sm font-extrabold"><span class="h-5 w-1 rounded-full bg-orange-400"></span>{t('ارتباط با ما','Get in touch')}</h3>
         <ul class="space-y-3 text-sm text-blue-100/70">
           <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">☎</span><a class="min-w-0 break-all transition hover:text-white" href={`tel:${SITE.mobilePhone}`} dir="ltr">{SITE.mobilePhone}</a></li>
+          <li class="flex min-w-0 items-center gap-3"><svg class="h-5 w-5 shrink-0 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.045 0C5.463 0 .104 5.359.101 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.582 0 11.94-5.359 11.944-11.893A11.821 11.821 0 0020.52 3.449 11.94 11.94 0 0012.045 0z"/></svg><a class="min-w-0 break-all font-semibold text-[#25D366] transition hover:text-[#5be58d]" href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">{t('واتساپ','WhatsApp')} · <span dir="ltr">{SITE.whatsapp}</span></a></li>
           <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">⌖</span><a class="min-w-0 break-all transition hover:text-white" href={`tel:${SITE.officePhone}`} dir="ltr">{SITE.officePhone}</a></li>
           <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">@</span><a class="min-w-0 break-all transition hover:text-white" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></li>
           <li class="flex items-start gap-3 leading-7"><span class="mt-1 text-orange-300">⌖</span><span>{t(SITE.address,'Tila Street, Azadegan Street, Urmia, West Azerbaijan, Iran')}</span></li>
