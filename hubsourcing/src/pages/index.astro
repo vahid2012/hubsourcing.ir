@@ -146,20 +146,7 @@ const homeJsonLd = {
       about: { '@id': 'https://hubsourcing.ir/#organization' },
       mainEntity: { '@id': 'https://hubsourcing.ir/#faq' },
     },
-    {
-      '@type': 'FAQPage',
-      '@id': 'https://hubsourcing.ir/#faq',
-      url: 'https://hubsourcing.ir/',
-      inLanguage: 'fa-IR',
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.a,
-        },
-      })),
-    },
+
   ],
 };
 

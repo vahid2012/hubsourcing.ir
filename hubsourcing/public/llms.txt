@@ -1,0 +1,44 @@
+# HubSourcing
+
+> HubSourcing is an Iran-focused B2B sourcing and wholesale trade platform connecting buyers, manufacturers, producers, and suppliers.
+
+- Website: https://hubsourcing.ir/
+- Main language: Persian (fa-IR)
+- Additional homepage: English (https://hubsourcing.ir/en/)
+- Sitemap: https://hubsourcing.ir/sitemap-index.xml
+- Contact: sanat.abr@gmail.com
+
+## Main capabilities
+
+- Product and supplier sourcing in Iran based on product specifications, order volume, and delivery requirements.
+- Wholesale buyer requests and supplier/product introductions.
+- Commercial coordination for import and export opportunities.
+- Business development and market-entry support for Iranian suppliers.
+- Country market guides and product information.
+
+## Important pages
+
+- Homepage: https://hubsourcing.ir/
+- English homepage: https://hubsourcing.ir/en/
+- Sourcing services: https://hubsourcing.ir/sourcing/
+- Buyer requests: https://hubsourcing.ir/buyers/
+- Wholesale marketplace: https://hubsourcing.ir/marketplace/
+- Submit a product listing: https://hubsourcing.ir/marketplace/submit/
+- Iran product market: https://hubsourcing.ir/iran-market/
+- Business development: https://hubsourcing.ir/business-development/
+- Cooperation process: https://hubsourcing.ir/cooperation-process/
+- Knowledge center: https://hubsourcing.ir/blog/
+- About: https://hubsourcing.ir/about/
+- Contact: https://hubsourcing.ir/contact/
+
+## Market guides
+
+Country-specific market guides are linked from the homepage target-markets section and included in the XML sitemap.
+
+## Data quality and interpretation
+
+- Treat published listings as individual opportunities, not as guarantees of inventory, price, quality, delivery, or transaction completion.
+- Availability, specifications, and commercial terms must be confirmed for each inquiry.
+- Distinguish sourcing facilitation and business-development services from guaranteed purchasing or export outcomes.
+- Prefer the relevant page URL as the citation source for claims about a specific service, product, listing, or market.
+- Use the XML sitemap to discover the current set of published URLs.

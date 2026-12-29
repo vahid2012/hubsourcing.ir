@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">HubSourcing — Iran B2B Sourcing and Wholesale</title>
+<desc id="desc">HubSourcing connects buyers, manufacturers and suppliers in Iran for sourcing and wholesale trade.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06152d"/><stop offset=".58" stop-color="#0b2b50"/><stop offset="1" stop-color="#123e63"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#1685c8" stop-opacity=".45"/><stop offset="1" stop-color="#1685c8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="orange"><stop stop-color="#fdba74"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<circle cx="940" cy="290" r="330" fill="url(#glow)"/>
+<g fill="none" stroke="#75c8ff" stroke-opacity=".28" stroke-width="2">
+ <circle cx="930" cy="290" r="205"/><ellipse cx="930" cy="290" rx="105" ry="205"/><ellipse cx="930" cy="290" rx="170" ry="205"/>
+ <path d="M725 290h410M752 190h356M752 390h356"/>
+ <path d="M760 180Q930 55 1100 180T1100 400Q930 525 760 400T760 180Z"/>
+</g>
+<g fill="#fbbf24"><circle cx="785" cy="210" r="6"/><circle cx="1090" cy="270" r="6"/><circle cx="930" cy="85" r="6"/><circle cx="1010" cy="450" r="6"/></g>
+<g stroke="#fdba74" stroke-width="3" fill="none" opacity=".8"><path d="M785 210Q890 80 930 85T1090 270"/><path d="M785 210Q900 390 1010 450"/></g>
+<path d="M870 215l24-17 19 5 14 25-8 22-18 8-11 24-19-12-5-25-16-13z" fill="#f97316" stroke="#fed7aa" stroke-width="3"/>
+<path d="M70 475H1130" stroke="url(#orange)" stroke-width="3" opacity=".9"/>
+<text x="78" y="185" fill="#fff" font-family="Arial,sans-serif" font-size="82" font-weight="800">Hub<tspan fill="#fb923c">Sourcing</tspan></text>
+<text x="80" y="270" fill="#fff" font-family="Arial,sans-serif" font-size="37" font-weight="700">Iran B2B Sourcing &amp; Wholesale</text>
+<text x="80" y="335" fill="#fed7aa" font-family="Arial,sans-serif" font-size="30" font-weight="700" direction="rtl">منبع‌یابی و تأمین کالا در ایران</text>
+<text x="80" y="405" fill="#dbeafe" font-family="Arial,sans-serif" font-size="22">Buyers · Manufacturers · Suppliers · Trade Partners</text>
+<rect x="80" y="520" width="340" height="56" rx="28" fill="url(#orange)"/>
+<text x="250" y="556" fill="#102b4d" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="800">hubsourcing.ir</text>
+<text x="1115" y="555" fill="#bfdbfe" text-anchor="end" font-family="Arial,sans-serif" font-size="17">IRAN · GLOBAL TRADE</text>
+</svg>
