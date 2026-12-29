@@ -1,0 +1,171 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+
+const title = 'شبکه ترخیص‌کاران گمرکی ایران و کشورهای همسایه | HubSourcing';
+const description = 'شبکه تخصصی ترخیص‌کاران، کارگزاران و شرکت‌های خدمات گمرکی در ایران و کشورهای همسایه؛ معرفی متخصصان دارای مجوز معتبر، بررسی صلاحیت و درخواست ارتباط تجاری از طریق هاب‌سورسینگ.';
+
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': 'https://hubsourcing.ir/customs-brokers/#webpage',
+      url: 'https://hubsourcing.ir/customs-brokers/',
+      name: title,
+      description,
+      inLanguage: 'fa-IR',
+      isPartOf: { '@id': 'https://hubsourcing.ir/#website' },
+      about: { '@id': 'https://hubsourcing.ir/customs-brokers/#service' },
+      breadcrumb: { '@id': 'https://hubsourcing.ir/customs-brokers/#breadcrumb' }
+    },
+    {
+      '@type': 'Service',
+      '@id': 'https://hubsourcing.ir/customs-brokers/#service',
+      name: 'شبکه ترخیص‌کاران و متخصصان خدمات گمرکی',
+      serviceType: 'معرفی و ایجاد ارتباط با متخصصان خدمات گمرکی و ترخیص کالا',
+      provider: { '@id': 'https://hubsourcing.ir/#organization' },
+      areaServed: [
+        { '@type': 'Country', name: 'ایران' },
+        { '@type': 'Place', name: 'کشورهای همسایه ایران' }
+      ],
+      url: 'https://hubsourcing.ir/customs-brokers/'
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': 'https://hubsourcing.ir/customs-brokers/#breadcrumb',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://hubsourcing.ir/' },
+        { '@type': 'ListItem', position: 2, name: 'راهکارهای تأمین', item: 'https://hubsourcing.ir/sourcing/' },
+        { '@type': 'ListItem', position: 3, name: 'شبکه ترخیص‌کاران گمرکی', item: 'https://hubsourcing.ir/customs-brokers/' }
+      ]
+    }
+  ]
+};
+---
+<Layout title={title} description={description} canonical="/customs-brokers/" ogImage="/images/og-hubsourcing.svg" ogImageAlt="شبکه ترخیص‌کاران و متخصصان خدمات گمرکی هاب‌سورسینگ" jsonld={pageJsonLd}>
+  <main class="bg-white text-slate-800">
+    <nav aria-label="مسیر صفحه" class="mx-auto max-w-7xl px-4 pt-5 text-xs text-slate-500 sm:px-6 lg:px-8">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="/" class="hover:text-blue-800">خانه</a></li><li aria-hidden="true">/</li>
+        <li><a href="/sourcing/" class="hover:text-blue-800">راهکارهای تأمین</a></li><li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-bold text-slate-700">شبکه ترخیص‌کاران گمرکی</li>
+      </ol>
+    </nav>
+
+    <section class="relative isolate overflow-hidden bg-[#071b36]">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(14,116,144,.34),transparent_48%),radial-gradient(ellipse_at_bottom_right,rgba(37,99,235,.22),transparent_45%)]"></div>
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.25fr_.75fr] lg:items-center lg:px-8">
+        <div>
+          <p class="text-xs font-black tracking-[.18em] text-cyan-300">HUBSOURCING CUSTOMS NETWORK</p>
+          <h1 class="mt-4 text-3xl font-black leading-[1.7] text-white sm:text-4xl lg:text-5xl">شبکه ترخیص‌کاران و متخصصان خدمات گمرکی</h1>
+          <p class="mt-5 max-w-3xl text-sm leading-8 text-slate-200 sm:text-base">مسیر ارتباط با ترخیص‌کاران، کارگزاران و شرکت‌های خدمات گمرکی دارای مجوز معتبر در ایران و کشورهای همسایه؛ برای هماهنگی امور واردات، صادرات، ترانزیت و تشریفات گمرکی متناسب با مسیر تجاری شما.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="rounded-xl bg-cyan-400 px-6 py-3.5 text-sm font-black text-[#071b36] transition hover:bg-cyan-300">درخواست عضویت در شبکه</a>
+            <a href="/contact/" class="rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">ارتباط با هاب‌سورسینگ</a>
+          </div>
+          <p class="mt-4 text-xs leading-6 text-slate-400">ثبت درخواست اولیه بدون بارگذاری مدرک در سایت انجام می‌شود. در صورت نیاز، مدارک از مسیر ارتباطی جداگانه دریافت و بررسی خواهند شد.</p>
+        </div>
+        <div class="rounded-3xl border border-white/15 bg-white/[.07] p-6 shadow-2xl backdrop-blur-sm sm:p-8">
+          <h2 class="text-lg font-black text-white">چه کسانی می‌توانند درخواست عضویت دهند؟</h2>
+          <ul class="mt-5 space-y-4 text-sm leading-7 text-slate-200">
+            <li class="flex gap-3"><span class="text-cyan-300">✓</span><span>ترخیص‌کاران و کارگزاران گمرکی دارای مجوز معتبر</span></li>
+            <li class="flex gap-3"><span class="text-cyan-300">✓</span><span>شرکت‌های مجاز ارائه‌دهنده خدمات گمرکی و ترخیص</span></li>
+            <li class="flex gap-3"><span class="text-cyan-300">✓</span><span>مشاوران و متخصصان مرتبط، در چارچوب مجوزهای قانونی کشور محل فعالیت</span></li>
+          </ul>
+          <div class="mt-6 border-t border-white/15 pt-5 text-xs leading-6 text-slate-300">پذیرش و نمایش عمومی منوط به بررسی و تأیید اطلاعات صلاحیت حرفه‌ای است.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-black tracking-widest text-cyan-700">CUSTOMS CLEARANCE & TRADE LOGISTICS</p>
+        <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">شبکه خدمات گمرکی برای تجارت فرامرزی</h2>
+        <p class="mt-4 text-sm leading-8 text-slate-600">در معاملات بین‌المللی، انتخاب متخصص آشنا با مقررات، رویه‌ها و گمرک محل انجام عملیات اهمیت زیادی دارد. هاب‌سورسینگ با ایجاد یک شبکه تخصصی، به دنبال تسهیل شناسایی و ارتباط با ارائه‌دهندگان خدمات گمرکی در ایران و بازارهای همسایه است. نوع خدمت و امکان همکاری، با توجه به کالا، کشور مبدأ و مقصد و مقررات جاری بررسی می‌شود.</p>
+      </div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          ['ترخیص واردات','پیگیری تشریفات و هماهنگی خدمات مرتبط با ورود کالا و اسناد وارداتی.'],
+          ['تشریفات صادرات','هماهنگی امور گمرکی صادرات و آماده‌سازی الزامات متناسب با کالا و مقصد.'],
+          ['ترانزیت و عبور کالا','شناسایی متخصصان آشنا با رویه‌های ترانزیتی و مسیرهای عبور بین‌المللی.'],
+          ['تعرفه و طبقه‌بندی کالا','دریافت راهنمایی تخصصی درباره طبقه‌بندی تعرفه‌ای و الزامات اظهار کالا.'],
+          ['مناطق آزاد و ویژه','ارتباط با ارائه‌دهندگان خدمات آشنا با رویه‌های مناطق آزاد و ویژه اقتصادی.'],
+          ['مشاوره اسناد و مقررات','هماهنگی برای بررسی اسناد تجاری و الزامات گمرکی مرتبط با مسیر معامله.']
+        ].map(([heading, body]) => <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"><h3 class="font-black text-[#17385f]">{heading}</h3><p class="mt-2 text-sm leading-7 text-slate-600">{body}</p></article>)}
+      </div>
+    </section>
+
+    <section class="bg-[#f3f6fa] py-14">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <h2 class="text-2xl font-black leading-relaxed text-[#102b4d]">محدوده فعالیت شبکه</h2>
+          <p class="mt-4 text-sm leading-8 text-slate-600">تمرکز شبکه بر ایران و مسیرهای تجاری کشورهای همسایه است. هنگام ثبت درخواست، کشور، شهر، گمرک یا مرز مورد پوشش و نوع خدمات قابل ارائه مشخص می‌شود تا امکان تطبیق تخصص با نیاز تجاری بررسی شود.</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a href="/en/markets/iraq/" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-cyan-500">بازار عراق</a>
+            <a href="/tr/markets/turkey/" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-cyan-500">بازار ترکیه</a>
+            <a href="/en/markets/armenia/" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-cyan-500">بازار ارمنستان</a>
+            <a href="/az/markets/azerbaijan/" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-cyan-500">بازار آذربایجان</a>
+            <a href="/fa/markets/afghanistan/" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-cyan-500">بازار افغانستان</a>
+            <a href="/en/markets/pakistan/" class="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:border-cyan-500">بازار پاکستان</a>
+          </div>
+        </div>
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-black text-[#102b4d]">اطلاعات موردنیاز برای معرفی متخصص</h2>
+          <p class="mt-3 text-sm leading-7 text-slate-600">برای بررسی اولیه، اطلاعات زیر دریافت می‌شود؛ نیازی به بارگذاری تصویر مجوز یا اسناد هویتی در وب‌سایت نیست.</p>
+          <ul class="mt-4 grid gap-2 text-sm leading-7 text-slate-700 sm:grid-cols-2">
+            <li>نام شخص یا شرکت</li><li>کشور و شهر محل فعالیت</li><li>نوع و شماره مجوز</li><li>مرجع صادرکننده مجوز</li><li>خدمات و گروه‌های کالایی</li><li>گمرک‌ها و مرزهای تحت پوشش</li><li>زبان‌های قابل ارائه</li><li>راه ارتباطی حرفه‌ای</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-black leading-relaxed text-[#102b4d]">فرآیند بررسی و عضویت</h2>
+      <div class="mt-7 grid gap-4 md:grid-cols-4">
+        {[
+          ['۱','ارسال درخواست','معرفی شخص یا شرکت و اعلام اطلاعات مجوز و حوزه فعالیت.'],
+          ['۲','بررسی اولیه','بررسی کامل بودن اطلاعات و تناسب خدمات با محدوده شبکه.'],
+          ['۳','احراز صلاحیت','در صورت نیاز، دریافت مدارک از طریق ارتباط مستقیم و بررسی اعتبار مجوز از مرجع مربوط.'],
+          ['۴','تأیید و معرفی','پس از تأیید، اطلاعات حرفه‌ای قابل انتشار در شبکه قرار می‌گیرد.']
+        ].map(([number, heading, body]) => <article class="rounded-2xl border border-slate-200 p-5"><span class="text-2xl font-black text-cyan-700">{number}</span><h3 class="mt-3 font-black text-[#17385f]">{heading}</h3><p class="mt-2 text-sm leading-7 text-slate-600">{body}</p></article>)}
+      </div>
+      <div class="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-8 text-amber-950"><strong>نکته مهم درباره تأیید مجوز:</strong> معیار بررسی، مجوز معتبر و قابل استعلام طبق قوانین کشور محل فعالیت است. نشان تأیید صلاحیت به معنی تضمین کیفیت خدمات، اعتبار معامله یا نتیجه ترخیص نیست و هر همکاری باید مستقلاً ارزیابی و توافق شود.</div>
+    </section>
+
+    <section class="bg-[#071b36] py-12 text-white">
+      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+        <h2 class="text-2xl font-black leading-relaxed sm:text-3xl">متخصص خدمات گمرکی هستید؟ به شبکه هاب‌سورسینگ بپیوندید.</h2>
+        <p class="mx-auto mt-4 max-w-3xl text-sm leading-8 text-slate-300">برای شروع، درخواست خود را از طریق واتساپ یا صفحه تماس ارسال کنید. تیم هاب‌سورسینگ اطلاعات اولیه را بررسی می‌کند و در صورت نیاز، روش امن و جداگانه‌ای برای دریافت مدارک هماهنگ خواهد کرد.</p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" class="rounded-xl bg-cyan-400 px-6 py-3.5 text-sm font-black text-[#071b36] hover:bg-cyan-300">ارسال درخواست در واتساپ</a>
+          <a href="/contact/" class="rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/10">صفحه تماس با ما</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-black text-[#102b4d]">پرسش‌های متداول درباره شبکه ترخیص‌کاران</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <article class="rounded-xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">چه افرادی امکان عضویت دارند؟</h3><p class="mt-2 text-sm leading-7 text-slate-600">اشخاص و شرکت‌هایی که مجوز معتبر متناسب با خدمات اعلام‌شده در کشور محل فعالیت دارند، می‌توانند درخواست بررسی و عضویت ارسال کنند.</p></article>
+        <article class="rounded-xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">آیا باید مدارک را در سایت بارگذاری کنم؟</h3><p class="mt-2 text-sm leading-7 text-slate-600">خیر. فرم عمومی سایت برای بارگذاری مدارک طراحی نشده است. در صورت نیاز، مدارک از طریق مسیر ارتباطی جداگانه دریافت می‌شود.</p></article>
+        <article class="rounded-xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">آیا شماره تماس اعضا به‌صورت عمومی نمایش داده می‌شود؟</h3><p class="mt-2 text-sm leading-7 text-slate-600">خیر. درخواست ارتباط از طریق هاب‌سورسینگ هماهنگ می‌شود و اطلاعات تماس مستقیم بدون هماهنگی منتشر نخواهد شد.</p></article>
+        <article class="rounded-xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">آیا عضویت به معنی تضمین انجام کار است؟</h3><p class="mt-2 text-sm leading-7 text-slate-600">خیر. تأیید مجوز صرفاً به معنی بررسی صلاحیت اعلام‌شده است؛ شرایط هر خدمت و معامله باید جداگانه بررسی و توافق شود.</p></article>
+      </div>
+    </section>
+
+    <section class="border-t border-slate-200 bg-slate-50 py-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-lg font-black text-[#102b4d]">مطالب و خدمات مرتبط</h2>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
+          <a class="text-blue-800 hover:underline" href="/sourcing/export-import-broker/">واسطه‌گری صادرات و واردات</a>
+          <a class="text-blue-800 hover:underline" href="/sourcing/find-foreign-buyer-iraq/">یافتن خریدار خارجی</a>
+          <a class="text-blue-800 hover:underline" href="/cooperation-process/">فرآیند همکاری با هاب‌سورسینگ</a>
+          <a class="text-blue-800 hover:underline" href="/sourcing/">همه راهکارهای منبع‌یابی و تأمین</a>
+          <a class="text-blue-800 hover:underline" href="/marketplace/">بازار عمده و آگهی‌های تجاری</a>
+          <a class="text-blue-800 hover:underline" href="/contact/">تماس با هاب‌سورسینگ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
