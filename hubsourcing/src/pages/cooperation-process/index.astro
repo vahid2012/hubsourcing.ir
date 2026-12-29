@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'فرآیند همکاری با هاب‌سورسینگ | مراحل همکاری تجاری';
+const description = 'مراحل همکاری با هاب‌سورسینگ از ثبت نیاز تجاری و بررسی تأمین تا هماهنگی پیشنهادها، مذاکره و توافق.';
+
+const processSteps = [
+  ['۱', 'ثبت نیاز تجاری', 'نوع کالا، مقدار، مشخصات و مقصد را اعلام می‌کنید.'],
+  ['۲', 'بررسی و منبع‌یابی', 'امکان تأمین یا شناسایی طرف تجاری بررسی می‌شود.'],
+  ['۳', 'هماهنگی پیشنهادها', 'اطلاعات فنی، قیمت و شرایط همکاری بررسی می‌شود.'],
+  ['۴', 'مذاکره و توافق', 'خریدار و فروشنده برای نهایی‌کردن معامله هماهنگ می‌شوند.'],
+];
+---
+
+<Layout title={title} description={description} canonical="https://hubsourcing.ir/cooperation-process/">
+  <main class="overflow-hidden bg-white text-slate-900">
+<!-- PROCESS -->
+    <section class="process-section relative isolate overflow-hidden bg-[#071B36] py-14 text-white sm:py-16 lg:py-20">
+      <div class="process-glow process-glow--right" aria-hidden="true"></div>
+      <div class="process-glow process-glow--left" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto mb-12 max-w-2xl text-center">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-300">HOW IT WORKS</span>
+          <h2 class="mt-3 text-2xl font-black leading-relaxed sm:text-4xl">فرآیند همکاری چگونه است؟</h2>
+          <p class="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
+            از ثبت درخواست تا مذاکره تجاری، مراحل همکاری به‌صورت شفاف دنبال می‌شود.
+          </p>
+        </div>
+
+        <div class="process-timeline" dir="rtl">
+          <div class="process-track" aria-hidden="true"><span class="process-track__fill"></span></div>
+          <ol class="process-steps">
+            {processSteps.map(([number, heading, body], index) => (
+              <li class="process-step" style={`--step-index:${index}`}>
+                <div class="process-step__marker">
+                  <span class="process-step__number">{number}</span>
+                  <span class="process-step__check" aria-hidden="true">✓</span>
+                </div>
+                <div class="process-step__content">
+                  <span class="process-step__eyebrow">مرحله {number}</span>
+                  <h3>{heading}</h3>
+                  <p>{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .process-section{isolation:isolate}
+      .process-glow{position:absolute;z-index:-1;width:24rem;height:24rem;border-radius:50%;filter:blur(75px);pointer-events:none;opacity:.18}
+      .process-glow--right{right:-12rem;top:8%;background:#2563eb}
+      .process-glow--left{left:-12rem;bottom:0;background:#f97316}
+      .process-timeline{position:relative;max-width:1120px;margin-inline:auto}
+      .process-track{position:absolute;top:2rem;right:12.5%;left:12.5%;height:3px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+      .process-track__fill{display:block;width:100%;height:100%;transform-origin:right;background:linear-gradient(90deg,#fb923c,#fbbf24,#60a5fa);background-size:200% 100%;animation:process-progress 4s ease-in-out infinite alternate,process-shimmer 5s linear infinite;box-shadow:0 0 14px rgba(251,146,60,.55)}
+      .process-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+      .process-step{min-width:0;text-align:center;animation:process-rise .65s both;animation-delay:calc(var(--step-index)*130ms)}
+      .process-step__marker{position:relative;z-index:1;display:grid;width:4rem;height:4rem;margin:0 auto 1.2rem;place-items:center;border:2px solid rgba(253,186,116,.75);border-radius:50%;background:linear-gradient(145deg,#173b62,#0b2345);box-shadow:0 0 0 7px rgba(255,255,255,.045),0 8px 24px rgba(0,0,0,.25);transition:transform .3s ease,box-shadow .3s ease}
+      .process-step:hover .process-step__marker{transform:translateY(-5px) scale(1.08);box-shadow:0 0 0 9px rgba(251,146,60,.1),0 0 28px rgba(251,146,60,.35)}
+      .process-step__number{font-size:1.25rem;font-weight:900;color:#fdba74}
+      .process-step__check{position:absolute;top:-.2rem;left:-.15rem;display:grid;width:1.15rem;height:1.15rem;place-items:center;border-radius:50%;background:#f97316;color:#fff;font-size:.68rem;font-weight:900;box-shadow:0 2px 9px rgba(249,115,22,.5)}
+      .process-step__content{height:100%;min-height:9.2rem;padding:1rem .85rem;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));backdrop-filter:blur(8px);transition:transform .3s ease,border-color .3s ease,background .3s ease}
+      .process-step:hover .process-step__content{transform:translateY(-4px);border-color:rgba(253,186,116,.55);background:rgba(255,255,255,.1)}
+      .process-step__eyebrow{display:inline-block;margin-bottom:.4rem;color:#fdba74;font-size:.68rem;font-weight:800}
+      .process-step h3{font-size:.95rem;font-weight:900;line-height:1.8;color:#fff}
+      .process-step p{margin-top:.4rem;color:#cbd5e1;font-size:.78rem;line-height:1.9}
+      @keyframes process-progress{from{transform:scaleX(.72)}to{transform:scaleX(1)}}
+      @keyframes process-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+      @keyframes process-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+      @media(max-width:640px){.process-section{padding-block:3rem}.process-track{top:1.45rem;right:12.5%;left:12.5%;height:2px}.process-steps{gap:.45rem}.process-step__marker{width:2.9rem;height:2.9rem;margin-bottom:.8rem;box-shadow:0 0 0 4px rgba(255,255,255,.045)}.process-step__number{font-size:1rem}.process-step__check{width:.9rem;height:.9rem;font-size:.55rem}.process-step__content{min-height:0;padding:.65rem .35rem;border-radius:.75rem}.process-step__eyebrow{font-size:.57rem}.process-step h3{font-size:.68rem;line-height:1.7}.process-step p{font-size:.62rem;line-height:1.65;margin-top:.25rem}}
+      @media(min-width:641px) and (max-width:900px){.process-step__content{padding:.8rem .55rem}.process-step h3{font-size:.82rem}.process-step p{font-size:.7rem}}
+      @media(prefers-reduced-motion:reduce){.process-track__fill,.process-step{animation:none!important}.process-step__marker,.process-step__content{transition:none!important}}
+    </style>
+  </main>
+</Layout>
