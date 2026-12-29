@@ -1,5 +1,6 @@
 ---
 import { IRAN_MARKET_LINKS, SOURCING, BUYERS, SITE } from '../data/site';
+import { MARKET_PRODUCTS } from '../data/market-products';
 const pathname = Astro.url.pathname;
 const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
 const t = (fa: string, en: string) => isEnglish ? en : fa;
@@ -11,7 +12,7 @@ const translations: Record<string,string> = {
   '/iran-market/products/phyto-original/':'Original Phyto tablets','/iran-market/products/bioxin-products/':'Bioxin products','/iran-market/products/sheep-wool/':'Sheep wool','/iran-market/products/dried-apples/':'Dried apples','/iran-market/products/pc-peat/':'PC Peat growing media','/iran-market/products/cocopeat/':'Coco peat','/iran-market/products/tobacco-waste/':'Tobacco waste','/iran-market/products/hotel-supplies/':'Hotel supplies','/iran-market/products/diesel-export/':'Export diesel supply'
 };
 const label = (href: string, fa: string) => isEnglish ? (translations[href] || fa) : fa;
-const groups = {'/sourcing/': SOURCING, '/buyers/': BUYERS, '/marketplace/': [{label:'دایرکتوری تخصصی ۳۰ کالای عمده و صنعتی',href:'/marketplace/categories/'},{label:'ثبت درخواست خرید کالا',href:'/marketplace/submit/'},{label:'مشاهده آگهی‌های بازار',href:'/marketplace/'}], '/iran-market/': IRAN_MARKET_LINKS, '/about/': [{label:'توسعه بازار شرکت‌ها',href:'/business-development/'},{label:'درباره هاب‌سورسینگ',href:'/about/'},{label:'تماس با ما',href:'/contact/'}]};
+const groups = {'/sourcing/': SOURCING, '/buyers/': BUYERS, '/marketplace/': [{label:'دایرکتوری تخصصی ۳۰ کالای عمده و صنعتی',href:'/marketplace/categories/'},...MARKET_PRODUCTS.map(product=>({label:product.name,href:`/marketplace/categories/${product.slug}/`})),{label:'ثبت درخواست خرید کالا',href:'/marketplace/submit/'},{label:'مشاهده آگهی‌های بازار',href:'/marketplace/'}], '/iran-market/': IRAN_MARKET_LINKS, '/about/': [{label:'توسعه بازار شرکت‌ها',href:'/business-development/'},{label:'درباره هاب‌سورسینگ',href:'/about/'},{label:'تماس با ما',href:'/contact/'}]};
 const nav = [{label:t('خانه','Home'),href:'/'},{label:t('راهکارهای تأمین','Sourcing'),href:'/sourcing/'},{label:t('خریداران','Buyers'),href:'/buyers/'},{label:t('بازار عمده','Wholesale market'),href:'/marketplace/'},{label:t('محصولات ایران','Iran products'),href:'/iran-market/'},{label:t('دانش تجاری','Insights'),href:'/blog/'},{label:t('درباره و تماس','About & contact'),href:'/about/'}];
 const isActive=(href:string)=>pathname===href||pathname.startsWith(href);
 ---
