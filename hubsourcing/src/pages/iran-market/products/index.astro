@@ -2,6 +2,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ApprovedListings from '../../../components/ApprovedListings.astro';
 import { SITE } from '../../../data/site';
 
 const title = 'فهرست محصولات بازار داخلی ایران | خرید و فروش عمده';
@@ -148,6 +149,8 @@ const jsonLd = {
           </a>
         </div>
       </section>
+
+      <ApprovedListings heading="محصولات و فرصت‌های تأمین تأییدشده" description="فهرست زنده محصولات قابل عرضه و نیازهای خرید عمده؛ شامل همه آگهی‌هایی که توسط کارشناسان HubSourcing تأیید و منتشر شده‌اند." />
 
       <section class="mt-12">
         <h2 class="text-2xl font-black text-slate-900">دسته‌بندی محصولات</h2>
