@@ -10,7 +10,7 @@ const base='/ar/markets/'+country+'/';
 const canonical='https://hubsourcing.ir'+base+'products/'+guide.slug+'/';
 const title=guide.title+' | HubSourcing';
 const description=guide.intro.slice(0,155);
-const alternates=[{lang:'ar',url:canonical},{lang:'en',url:'https://hubsourcing.ir/en/markets/'+country+'/'},{lang:'x-default',url:'https://hubsourcing.ir/en/markets/'+country+'/'}];
+const alternates=[{lang:'ar',url:canonical}];
 const jsonld={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:'ar',about:{'@type':'Thing',name:guide.name},publisher:{'@id':SITE.url+'/#organization'}};
 ---
 <Layout title={title} description={description} canonical={canonical} locale="ar" alternates={alternates} jsonld={jsonld}>

@@ -9,7 +9,7 @@ const {guide}=Astro.props;
 const canonical='https://hubsourcing.ir/az/markets/azerbaijan/products/'+guide.slug+'/';
 const title=guide.title+' | HubSourcing';
 const description=guide.intro.slice(0,155);
-const alternates=[{lang:'az',url:canonical},{lang:'en',url:'https://hubsourcing.ir/en/markets/azerbaijan/'},{lang:'x-default',url:'https://hubsourcing.ir/en/markets/azerbaijan/'}];
+const alternates=[{lang:'az-AZ',url:canonical}];
 const jsonld={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:'az-AZ',about:{'@type':'Thing',name:guide.name},publisher:{'@id':SITE.url+'/#organization'}};
 ---
 <Layout title={title} description={description} canonical={canonical} locale="az" alternates={alternates} jsonld={jsonld}>
