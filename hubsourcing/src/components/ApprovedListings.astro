@@ -1,0 +1,125 @@
+---
+const { heading = 'آگهی‌های تأییدشده بازار', description = 'فرصت‌های واقعی خرید و فروش عمده که پس از بررسی کارشناسان هاب‌سورسینگ منتشر شده‌اند.' } = Astro.props;
+---
+<section class="mt-14 rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5 shadow-sm sm:p-8" aria-labelledby="live-approved-listings-title" data-approved-listings>
+  <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-800"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>به‌روزرسانی خودکار از بازار هاب‌سورسینگ</span>
+      <h2 id="live-approved-listings-title" class="mt-4 text-2xl font-black leading-relaxed text-slate-900 md:text-3xl">{heading}</h2>
+      <p class="mt-3 text-sm leading-8 text-slate-600">{description}</p>
+    </div>
+    <a href="/marketplace/#approved-listings" class="inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-teal-700">مشاهده بازار و همه آگهی‌ها ←</a>
+  </div>
+
+  <div class="mt-7 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+    <label class="text-xs font-bold text-slate-600 sm:col-span-2">جست‌وجو در آگهی‌ها
+      <input data-search type="search" placeholder="نام کالا، توضیحات یا محل تأمین..." class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-normal outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100" />
+    </label>
+    <label class="text-xs font-bold text-slate-600">نوع فرصت
+      <select data-type class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-normal"><option value="">خرید و فروش</option><option value="sell">پیشنهاد فروش</option><option value="buy">درخواست خرید</option></select>
+    </label>
+    <label class="text-xs font-bold text-slate-600">دسته‌بندی
+      <select data-category class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-normal"><option value="">همه دسته‌ها</option></select>
+    </label>
+  </div>
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+    <p data-count class="text-sm font-bold text-slate-600" aria-live="polite">در حال دریافت آگهی‌های تأییدشده…</p>
+    <span class="text-xs text-slate-400">فقط آگهی‌های منتشرشده و تأییدشده نمایش داده می‌شوند.</span>
+  </div>
+  <div data-results class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
+    <div class="animate-pulse rounded-2xl border border-slate-200 bg-white p-6"><div class="h-4 w-1/3 rounded bg-slate-100"></div><div class="mt-5 h-6 w-3/4 rounded bg-slate-100"></div><div class="mt-4 h-16 rounded bg-slate-100"></div></div>
+    <div class="hidden animate-pulse rounded-2xl border border-slate-200 bg-white p-6 md:block"><div class="h-4 w-1/3 rounded bg-slate-100"></div><div class="mt-5 h-6 w-3/4 rounded bg-slate-100"></div><div class="mt-4 h-16 rounded bg-slate-100"></div></div>
+    <div class="hidden animate-pulse rounded-2xl border border-slate-200 bg-white p-6 xl:block"><div class="h-4 w-1/3 rounded bg-slate-100"></div><div class="mt-5 h-6 w-3/4 rounded bg-slate-100"></div><div class="mt-4 h-16 rounded bg-slate-100"></div></div>
+  </div>
+  <noscript><p class="mt-5 rounded-xl bg-amber-50 p-4 text-sm leading-7 text-amber-900">برای مشاهده آگهی‌های به‌روز، جاوااسکریپت مرورگر را فعال کنید یا از <a class="font-bold underline" href="/marketplace/">صفحه بازار آگهی‌ها</a> بازدید کنید. صفحات اختصاصی آگهی‌های تأییدشده نیز از طریق نقشه سایت در دسترس موتورهای جست‌وجو هستند.</p></noscript>
+</section>
+
+<script>
+  type ApprovedListing = { id?: string | number; listing_type?: string; category?: string; title?: string; description?: string; quantity?: string; unit?: string; location?: string; city?: string; country?: string; country_code?: string; reviewed_at?: string };
+  document.querySelectorAll<HTMLElement>('[data-approved-listings]').forEach((section) => {
+    if (section.dataset.initialized === 'true') return;
+    section.dataset.initialized = 'true';
+    const results = section.querySelector<HTMLElement>('[data-results]')!;
+    const count = section.querySelector<HTMLElement>('[data-count]')!;
+    const search = section.querySelector<HTMLInputElement>('[data-search]')!;
+    const type = section.querySelector<HTMLSelectElement>('[data-type]')!;
+    const category = section.querySelector<HTMLSelectElement>('[data-category]')!;
+    let items: ApprovedListing[] = [];
+    const normalize = (value: unknown) => String(value ?? '').normalize('NFC').trim().toLocaleLowerCase('fa');
+    const makeDetailUrl = (item: ApprovedListing) => {
+      if (!item.id) return '/contact/';
+      const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\p{Script=Arabic}\p{Letter}\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
+      return '/marketplace/listing/' + slug + '-' + encodeURIComponent(String(item.id)) + '/';
+    };
+    const appendText = (parent: HTMLElement, tag: string, className: string, value: string) => {
+      const el = document.createElement(tag);
+      el.className = className;
+      el.textContent = value;
+      parent.append(el);
+      return el;
+    };
+    function render() {
+      const q = normalize(search.value);
+      const filtered = items.filter((item) => {
+        const haystack = normalize([item.title, item.description, item.category, item.location, item.city, item.country].join(' '));
+        return (!q || haystack.includes(q)) && (!type.value || item.listing_type === type.value) && (!category.value || item.category === category.value);
+      });
+      count.textContent = filtered.length + ' فرصت از ' + items.length + ' آگهی تأییدشده';
+      results.replaceChildren();
+      if (!filtered.length) {
+        appendText(results, 'p', 'col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm leading-7 text-slate-600', items.length ? 'با این فیلترها نتیجه‌ای پیدا نشد. عبارت یا نوع فرصت را تغییر دهید.' : 'در حال حاضر آگهی تأییدشده‌ای برای نمایش وجود ندارد. آگهی‌های جدید پس از تأیید به‌صورت خودکار در این بخش ظاهر می‌شوند.');
+        return;
+      }
+      filtered.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg';
+        const top = document.createElement('div');
+        top.className = 'flex flex-wrap items-center justify-between gap-2';
+        const kind = appendText(top, 'span', 'rounded-full px-3 py-1.5 text-xs font-extrabold ' + (item.listing_type === 'buy' ? 'bg-blue-50 text-blue-800' : 'bg-emerald-50 text-emerald-800'), item.listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش');
+        if (item.category) appendText(top, 'span', 'text-xs font-semibold text-slate-500', item.category);
+        card.append(top);
+        appendText(card, 'h3', 'mt-4 text-lg font-black leading-8 text-slate-900 group-hover:text-teal-800', item.title || 'آگهی بدون عنوان');
+        if (item.description) appendText(card, 'p', 'mt-2 line-clamp-3 flex-1 text-sm leading-7 text-slate-600', item.description);
+        const metadata = [item.quantity, item.unit, [item.city || item.location, item.country].filter(Boolean).join('، ')].filter(Boolean).join(' · ');
+        if (metadata) appendText(card, 'p', 'mt-4 border-t border-slate-100 pt-3 text-xs leading-6 text-slate-500', metadata);
+        const link = document.createElement('a');
+        link.href = makeDetailUrl(item);
+        link.className = 'mt-5 inline-flex items-center justify-between rounded-xl bg-slate-900 px-4 py-3 text-sm font-extrabold text-white transition hover:bg-teal-700';
+        link.textContent = 'مشاهده جزئیات و شرایط همکاری';
+        link.setAttribute('aria-label', 'مشاهده جزئیات آگهی: ' + (item.title || 'آگهی'));
+        card.append(link);
+        results.append(card);
+      });
+    }
+    [search, type, category].forEach((control) => control.addEventListener('input', render));
+    fetch('/api/listings', { headers: { Accept: 'application/json' } })
+      .then((response) => { if (!response.ok) throw new Error('Listings unavailable'); return response.json(); })
+      .then((data) => {
+        items = Array.isArray(data.listings) ? data.listings : [];
+        const categories = [...new Set(items.map((item) => String(item.category || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fa'));
+        categories.forEach((value) => category.add(new Option(value, value)));
+        render();
+        const jsonLd = {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'آگهی‌های تأییدشده خرید و فروش عمده HubSourcing',
+          numberOfItems: items.length,
+          itemListElement: items.filter((item) => item.id).slice(0, 100).map((item, index) => ({
+            '@type': 'ListItem', position: index + 1,
+            name: item.title || 'آگهی خرید و فروش عمده',
+            url: new URL(makeDetailUrl(item), window.location.origin).href
+          }))
+        };
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(jsonLd);
+        section.append(script);
+      })
+      .catch(() => {
+        count.textContent = 'دریافت آگهی‌ها موقتاً ممکن نیست';
+        results.replaceChildren();
+        appendText(results, 'p', 'col-span-full rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-7 text-amber-900', 'سامانه بازار موقتاً در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید یا از صفحه اصلی بازار آگهی‌ها بازدید کنید.');
+      });
+  });
+</script>
