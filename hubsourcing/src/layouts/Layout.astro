@@ -15,21 +15,26 @@ interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
   noIndex?: boolean;
+  locale?: 'fa' | 'en' | 'tr' | 'de';
+  alternates?: { lang: string; url: string }[];
 }
 
-const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website', noIndex = false } = Astro.props;
-const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website', noIndex = false, alternates = [] } = Astro.props;
+const path = Astro.url.pathname;
+const locale = Astro.props.locale ?? (path === '/en' || path.startsWith('/en/') ? 'en' : path.startsWith('/tr/') ? 'tr' : path.startsWith('/de/') ? 'de' : 'fa');
+const isEnglish = locale !== 'fa';
+const languageTag = locale === 'fa' ? 'fa-IR' : locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : 'en';
 const isHomePage = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
 
 // Accept both absolute canonical URLs and site-relative paths.
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, `${SITE.url.replace(/\/$/, '')}/`).toString();
 const socialImageUrl = ogImage ? new URL(ogImage, SITE.url).toString() : undefined;
 
-const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: isEnglish ? 'en' : 'fa-IR' }, ...(jsonld ? [jsonld] : [])];
+const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, ...(jsonld ? [jsonld] : [])];
 ---
 
 <!doctype html>
-<html lang={isEnglish ? 'en' : 'fa'} dir={isEnglish ? 'ltr' : 'rtl'}>
+<html lang={locale} dir={isEnglish ? 'ltr' : 'rtl'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,9 +48,10 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: isEnglish ? 'en'
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((item) => <link rel="alternate" hreflang={item.lang} href={item.url} />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content={isEnglish ? 'en_US' : 'fa_IR'} />
+    <meta property="og:locale" content={locale === 'fa' ? 'fa_IR' : locale === 'tr' ? 'tr_TR' : locale === 'de' ? 'de_DE' : 'en_US'} />
     <meta property="og:site_name" content="HubSourcing" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

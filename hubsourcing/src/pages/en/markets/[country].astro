@@ -23,7 +23,7 @@ const jsonld = {
   publisher: { '@id': `${SITE.url}/#organization` },
 };
 ---
-<Layout title={title} description={description} jsonld={jsonld}>
+<Layout title={title} description={description} jsonld={jsonld} alternates={market.slug === 'turkey' ? [{lang:'en',url:'https://hubsourcing.ir/en/markets/turkey/'},{lang:'tr',url:'https://hubsourcing.ir/tr/markets/turkey/'}] : market.slug === 'germany' ? [{lang:'en',url:'https://hubsourcing.ir/en/markets/germany/'},{lang:'de',url:'https://hubsourcing.ir/de/markets/germany/'}] : []}>
  <main dir="ltr" class="min-h-screen bg-white text-slate-900">
   <section class="bg-[#071B36] px-4 py-16 text-white sm:px-6 lg:py-20">
    <div class="mx-auto max-w-6xl">

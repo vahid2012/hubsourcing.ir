@@ -1,6 +1,8 @@
 ---
 import { SITE, SOURCING } from '../data/site';
-const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+const pathname = Astro.url.pathname;
+const locale = pathname.startsWith('/tr/') ? 'tr' : pathname.startsWith('/de/') ? 'de' : pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'fa';
+const isEnglish = locale !== 'fa';
 const t = (fa: string, en: string) => isEnglish ? en : fa;
 const hrefFor = (href: string) => isEnglish ? (href === '/' ? '/en/' : '/en' + href) : href;
 const year = new Date().getFullYear();
