@@ -138,6 +138,59 @@ export default {
         return json({ ok: true, id: match[1], status }, 200, allowedOrigin);
       }
     }
+
+    if (url.pathname === '/api/customs-brokers' && request.method === 'GET') {
+      const { results } = await env.DB.prepare("SELECT id, provider_type, name, company, country, city, experience_years, services, customs_ports, commodity_groups, languages, profile_description, created_at FROM customs_brokers WHERE status = 'approved' ORDER BY reviewed_at DESC LIMIT 200").all();
+      return json({ brokers: results }, 200, allowedOrigin);
+    }
+    if (url.pathname === '/api/customs-brokers' && request.method === 'POST') {
+      if (!request.headers.get('content-type')?.includes('application/json')) return json({ error: 'JSON required.' }, 415, allowedOrigin);
+      const ip = request.headers.get('CF-Connecting-IP') || '';
+      if (!ip || !env.RATE_LIMIT_SECRET) return json({ error: 'Submission protection is not configured.' }, 503, allowedOrigin);
+      const rateKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.RATE_LIMIT_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const digest = await crypto.subtle.sign('HMAC', rateKey, new TextEncoder().encode(ip));
+      const ipHash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+      const minute = Math.floor(Date.now() / 60000);
+      const rate = await env.DB.prepare('INSERT INTO submission_rate_limits (ip_hash, window_start, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, window_start) DO UPDATE SET request_count = request_count + 1 RETURNING request_count').bind(ipHash, minute).first();
+      if ((rate?.request_count || 0) > 3) return json({ error: 'تعداد ارسال بیش از حد مجاز است. کمی بعد تلاش کنید.' }, 429, allowedOrigin);
+      let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
+      if (clean(body.website, 200)) return json({ ok: true }, 202, allowedOrigin);
+      const token = clean(body.turnstileToken, 2048);
+      if (!env.TURNSTILE_SECRET || !token) return json({ error: 'تأیید امنیتی الزامی است.' }, 403, allowedOrigin);
+      const verifyBody = new FormData(); verifyBody.set('secret', env.TURNSTILE_SECRET); verifyBody.set('response', token); verifyBody.set('remoteip', ip);
+      const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: verifyBody });
+      const verifyResult = await verifyResponse.json();
+      if (verifyResult.success !== true || !['hubsourcing.ir', 'www.hubsourcing.ir'].includes(verifyResult.hostname || '') || verifyResult.action !== 'customs_broker_submit') return json({ error: 'تأیید امنیتی ناموفق بود. دوباره تلاش کنید.' }, 403, allowedOrigin);
+      const name = clean(body.name, 160), country = clean(body.country, 80), city = clean(body.city, 100);
+      const licenseNumber = clean(body.license_number, 100), issuer = clean(body.license_issuer, 160), licenseType = clean(body.license_type, 120);
+      const contactName = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp = clean(body.whatsapp_phone, 30);
+      const services = clean(body.services, 1000), languages = clean(body.languages, 500), profile = clean(body.profile_description, 3000);
+      if (name.length < 2 || !country || !city || !licenseNumber || !issuer || !licenseType || contactName.length < 2 || phone.replace(/\\D/g, '').length < 7 || whatsapp.replace(/\\D/g, '').length < 8 || !services || !languages || profile.length < 40 || !body.consent || !validEmail(clean(body.email, 160))) return json({ error: 'لطفاً اطلاعات ضروری و مجوز را کامل بررسی کنید.' }, 422, allowedOrigin);
+      const id = crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO customs_brokers (id, provider_type, name, company, country, country_code, city, experience_years, license_type, license_number, license_issuer, license_country, license_expiry, services, customs_ports, commodity_groups, languages, profile_description, contact_name, phone, whatsapp_phone, email, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'pending')")
+        .bind(id, clean(body.provider_type, 30), name, clean(body.company, 160), country, clean(body.country_code, 2), city, clean(body.experience_years, 20), licenseType, licenseNumber, issuer, clean(body.license_country, 80), clean(body.license_expiry, 20), services, clean(body.customs_ports, 1000), clean(body.commodity_groups, 1000), languages, profile, contactName, phone, whatsapp, clean(body.email, 160)).run();
+      return json({ ok: true, id, status: 'pending' }, 201, allowedOrigin);
+    }
+    if (url.pathname.startsWith('/api/admin/customs-brokers')) {
+      const auth = request.headers.get('Authorization') || '';
+      if (!env.ADMIN_TOKEN || auth !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: 'Unauthorized.' }, 401, allowedOrigin);
+      if (url.pathname === '/api/admin/customs-brokers' && request.method === 'GET') {
+        const status = clean(url.searchParams.get('status') || 'pending', 16);
+        if (!['pending', 'approved', 'rejected', 'archived'].includes(status)) return json({ error: 'Invalid status.' }, 422, allowedOrigin);
+        const { results } = await env.DB.prepare('SELECT * FROM customs_brokers WHERE status = ? ORDER BY created_at DESC LIMIT 300').bind(status).all();
+        return json({ brokers: results }, 200, allowedOrigin);
+      }
+      const match = url.pathname.match(/^\\/api\\/admin\\/customs-brokers\\/([0-9a-f-]{36})$/i);
+      if (match && request.method === 'PATCH') {
+        let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
+        const status = clean(body.status, 16), note = clean(body.reviewer_note, 1000);
+        if (!['pending', 'approved', 'rejected', 'archived'].includes(status)) return json({ error: 'Invalid status.' }, 422, allowedOrigin);
+        const result = await env.DB.prepare('UPDATE customs_brokers SET status = ?, reviewer_note = ?, reviewed_at = CURRENT_TIMESTAMP WHERE id = ?').bind(status, note, match[1]).run();
+        if (!result.meta.changes) return json({ error: 'Broker application not found.' }, 404, allowedOrigin);
+        return json({ ok: true, id: match[1], status }, 200, allowedOrigin);
+      }
+    }
+
     return json({ error: 'Not found.' }, 404, allowedOrigin);
   }
 };
