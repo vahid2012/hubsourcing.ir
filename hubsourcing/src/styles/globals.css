@@ -278,3 +278,17 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Responsive safety rails for narrow screens and long Persian/English strings. */
+@layer base {
+  body { overflow-x: clip; }
+  main, section, footer, header { min-width: 0; }
+  p, li, a, h1, h2, h3, h4 { overflow-wrap: break-word; }
+  input, select, textarea { min-width: 0; max-width: 100%; }
+  img, video, iframe { max-width: 100%; }
+}
+@media (max-width: 639px) {
+  h1 { hyphens: none; }
+  table { max-width: 100%; }
+}
