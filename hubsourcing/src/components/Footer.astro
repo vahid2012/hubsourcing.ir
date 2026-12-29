@@ -10,20 +10,7 @@ const year = new Date().getFullYear();
 <footer dir={isEnglish ? 'ltr' : 'rtl'} class="relative isolate overflow-hidden bg-[#06172d] text-white">
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(31,91,145,.42),transparent_48%),radial-gradient(ellipse_at_bottom_left,rgba(214,111,43,.16),transparent_42%)]"></div>
   <div class="mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 lg:px-8 lg:pt-16">
-    <section class="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-[#143b62] via-[#102e50] to-[#0b2340] p-6 shadow-2xl shadow-black/20 sm:p-8 lg:p-10">
-      <div aria-hidden="true" class="absolute -end-12 -top-20 h-56 w-56 rounded-full border border-white/10"></div>
-      <div aria-hidden="true" class="absolute -end-2 -top-10 h-36 w-36 rounded-full border border-white/10"></div>
-      <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div class="max-w-2xl">
-          <span class="inline-flex items-center gap-2 rounded-full border border-orange-300/25 bg-orange-300/10 px-3 py-1.5 text-[10px] font-black tracking-[.16em] text-orange-200">HUBSOURCING · IRAN B2B</span>
-          <h2 class="mt-4 text-xl font-black leading-relaxed sm:text-2xl lg:text-3xl">{t('مسیر همکاری تجاری‌تان را از اینجا آغاز کنید','Start your next business connection here')}</h2>
-          <p class="mt-2 max-w-xl text-sm leading-8 text-blue-100/75">{t('برای منبع‌یابی، تأمین عمده یا معرفی محصولات ایرانی با تیم هاب‌سورسینگ در ارتباط باشید.','Connect with HubSourcing for sourcing, wholesale supply and introducing Iranian products.')}</p>
-        </div>
-        <div class="flex w-full flex-col gap-3 sm:flex-row md:w-auto md:shrink-0">
-          <a href={hrefFor('/marketplace/submit/')} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-400">{t('＋ ثبت آگهی رایگان','＋ Post a free listing')}</a>
-        </div>
-      </div>
-    </section>
+
 
     <section aria-label={t('دایرکتوری تأمین‌کنندگان','Supplier directory')} class="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[.045] p-4 sm:p-5">
       <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
