@@ -161,6 +161,129 @@ const homeJsonLd = {
 >
   <main class="overflow-hidden bg-white text-slate-900">
 
+    <!-- BUYER & SUPPLIER LIVE DIRECTORIES -->
+    <section aria-labelledby="trade-stream-title" class="relative overflow-hidden bg-gradient-to-b from-[#071B36] via-[#0B2345] to-[#F3F6FB] py-7 sm:py-9">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto mb-6 max-w-3xl text-center">
+          <span class="text-xs font-extrabold tracking-[.2em] text-orange-300">B2B TRADE NETWORK</span>
+          <h2 id="trade-stream-title" class="mt-2 text-2xl font-black leading-relaxed text-white sm:text-3xl">نبض زنده بازار هاب‌سورسینگ</h2>
+          <p class="mt-2 text-sm leading-7 text-slate-300">درخواست‌های خرید و تازه‌ترین آگهی‌های منتشرشده؛ به‌روزرسانی‌شونده و همیشه در حرکت.</p>
+        </div>
+
+        <div class="space-y-4">
+          <section aria-labelledby="buyer-stream-title" class="trade-panel trade-panel--buyers overflow-hidden rounded-[1.75rem] border border-blue-100 bg-white p-4 shadow-[0_18px_55px_rgba(0,0,0,.16)] sm:p-5">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-xl text-blue-800">↙</span>
+                <div>
+                  <h3 id="buyer-stream-title" class="font-black text-[#102B4D]">خریداران و درخواست‌های خرید</h3>
+                  <p class="mt-1 text-xs text-slate-500">فرصت‌های اعلام‌شده برای تأمین کالا</p>
+                </div>
+              </div>
+              <a href="/buyers/" class="text-xs font-extrabold text-blue-800 transition hover:text-orange-600">همه خریداران ←</a>
+            </div>
+            <div class="trade-marquee" dir="rtl" aria-label="فهرست متحرک درخواست‌های خریداران">
+              <div class="trade-marquee__track trade-marquee__track--buyers">
+                {BUYERS.map((item) => (
+                  <a href={item.href} class="trade-list-item trade-list-item--buyer">
+                    <span class="trade-list-item__dot"></span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
+                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
+                    </span>
+                    <span class="ms-2 text-blue-700" aria-hidden="true">←</span>
+                  </a>
+                ))}
+                {BUYERS.map((item) => (
+                  <a href={item.href} tabindex="-1" aria-hidden="true" class="trade-list-item trade-list-item--buyer">
+                    <span class="trade-list-item__dot"></span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
+                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
+                    </span>
+                    <span class="ms-2 text-blue-700" aria-hidden="true">←</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="supplier-stream-title" class="trade-panel trade-panel--listings overflow-hidden rounded-[1.75rem] border border-orange-100 bg-white p-5 shadow-[0_18px_55px_rgba(15,39,72,.09)] sm:p-7">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-50 text-xl text-orange-700">▤</span>
+                <div>
+                  <h3 id="supplier-stream-title" class="font-black text-[#102B4D]">آگهی‌های ثبت‌شده</h3>
+                  <p class="mt-1 text-xs text-slate-500">عنوان تازه‌ترین آگهی‌های تأیید و منتشرشده در بازار</p>
+                </div>
+              </div>
+              <a href="/marketplace/" class="text-xs font-extrabold text-orange-700 transition hover:text-blue-800">مشاهده همه آگهی‌ها ←</a>
+            </div>
+            <div class="trade-marquee" dir="rtl" aria-label="عنوان آگهی‌های ثبت‌شده">
+              <div class="trade-marquee__track trade-marquee__track--suppliers" data-home-listings>
+                <span class="trade-list-item trade-list-item--supplier"><span class="trade-list-item__dot"></span><strong class="text-sm text-slate-500">در حال دریافت آگهی‌های منتشرشده…</strong></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .trade-panel{position:relative;isolation:isolate}
+      .trade-panel::before{content:"";position:absolute;inset:0 0 auto;height:4px;z-index:-1}
+      .trade-panel--buyers::before{background:linear-gradient(90deg,#2563eb,#60a5fa,#bfdbfe)}
+      .trade-panel--listings::before{background:linear-gradient(90deg,#ea580c,#fb923c,#fed7aa)}
+      .trade-panel--buyers{background:radial-gradient(ellipse at 95% 0%,rgba(219,234,254,.55),transparent 38%),#fff}
+      .trade-panel--listings{background:radial-gradient(ellipse at 95% 0%,rgba(255,237,213,.65),transparent 38%),#fff}
+      .trade-marquee{overflow:hidden;position:relative;width:100%;padding:.2rem 0;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+      .trade-marquee__track{display:flex;width:max-content;gap:.9rem;padding:.45rem .2rem;will-change:transform}
+      .trade-marquee__track--buyers{animation:trade-scroll-right 58s linear infinite}
+      .trade-marquee__track--suppliers{animation:trade-scroll-left 64s linear infinite}
+      .trade-list-item{display:flex;flex:0 0 18rem;min-height:5rem;align-items:center;gap:.85rem;border:1px solid #e5eaf1;border-radius:1.15rem;background:rgba(255,255,255,.92);padding:1rem 1.1rem;text-decoration:none;box-shadow:0 5px 16px rgba(15,39,72,.035);transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease}
+      .trade-list-item:hover{transform:translateY(-3px);border-color:#93b4e5;background:#fff;box-shadow:0 12px 24px rgba(15,39,72,.09)}
+      .trade-list-item--supplier:hover{border-color:#fdba74}
+      .trade-list-item__dot{width:.6rem;height:.6rem;flex:0 0 .6rem;border-radius:999px;background:#3978d7;box-shadow:0 0 0 5px #eaf2ff}
+      .trade-list-item--supplier .trade-list-item__dot{background:#ea8a2f;box-shadow:0 0 0 5px #fff2e5}
+      .trade-marquee:hover .trade-marquee__track,.trade-marquee:focus-within .trade-marquee__track{animation-play-state:paused}
+      @keyframes trade-scroll-right{from{transform:translateX(0)}to{transform:translateX(50%)}}
+      @keyframes trade-scroll-left{from{transform:translateX(50%)}to{transform:translateX(0)}}
+      @media(max-width:640px){.trade-list-item{flex-basis:15.5rem;min-height:4.7rem}.trade-marquee__track--buyers{animation-duration:48s}.trade-marquee__track--suppliers{animation-duration:54s}}
+      @media(prefers-reduced-motion:reduce){.trade-marquee{overflow-x:auto;mask-image:none}.trade-marquee__track{animation:none!important}}
+    </style>
+    <script>
+      type HomeListing={id?:string|number;title?:string;listing_type?:string;category?:string};
+      const homeListingTrack=document.querySelector<HTMLElement>('[data-home-listings]');
+      if(homeListingTrack){
+        fetch('/api/listings',{headers:{Accept:'application/json'}})
+          .then((response)=>{if(!response.ok)throw new Error('Listings unavailable');return response.json()})
+          .then((data)=>{
+            const listings:HomeListing[]=Array.isArray(data.listings)?data.listings:[];
+            const visible=listings.filter((item)=>item.title&&item.id);
+            homeListingTrack.replaceChildren();
+            if(!visible.length){const empty=document.createElement('span');empty.className='trade-list-item trade-list-item--supplier';empty.textContent='هنوز آگهی منتشرشده‌ای برای نمایش وجود ندارد.';homeListingTrack.append(empty);return}
+            const makeCard=(item:HomeListing,duplicate=false)=>{
+              const link=document.createElement('a');
+              const slug=String(item.title||'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\\p{Script=Arabic}\\p{Letter}\\p{Number}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,90)||'listing';
+              link.href='/marketplace/listing/'+slug+'-'+encodeURIComponent(String(item.id))+'/';
+              link.className='trade-list-item trade-list-item--supplier';
+              if(duplicate){link.tabIndex=-1;link.setAttribute('aria-hidden','true')}
+              const dot=document.createElement('span');dot.className='trade-list-item__dot';link.append(dot);
+              const body=document.createElement('span');body.className='min-w-0 flex-1';
+              const heading=document.createElement('strong');heading.className='block truncate text-sm font-extrabold text-[#102B4D]';heading.textContent=item.title||'آگهی بدون عنوان';body.append(heading);
+              const meta=document.createElement('span');meta.className='mt-1 block text-xs text-slate-500';meta.textContent=(item.listing_type==='buy'?'درخواست خرید':'پیشنهاد فروش')+(item.category?' · '+item.category:'');body.append(meta);link.append(body);
+              const arrow=document.createElement('span');arrow.className='ms-2 text-orange-700';arrow.textContent='←';arrow.setAttribute('aria-hidden','true');link.append(arrow);return link;
+            };
+            visible.forEach((item)=>homeListingTrack.append(makeCard(item)));
+            visible.forEach((item)=>homeListingTrack.append(makeCard(item,true)));
+          })
+          .catch(()=>{
+            homeListingTrack.replaceChildren();
+            const link=document.createElement('a');link.href='/marketplace/';link.className='trade-list-item trade-list-item--supplier';link.textContent='مشاهده آگهی‌های بازار ←';homeListingTrack.append(link);
+          });
+      }
+    </script>
+
     <!-- HERO -->
     <section aria-labelledby="home-title" class="relative isolate overflow-hidden bg-[#071B36] text-white">
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.16]" style="background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:56px 56px"></div>
@@ -418,129 +541,6 @@ const homeJsonLd = {
         </div>
       </div>
     </section>
-
-    <!-- BUYER & SUPPLIER LIVE DIRECTORIES -->
-    <section aria-labelledby="trade-stream-title" class="relative overflow-hidden bg-[#F3F6FB] py-16 sm:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mx-auto mb-10 max-w-3xl text-center">
-          <span class="text-xs font-extrabold tracking-[.2em] text-orange-600">B2B TRADE NETWORK</span>
-          <h2 id="trade-stream-title" class="mt-3 text-3xl font-black leading-relaxed text-[#0B2345] sm:text-4xl">نبض زنده بازار هاب‌سورسینگ</h2>
-          <p class="mt-3 text-sm leading-8 text-slate-600">درخواست‌های خرید و تازه‌ترین آگهی‌های منتشرشده؛ به‌روزرسانی‌شونده و همیشه در حرکت.</p>
-        </div>
-
-        <div class="space-y-6">
-          <section aria-labelledby="buyer-stream-title" class="trade-panel trade-panel--buyers overflow-hidden rounded-[1.75rem] border border-blue-100 bg-white p-5 shadow-[0_18px_55px_rgba(15,39,72,.09)] sm:p-7">
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-xl text-blue-800">↙</span>
-                <div>
-                  <h3 id="buyer-stream-title" class="font-black text-[#102B4D]">خریداران و درخواست‌های خرید</h3>
-                  <p class="mt-1 text-xs text-slate-500">فرصت‌های اعلام‌شده برای تأمین کالا</p>
-                </div>
-              </div>
-              <a href="/buyers/" class="text-xs font-extrabold text-blue-800 transition hover:text-orange-600">همه خریداران ←</a>
-            </div>
-            <div class="trade-marquee" dir="rtl" aria-label="فهرست متحرک درخواست‌های خریداران">
-              <div class="trade-marquee__track trade-marquee__track--buyers">
-                {BUYERS.map((item) => (
-                  <a href={item.href} class="trade-list-item trade-list-item--buyer">
-                    <span class="trade-list-item__dot"></span>
-                    <span class="min-w-0">
-                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
-                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
-                    </span>
-                    <span class="ms-2 text-blue-700" aria-hidden="true">←</span>
-                  </a>
-                ))}
-                {BUYERS.map((item) => (
-                  <a href={item.href} tabindex="-1" aria-hidden="true" class="trade-list-item trade-list-item--buyer">
-                    <span class="trade-list-item__dot"></span>
-                    <span class="min-w-0">
-                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
-                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
-                    </span>
-                    <span class="ms-2 text-blue-700" aria-hidden="true">←</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section aria-labelledby="supplier-stream-title" class="trade-panel trade-panel--listings overflow-hidden rounded-[1.75rem] border border-orange-100 bg-white p-5 shadow-[0_18px_55px_rgba(15,39,72,.09)] sm:p-7">
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-50 text-xl text-orange-700">▤</span>
-                <div>
-                  <h3 id="supplier-stream-title" class="font-black text-[#102B4D]">آگهی‌های ثبت‌شده</h3>
-                  <p class="mt-1 text-xs text-slate-500">عنوان تازه‌ترین آگهی‌های تأیید و منتشرشده در بازار</p>
-                </div>
-              </div>
-              <a href="/marketplace/" class="text-xs font-extrabold text-orange-700 transition hover:text-blue-800">مشاهده همه آگهی‌ها ←</a>
-            </div>
-            <div class="trade-marquee" dir="rtl" aria-label="عنوان آگهی‌های ثبت‌شده">
-              <div class="trade-marquee__track trade-marquee__track--suppliers" data-home-listings>
-                <span class="trade-list-item trade-list-item--supplier"><span class="trade-list-item__dot"></span><strong class="text-sm text-slate-500">در حال دریافت آگهی‌های منتشرشده…</strong></span>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <style>
-      .trade-panel{position:relative;isolation:isolate}
-      .trade-panel::before{content:"";position:absolute;inset:0 0 auto;height:4px;z-index:-1}
-      .trade-panel--buyers::before{background:linear-gradient(90deg,#2563eb,#60a5fa,#bfdbfe)}
-      .trade-panel--listings::before{background:linear-gradient(90deg,#ea580c,#fb923c,#fed7aa)}
-      .trade-panel--buyers{background:radial-gradient(ellipse at 95% 0%,rgba(219,234,254,.55),transparent 38%),#fff}
-      .trade-panel--listings{background:radial-gradient(ellipse at 95% 0%,rgba(255,237,213,.65),transparent 38%),#fff}
-      .trade-marquee{overflow:hidden;position:relative;width:100%;padding:.2rem 0;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
-      .trade-marquee__track{display:flex;width:max-content;gap:.9rem;padding:.45rem .2rem;will-change:transform}
-      .trade-marquee__track--buyers{animation:trade-scroll-right 58s linear infinite}
-      .trade-marquee__track--suppliers{animation:trade-scroll-left 64s linear infinite}
-      .trade-list-item{display:flex;flex:0 0 18rem;min-height:5rem;align-items:center;gap:.85rem;border:1px solid #e5eaf1;border-radius:1.15rem;background:rgba(255,255,255,.92);padding:1rem 1.1rem;text-decoration:none;box-shadow:0 5px 16px rgba(15,39,72,.035);transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease}
-      .trade-list-item:hover{transform:translateY(-3px);border-color:#93b4e5;background:#fff;box-shadow:0 12px 24px rgba(15,39,72,.09)}
-      .trade-list-item--supplier:hover{border-color:#fdba74}
-      .trade-list-item__dot{width:.6rem;height:.6rem;flex:0 0 .6rem;border-radius:999px;background:#3978d7;box-shadow:0 0 0 5px #eaf2ff}
-      .trade-list-item--supplier .trade-list-item__dot{background:#ea8a2f;box-shadow:0 0 0 5px #fff2e5}
-      .trade-marquee:hover .trade-marquee__track,.trade-marquee:focus-within .trade-marquee__track{animation-play-state:paused}
-      @keyframes trade-scroll-right{from{transform:translateX(0)}to{transform:translateX(50%)}}
-      @keyframes trade-scroll-left{from{transform:translateX(50%)}to{transform:translateX(0)}}
-      @media(max-width:640px){.trade-list-item{flex-basis:15.5rem;min-height:4.7rem}.trade-marquee__track--buyers{animation-duration:48s}.trade-marquee__track--suppliers{animation-duration:54s}}
-      @media(prefers-reduced-motion:reduce){.trade-marquee{overflow-x:auto;mask-image:none}.trade-marquee__track{animation:none!important}}
-    </style>
-    <script>
-      type HomeListing={id?:string|number;title?:string;listing_type?:string;category?:string};
-      const homeListingTrack=document.querySelector<HTMLElement>('[data-home-listings]');
-      if(homeListingTrack){
-        fetch('/api/listings',{headers:{Accept:'application/json'}})
-          .then((response)=>{if(!response.ok)throw new Error('Listings unavailable');return response.json()})
-          .then((data)=>{
-            const listings:HomeListing[]=Array.isArray(data.listings)?data.listings:[];
-            const visible=listings.filter((item)=>item.title&&item.id);
-            homeListingTrack.replaceChildren();
-            if(!visible.length){const empty=document.createElement('span');empty.className='trade-list-item trade-list-item--supplier';empty.textContent='هنوز آگهی منتشرشده‌ای برای نمایش وجود ندارد.';homeListingTrack.append(empty);return}
-            const makeCard=(item:HomeListing,duplicate=false)=>{
-              const link=document.createElement('a');
-              const slug=String(item.title||'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\\p{Script=Arabic}\\p{Letter}\\p{Number}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,90)||'listing';
-              link.href='/marketplace/listing/'+slug+'-'+encodeURIComponent(String(item.id))+'/';
-              link.className='trade-list-item trade-list-item--supplier';
-              if(duplicate){link.tabIndex=-1;link.setAttribute('aria-hidden','true')}
-              const dot=document.createElement('span');dot.className='trade-list-item__dot';link.append(dot);
-              const body=document.createElement('span');body.className='min-w-0 flex-1';
-              const heading=document.createElement('strong');heading.className='block truncate text-sm font-extrabold text-[#102B4D]';heading.textContent=item.title||'آگهی بدون عنوان';body.append(heading);
-              const meta=document.createElement('span');meta.className='mt-1 block text-xs text-slate-500';meta.textContent=(item.listing_type==='buy'?'درخواست خرید':'پیشنهاد فروش')+(item.category?' · '+item.category:'');body.append(meta);link.append(body);
-              const arrow=document.createElement('span');arrow.className='ms-2 text-orange-700';arrow.textContent='←';arrow.setAttribute('aria-hidden','true');link.append(arrow);return link;
-            };
-            visible.forEach((item)=>homeListingTrack.append(makeCard(item)));
-            visible.forEach((item)=>homeListingTrack.append(makeCard(item,true)));
-          })
-          .catch(()=>{
-            homeListingTrack.replaceChildren();
-            const link=document.createElement('a');link.href='/marketplace/';link.className='trade-list-item trade-list-item--supplier';link.textContent='مشاهده آگهی‌های بازار ←';homeListingTrack.append(link);
-          });
-      }
-    </script>
 
     <!-- BUYER REQUESTS -->
     <section class="py-20 lg:py-24">
