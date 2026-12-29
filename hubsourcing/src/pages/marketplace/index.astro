@@ -69,14 +69,31 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
       let listings: Listing[] = [];
       const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
       search.value = initialQuery;
-      let googleFallbackRequested = Boolean(initialQuery);
 
-      const norm = (value: unknown) => String(value ?? '').trim().toLocaleLowerCase('fa');
-      function goToGoogleFallback(query: string) {
-        const term = query.trim();
-        if (!term || !googleFallbackRequested) return;
-        const googleUrl = 'https://www.google.com/search?q=' + encodeURIComponent('site:hubsourcing.ir ' + term);
-        window.location.replace(googleUrl);
+      const norm = (value: unknown) => String(value ?? '').normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200e\u200f]/g, '').trim().toLocaleLowerCase('fa');
+      function addEmptyState(query: string) {
+        const empty = document.createElement('div');
+        empty.className = 'col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center';
+        const title = document.createElement('p');
+        title.className = 'font-extrabold text-slate-800';
+        title.textContent = 'نتیجه‌ای با این مشخصات پیدا نشد';
+        const note = document.createElement('p');
+        note.className = 'mt-2 text-sm leading-7 text-slate-500';
+        note.textContent = 'عبارت جست‌وجو یا فیلترها را تغییر دهید؛ همچنین می‌توانید درخواست تأمین این کالا را ثبت کنید.';
+        const actions = document.createElement('div');
+        actions.className = 'mt-5 flex flex-wrap justify-center gap-3';
+        const clear = document.createElement('button');
+        clear.type = 'button';
+        clear.className = 'rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50';
+        clear.textContent = 'پاک‌کردن جست‌وجو';
+        clear.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; render(); search.focus(); });
+        const request = document.createElement('a');
+        request.href = '/marketplace/submit/?type=buy' + (query ? '&title=' + encodeURIComponent(query) : '');
+        request.className = 'rounded-xl bg-[#071b36] px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-600';
+        request.textContent = 'ثبت درخواست تأمین';
+        actions.append(clear, request);
+        empty.append(title, note, actions);
+        root.append(empty);
       }
       function fillOptions(select: HTMLSelectElement, values: string[], first: string) {
         select.replaceChildren(new Option(first, ''));
@@ -91,27 +108,26 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
         });
         count.textContent = filtered.length + ' آگهی از ' + listings.length + ' آگهی';
         root.replaceChildren();
-        if (!filtered.length) { count.textContent = 'نتیجه‌ای پیدا نشد؛ انتقال به نتایج گوگل...'; root.replaceChildren(); goToGoogleFallback(search.value); if (!googleFallbackRequested) { const empty = document.createElement('p'); empty.className = 'col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600'; empty.textContent = 'برای جست‌وجوی صفحات ایندکس‌شدهٔ سایت در گوگل، عبارت را وارد کرده و کلید Enter را بزنید.'; root.append(empty); } return; }
+        if (!filtered.length) { count.textContent = '۰ آگهی یافت شد'; root.replaceChildren(); addEmptyState(search.value.trim()); return; }
         filtered.forEach(item => {
-          const card = document.createElement('article'); card.className = 'rounded-xl border border-slate-200 bg-white p-5 shadow-sm';
-          const tag = document.createElement('p'); tag.className = 'text-xs font-bold text-orange-700'; tag.textContent = (item.listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش') + (item.category ? ' · ' + item.category : '');
-          const heading = document.createElement('h3'); heading.className = 'mt-3 text-lg font-extrabold'; heading.textContent = item.title || 'بدون عنوان';
-          const desc = document.createElement('p'); desc.className = 'mt-2 text-sm leading-7 text-slate-600'; desc.textContent = item.description || '';
-          const meta = document.createElement('p'); meta.className = 'mt-4 text-xs text-slate-500'; const publishedDate = item.reviewed_at ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'long', timeZone: 'Asia/Tehran' }).format(new Date(item.reviewed_at.includes('Z') || /[+-]\d\d:\d\d$/.test(item.reviewed_at) ? item.reviewed_at : item.reviewed_at.replace(' ', 'T') + 'Z')) : ''; meta.textContent = [item.quantity, item.unit, (item.country_code ? countryFlag(item.country_code) + ' ' : '') + [item.city || item.location, item.country].filter(Boolean).join('، '), publishedDate ? 'تاریخ انتشار: ' + publishedDate : ''].filter(Boolean).join(' · ');
-          const detail = document.createElement('a'); detail.className = 'mt-4 inline-block text-sm font-bold text-orange-700'; const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\\p{Script=Arabic}\\p{Letter}\\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
+          const card = document.createElement('article'); card.className = 'group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg';
+          const tag = document.createElement('p'); tag.className = 'inline-flex w-fit rounded-full bg-orange-50 px-3 py-1.5 text-xs font-extrabold text-orange-800'; tag.textContent = item.listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش';
+          const heading = document.createElement('h3'); heading.className = 'mt-4 text-lg font-extrabold leading-8 text-slate-900 group-hover:text-orange-800'; heading.textContent = item.title || 'بدون عنوان';
+          const desc = document.createElement('p'); desc.className = 'mt-2 line-clamp-3 min-h-[5.25rem] text-sm leading-7 text-slate-600'; desc.textContent = item.description || 'برای دریافت اطلاعات تکمیلی و شرایط همکاری، جزئیات آگهی را مشاهده کنید.';
+          const meta = document.createElement('p'); meta.className = 'mt-4 border-t border-slate-100 pt-3 text-xs leading-6 text-slate-500'; const publishedDate = item.reviewed_at ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'long', timeZone: 'Asia/Tehran' }).format(new Date(item.reviewed_at.includes('Z') || /[+-]\d\d:\d\d$/.test(item.reviewed_at) ? item.reviewed_at : item.reviewed_at.replace(' ', 'T') + 'Z')) : ''; meta.textContent = [item.quantity, item.unit, (item.country_code ? countryFlag(item.country_code) + ' ' : '') + [item.city || item.location, item.country].filter(Boolean).join('، '), publishedDate ? 'تاریخ انتشار: ' + publishedDate : ''].filter(Boolean).join(' · ');
+          const detail = document.createElement('a'); detail.className = 'mt-5 inline-flex items-center justify-center rounded-xl bg-[#071b36] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500'; const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\\p{Script=Arabic}\\p{Letter}\\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
           detail.href = item.id ? '/marketplace/listing/' + slug + '-' + encodeURIComponent(String(item.id)) + '/' : '/contact/'; detail.textContent = item.id ? 'مشاهده جزئیات آگهی ←' : 'استعلام از دفتر هاب‌سورسینگ ←';
           card.append(tag, heading, desc, meta, detail); root.append(card);
         });
       }
-      [search, typeFilter, categoryFilter, cityFilter].forEach(el => el.addEventListener('input', () => { if (el === search) googleFallbackRequested = false; render(); }));
-      search.addEventListener('change', () => { googleFallbackRequested = true; render(); });
+      [search, typeFilter, categoryFilter, cityFilter].forEach(el => el.addEventListener('input', render));
       document.querySelector<HTMLButtonElement>('#listing-reset')!.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; render(); });
       fetch('/api/listings').then(r => { if (!r.ok) throw new Error('API unavailable'); return r.json(); }).then(data => {
         listings = Array.isArray(data.listings) ? data.listings : [];
         fillOptions(categoryFilter, listings.map(x => x.category || ''), 'همه دسته‌ها');
         fillOptions(cityFilter, listings.map(x => x.city || x.location || ''), 'همه شهرها');
         render();
-      }).catch(() => { if (search.value.trim() && googleFallbackRequested) { goToGoogleFallback(search.value); return; } count.textContent = 'دریافت آگهی‌ها ممکن نشد'; root.replaceChildren(); const empty = document.createElement('p'); empty.className = 'col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600'; empty.textContent = 'سامانه آگهی‌ها موقتاً در دسترس نیست. برای جست‌وجوی عبارت در گوگل، کلید Enter را بزنید.'; root.append(empty); });
+      }).catch(() => { count.textContent = 'دریافت آگهی‌ها ممکن نشد'; root.replaceChildren(); const empty = document.createElement('p'); empty.className = 'col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600'; empty.textContent = 'سامانه آگهی‌ها موقتاً در دسترس نیست. برای جست‌وجوی عبارت در گوگل، کلید Enter را بزنید.'; root.append(empty); });
     </script>
   </main>
 </Layout>
