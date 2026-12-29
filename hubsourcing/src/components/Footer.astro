@@ -3,6 +3,9 @@ import { SITE, SOURCING } from '../data/site';
 const pathname = Astro.url.pathname;
 const locale = pathname.startsWith('/tr/') ? 'tr' : pathname.startsWith('/de/') ? 'de' : pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'fa';
 const isEnglish = locale !== 'fa';
+const englishDigits = (value: string | number) => String(value).replace(/[۰-۹٠-٩]/g, (digit) => String(digit.charCodeAt(0) >= 0x06f0 && digit.charCodeAt(0) <= 0x06f9 ? digit.charCodeAt(0) - 0x06f0 : digit.charCodeAt(0) - 0x0660));
+const mobilePhoneDisplay = isEnglish ? englishDigits(SITE.mobilePhone) : SITE.mobilePhone;
+const officePhoneDisplay = isEnglish ? englishDigits(SITE.officePhone) : SITE.officePhone;
 const t = (fa: string, en: string) => isEnglish ? en : fa;
 const hrefFor = (href: string) => isEnglish ? (href === '/' ? '/en/' : '/en' + href) : href;
 const year = new Date().getFullYear();
@@ -34,9 +37,9 @@ const year = new Date().getFullYear();
       <div class="min-w-0">
         <h3 class="mb-4 flex items-center gap-2 text-sm font-extrabold"><span class="h-5 w-1 rounded-full bg-orange-400"></span>{t('ارتباط با ما','Get in touch')}</h3>
         <ul class="space-y-3 text-sm text-blue-100/70">
-          <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">☎</span><a class="min-w-0 break-all transition hover:text-white" href={`tel:${SITE.mobilePhone}`} dir="ltr">{SITE.mobilePhone}</a></li>
+          <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">☎</span><a class="min-w-0 break-all transition hover:text-white" href={`tel:${SITE.mobilePhone}`} dir="ltr">{mobilePhoneDisplay}</a></li>
           <li class="flex min-w-0 items-center gap-3"><svg class="h-5 w-5 shrink-0 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.045 0C5.463 0 .104 5.359.101 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.582 0 11.94-5.359 11.944-11.893A11.821 11.821 0 0020.52 3.449 11.94 11.94 0 0012.045 0z"/></svg><a class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#25D366]/25 bg-[#25D366]/10 text-[#25D366] transition hover:bg-[#25D366]/20 hover:text-[#5be58d]" href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={t('ارتباط در واتساپ','Contact on WhatsApp')} title="WhatsApp"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.045 0C5.463 0 .104 5.359.101 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.582 0 11.94-5.359 11.944-11.893A11.821 11.821 0 0020.52 3.449 11.94 11.94 0 0012.045 0z"/></svg></a></li>
-          <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">⌖</span><a class="min-w-0 break-all transition hover:text-white" href={`tel:${SITE.officePhone}`} dir="ltr">{SITE.officePhone}</a></li>
+          <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">⌖</span><a class="min-w-0 break-all transition hover:text-white" href={`tel:${SITE.officePhone}`} dir="ltr">{officePhoneDisplay}</a></li>
           <li class="flex min-w-0 items-start gap-3"><span class="mt-0.5 text-orange-300">@</span><a class="min-w-0 break-all transition hover:text-white" href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></li>
           <li class="flex items-start gap-3 leading-7"><span class="mt-1 text-orange-300">⌖</span><span>{t(SITE.address,'Tila Street, Azadegan Street, Urmia, West Azerbaijan, Iran')}</span></li>
         </ul>
@@ -55,7 +58,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="flex flex-col gap-3 pt-6 text-center text-[11px] text-blue-100/45 sm:flex-row sm:items-center sm:justify-between sm:text-start">
-      <p>© {year} HubSourcing. {t('همه حقوق محفوظ است.','All rights reserved.')}</p>
+      <p>© {isEnglish ? englishDigits(year) : year} HubSourcing. {t('همه حقوق محفوظ است.','All rights reserved.')}</p>
       <p>{t('شبکه منبع‌یابی و ارتباطات تجاری ایران','Iran sourcing & business network')}</p>
     </div>
   </div>
