@@ -73,13 +73,23 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         for (const [label, value] of rows) details.append(el('p', '', label + ': ' + value));
         const note = document.createElement('textarea'); note.className = 'mt-4 w-full rounded-xl border border-slate-300 p-3'; note.rows = 2; note.placeholder = 'یادداشت داخلی مدیر (اختیاری)';
         const actions = el('div', 'mt-4 flex flex-wrap gap-2');
-        if (currentStatus === 'approved') {
-          const editTitle = document.createElement('input'); editTitle.value = item.title || ''; editTitle.className = 'mt-4 w-full rounded-xl border border-slate-300 p-3'; editTitle.placeholder = 'عنوان آگهی';
-          const editDescription = document.createElement('textarea'); editDescription.value = item.description || ''; editDescription.className = 'mt-2 w-full rounded-xl border border-slate-300 p-3'; editDescription.rows = 4; editDescription.placeholder = 'توضیحات آگهی';
-          const save = el('button', 'rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold text-white', 'ذخیره ویرایش');
-          save.addEventListener('click', async () => { save.disabled = true; try { await api('/api/admin/listings/' + item.id, { method: 'PATCH', body: JSON.stringify({ status: 'approved', title: editTitle.value, description: editDescription.value, reviewer_note: note.value }) }); await load(); } catch (error) { $('#dashboard-error').textContent = error.message; save.disabled = false; } });
-          actions.append(save); card.append(editTitle, editDescription);
-        }
+        const editSection = el('section', 'mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4');
+        editSection.append(el('p', 'mb-2 text-sm font-black text-blue-900', 'ویرایش آگهی'));
+        const editTitle = document.createElement('input'); editTitle.value = item.title || ''; editTitle.className = 'w-full rounded-xl border border-slate-300 bg-white p-3'; editTitle.placeholder = 'عنوان آگهی';
+        const editDescription = document.createElement('textarea'); editDescription.value = item.description || ''; editDescription.className = 'mt-2 w-full rounded-xl border border-slate-300 bg-white p-3'; editDescription.rows = 4; editDescription.placeholder = 'توضیحات آگهی';
+        const save = el('button', 'mt-3 rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold text-white', 'ذخیره تغییرات');
+        save.addEventListener('click', async () => {
+          save.disabled = true; save.textContent = 'در حال ذخیره...';
+          try {
+            await api('/api/admin/listings/' + item.id, { method: 'PATCH', body: JSON.stringify({ status: currentStatus, title: editTitle.value, description: editDescription.value, reviewer_note: note.value }) });
+            await load();
+          } catch (error) {
+            $('#dashboard-error').textContent = error.message;
+            save.disabled = false; save.textContent = 'ذخیره تغییرات';
+          }
+        });
+        editSection.append(editTitle, editDescription, save);
+        card.append(editSection);
         for (const [status, label, cls] of (currentStatus === 'pending' ? [['approved','تأیید و انتشار','bg-emerald-700'],['rejected','رد آگهی','bg-red-700'],['archived','بایگانی','bg-slate-700']] : [['archived','خارج‌کردن از انتشار','bg-slate-700'],['rejected','رد آگهی','bg-red-700']])) {
           const button = el('button', 'rounded-lg px-4 py-2 text-sm font-bold text-white ' + cls, label);
           button.addEventListener('click', async () => {
