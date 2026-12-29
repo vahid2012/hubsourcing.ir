@@ -90,7 +90,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         });
         editSection.append(editTitle, editDescription, save);
         card.append(editSection);
-        for (const [status, label, cls] of (currentStatus === 'pending' ? [['approved','تأیید و انتشار','bg-emerald-700'],['rejected','رد آگهی','bg-red-700'],['archived','بایگانی','bg-slate-700']] : [['archived','خارج‌کردن از انتشار','bg-slate-700'],['rejected','رد آگهی','bg-red-700']])) {
+        for (const [status, label, cls] of (currentStatus === 'pending' ? [['approved','تأیید و انتشار','bg-emerald-700'],['rejected','رد آگهی','bg-red-700'],['archived','بایگانی','bg-slate-700']] : [['pending','بازگردانی به بررسی','bg-blue-700'],['archived','بایگانی','bg-slate-700'],['rejected','رد آگهی','bg-red-700']])) {
           const button = el('button', 'rounded-lg px-4 py-2 text-sm font-bold text-white ' + cls, label);
           button.addEventListener('click', async () => {
             button.disabled = true;
