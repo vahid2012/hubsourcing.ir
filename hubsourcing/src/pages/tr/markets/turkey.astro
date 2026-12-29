@@ -4,7 +4,7 @@ import { SITE } from '../../../data/site';
 const title='İran’dan Türkiye’ye Toptan Ürün Tedariki | HubSourcing';
 const description='Türkiye’deki ithalatçılar ve sanayi alıcıları için İran’dan tedarik: ürün şartnamesi, tedarikçi doğrulama, gümrük ve lojistik kontrol listesi.';
 const jsonld={'@context':'https://schema.org','@type':'WebPage',name:title,description,inLanguage:'tr-TR',about:{'@type':'Country',name:'Türkiye'},publisher:{'@id':`${SITE.url}/#organization`}};
-const alternates=[{lang:'en',url:'https://hubsourcing.ir/en/markets/turkey/'},{lang:'tr',url:'https://hubsourcing.ir/tr/markets/turkey/'}];
+const alternates=[{lang:'en',url:'https://hubsourcing.ir/en/markets/turkey/'},{lang:'tr',url:'https://hubsourcing.ir/tr/markets/turkey/'},{lang:'x-default',url:'https://hubsourcing.ir/en/markets/turkey/'}];
 ---
 <Layout title={title} description={description} locale="tr" alternates={alternates} jsonld={jsonld}>
 <main dir="ltr" class="min-h-screen bg-white text-slate-900">

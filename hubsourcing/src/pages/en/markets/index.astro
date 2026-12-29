@@ -17,7 +17,7 @@ const jsonld = {
  }))
 };
 ---
-<Layout title={title} description={description} jsonld={jsonld} alternates={[{lang:'en',url:'https://hubsourcing.ir/en/markets/'},{lang:'tr',url:'https://hubsourcing.ir/tr/markets/'},{lang:'de',url:'https://hubsourcing.ir/de/markets/'}]}>
+<Layout title={title} description={description} jsonld={jsonld} alternates={[{lang:'en',url:'https://hubsourcing.ir/en/markets/'},{lang:'tr',url:'https://hubsourcing.ir/tr/markets/'},{lang:'de',url:'https://hubsourcing.ir/de/markets/'},{lang:'x-default',url:'https://hubsourcing.ir/en/markets/'}]}>
  <main dir="ltr" class="min-h-screen bg-white text-slate-900">
   <section class="bg-[#071B36] px-4 py-16 text-white sm:px-6 lg:py-20">
    <div class="mx-auto max-w-6xl">
@@ -25,6 +25,7 @@ const jsonld = {
     <h1 class="mt-4 max-w-4xl text-3xl font-black leading-tight sm:text-5xl">Explore HubSourcing target markets</h1>
     <p class="mt-5 max-w-3xl text-base leading-8 text-slate-300">Country-specific starting points for buyers, importers and distributors evaluating supply opportunities from Iran. Each guide outlines buyer qualification, product groups to assess and checks required before a commercial commitment.</p>
     <p class="mt-4 text-sm text-slate-400">24 market and regional guides · English edition</p>
+    <div class="mt-5 flex flex-wrap gap-3 text-sm font-bold"><a class="rounded-lg border border-white/25 px-4 py-2 hover:bg-white/10" href="/tr/markets/">Türkçe · Türkiye</a><a class="rounded-lg border border-white/25 px-4 py-2 hover:bg-white/10" href="/de/markets/">Deutsch · Deutschland</a></div>
    </div>
   </section>
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
