@@ -15,15 +15,16 @@ interface Props {
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
   noIndex?: boolean;
-  locale?: 'fa' | 'en' | 'tr' | 'de';
+  locale?: 'fa' | 'en' | 'tr' | 'de' | 'ar' | 'az';
   alternates?: { lang: string; url: string }[];
 }
 
 const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website', noIndex = false, alternates = [] } = Astro.props;
 const path = Astro.url.pathname;
 const locale = Astro.props.locale ?? (path === '/en' || path.startsWith('/en/') ? 'en' : path.startsWith('/tr/') ? 'tr' : path.startsWith('/de/') ? 'de' : 'fa');
-const isEnglish = locale !== 'fa';
-const languageTag = locale === 'fa' ? 'fa-IR' : locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : 'en';
+const isEnglish = locale === 'en';
+const isLtr = ['en', 'tr', 'de', 'az'].includes(locale);
+const languageTag = locale === 'fa' ? 'fa-IR' : locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : locale === 'ar' ? 'ar' : locale === 'az' ? 'az' : 'en';
 const isHomePage = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
 
 // Accept both absolute canonical URLs and site-relative paths.
@@ -34,7 +35,7 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
 ---
 
 <!doctype html>
-<html lang={locale} dir={isEnglish ? 'ltr' : 'rtl'}>
+<html lang={locale} dir={isLtr ? 'ltr' : 'rtl'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
