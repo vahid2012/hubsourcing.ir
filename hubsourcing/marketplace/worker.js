@@ -165,7 +165,7 @@ export default {
       const licenseNumber = clean(body.license_number, 100), issuer = clean(body.license_issuer, 160), licenseType = clean(body.license_type, 120);
       const contactName = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp = clean(body.whatsapp_phone, 30);
       const services = clean(body.services, 1000), languages = clean(body.languages, 500), profile = clean(body.profile_description, 3000);
-      if (name.length < 2 || !country || !city || !licenseNumber || !issuer || !licenseType || contactName.length < 2 || phone.replace(/\\D/g, '').length < 7 || whatsapp.replace(/\\D/g, '').length < 8 || !services || !languages || profile.length < 40 || !body.consent || !validEmail(clean(body.email, 160))) return json({ error: 'لطفاً اطلاعات ضروری و مجوز را کامل بررسی کنید.' }, 422, allowedOrigin);
+      if (name.length < 2 || !country || !city || !licenseNumber || !issuer || !licenseType || contactName.length < 2 || phone.replace(/\D/g, '').length < 7 || whatsapp.replace(/\D/g, '').length < 8 || !services || !languages || profile.length < 40 || !body.consent || !validEmail(clean(body.email, 160))) return json({ error: 'لطفاً اطلاعات ضروری و مجوز را کامل بررسی کنید.' }, 422, allowedOrigin);
       const id = crypto.randomUUID();
       await env.DB.prepare("INSERT INTO customs_brokers (id, provider_type, name, company, country, country_code, city, experience_years, license_type, license_number, license_issuer, license_country, license_expiry, services, customs_ports, commodity_groups, languages, profile_description, contact_name, phone, whatsapp_phone, email, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'pending')")
         .bind(id, clean(body.provider_type, 30), name, clean(body.company, 160), country, clean(body.country_code, 2), city, clean(body.experience_years, 20), licenseType, licenseNumber, issuer, clean(body.license_country, 80), clean(body.license_expiry, 20), services, clean(body.customs_ports, 1000), clean(body.commodity_groups, 1000), languages, profile, contactName, phone, whatsapp, clean(body.email, 160)).run();
@@ -180,7 +180,7 @@ export default {
         const { results } = await env.DB.prepare('SELECT * FROM customs_brokers WHERE status = ? ORDER BY created_at DESC LIMIT 300').bind(status).all();
         return json({ brokers: results }, 200, allowedOrigin);
       }
-      const match = url.pathname.match(/^\\/api\\/admin\\/customs-brokers\\/([0-9a-f-]{36})$/i);
+      const match = url.pathname.match(/^\/api\/admin\/customs-brokers\/([0-9a-f-]{36})$/i);
       if (match && request.method === 'PATCH') {
         let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
         const status = clean(body.status, 16), note = clean(body.reviewer_note, 1000);
