@@ -19,7 +19,7 @@ const jsonld = {
   name: title,
   description,
   inLanguage: 'en',
-  about: { '@type': 'Country', name: market.name },
+  about: market.slug === 'turkey-neighbouring-markets' ? { '@type': 'Place', name: market.name } : { '@type': 'Country', name: market.name },
   publisher: { '@id': `${SITE.url}/#organization` },
 };
 ---
