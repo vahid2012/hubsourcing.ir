@@ -8,7 +8,7 @@ const alternates=[{lang:'en',url:'https://hubsourcing.ir/en/markets/united-arab-
 const jsonld={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:'ar-AE',about:{'@type':'Country',name:'United Arab Emirates'},publisher:{'@id':SITE.url+'/#organization'}};
 const products=[['polyethylene','البولي إيثيلين'],['polypropylene','البولي بروبيلين'],['pvc','راتنج PVC'],['copper','النحاس'],['aluminum-ingot','سبائك الألومنيوم'],['tomato-paste','معجون الطماطم ومكونات الغذاء'],['packaging-film','أفلام التغليف'],['glass-bottles-jars','العبوات الزجاجية']];
 const productNames:Record<string,string>={polyethylene:'البولي إيثيلين',copper:'النحاس','aluminum-ingot':'سبائك الألومنيوم','packaging-film':'أفلام التغليف'};
-const productSlugs=[polyethylene,copper,aluminum-ingot,packaging-film];
+const productSlugs=["polyethylene","copper","aluminum-ingot","packaging-film"];
 
 const steps=['تحديد ما إذا كان المشتري مستخدماً نهائياً أو موزعاً محلياً أو شركة تجارة وإعادة تصدير.','تأكيد الإمارة وميناء أو موقع الاستلام وبيانات المستورد المسجل وصاحب الرخصة.','تحديد الاستخدام النهائي والبلد المقصود في حالة إعادة التصدير قبل إعداد العرض.','تجهيز المواصفات الفنية وشهادات المنشأ والمطابقة والتسجيلات اللازمة حسب المنتج.','مراجعة الأطراف والبنوك والمستخدم النهائي وشركات الشحن والتأمين ومسار النقل قبل الالتزام.'];
 ---
