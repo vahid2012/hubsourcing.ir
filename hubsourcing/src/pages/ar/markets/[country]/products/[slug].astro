@@ -1,0 +1,17 @@
+---
+import Layout from '../../../../../layouts/Layout.astro';
+import { SITE } from '../../../../../data/site';
+import { LOCAL_MARKET_PRODUCT_GUIDES } from '../../../../../data/local-market-product-guides';
+export function getStaticPaths() {
+ return ['iraq','united-arab-emirates'].flatMap((country)=>LOCAL_MARKET_PRODUCT_GUIDES[country].map((guide)=>({params:{country,slug:guide.slug},props:{guide,country}})));
+}
+const {guide,country}=Astro.props;
+const base='/ar/markets/'+country+'/';
+const canonical='https://hubsourcing.ir'+base+'products/'+guide.slug+'/';
+const title=guide.title+' | HubSourcing';
+const description=guide.intro.slice(0,155);
+const alternates=[{lang:'ar',url:canonical},{lang:'en',url:'https://hubsourcing.ir/en/markets/'+country+'/'},{lang:'x-default',url:'https://hubsourcing.ir/en/markets/'+country+'/'}];
+const jsonld={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,inLanguage:'ar',about:{'@type':'Thing',name:guide.name},publisher:{'@id':SITE.url+'/#organization'}};
+---
+<Layout title={title} description={description} canonical={canonical} locale="ar" alternates={alternates} jsonld={jsonld}>
+<main dir="rtl" class="min-h-screen bg-slate-50 text-slate-900"><section class="bg-[#071B36] px-4 py-14 text-white"><div class="mx-auto max-w-6xl"><a href={base} class="text-sm text-orange-200">{country==='iraq'?'🇮🇶 دليل السوق العراقي':'🇦🇪 دليل سوق الإمارات'} ←</a><h1 class="mt-5 text-3xl font-black leading-relaxed sm:text-5xl">{guide.title}</h1><p class="mt-5 max-w-4xl leading-8 text-slate-300">{guide.intro}</p><a href={'/en/marketplace/submit/?type=buy&product='+guide.slug} class="mt-7 inline-flex rounded-xl bg-orange-500 px-6 py-4 font-bold text-white">إرسال طلب شراء</a></div></section><section class="mx-auto grid max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[1fr_300px]"><article class="space-y-5"><section class="rounded-2xl border bg-white p-6"><h2 class="text-xl font-black">فئات المشترين المستهدفة</h2><p class="mt-3 leading-8">{guide.buyer}</p></section><section class="rounded-2xl border bg-white p-6"><h2 class="text-xl font-black">المواصفات الفنية المطلوبة</h2><ul class="mt-4 list-disc space-y-2 pr-5 text-sm leading-7">{guide.specs.map(x=><li>{x}</li>)}</ul></section><section class="rounded-2xl border bg-white p-6"><h2 class="text-xl font-black">المستندات الواجب طلبها</h2><ul class="mt-4 list-disc space-y-2 pr-5 text-sm leading-7">{guide.docs.map(x=><li>{x}</li>)}</ul><p class="mt-5 rounded-xl bg-amber-50 p-4 text-sm leading-7"><b>مراجعة الاستيراد:</b> {guide.compliance}</p></section></article><aside class="space-y-4"><div class="rounded-2xl bg-[#102B4D] p-6 text-white"><h2 class="font-black">إعداد طلب تجاري</h2><p class="mt-3 text-sm leading-7 text-slate-200">أرسل الدرجة والكمية والوجهة والموعد المطلوب.</p><a href={'/en/marketplace/submit/?type=buy&product='+guide.slug} class="mt-4 inline-block rounded-xl bg-orange-500 px-5 py-3 font-bold">بدء الطلب</a></div><a href={base} class="block text-sm font-bold text-blue-700">العودة إلى دليل السوق ←</a></aside></section></main></Layout>
