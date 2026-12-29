@@ -45,6 +45,9 @@
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Persian reading rhythm: consistent word spacing and neutral tracking. */
+    word-spacing: 0.025em;
+    letter-spacing: 0;
   }
 
   body {
@@ -56,16 +59,39 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    line-height: 1.9;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-vazir font-bold;
     text-wrap: balance;
-    letter-spacing: -0.025em;
+    letter-spacing: 0;
+    line-height: 1.7;
   }
 
   p {
     text-wrap: pretty;
+    line-height: 1.95;
+  }
+
+  /* Keep Persian UI copy legible across cards, forms and navigation. */
+  label,
+  input,
+  select,
+  textarea,
+  button {
+    letter-spacing: 0;
+    word-spacing: 0.02em;
+  }
+
+  input,
+  select,
+  textarea {
+    line-height: 1.7;
+  }
+
+  ::placeholder {
+    opacity: 1;
   }
 
   a {
