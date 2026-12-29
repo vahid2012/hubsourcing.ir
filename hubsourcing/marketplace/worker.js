@@ -1,5 +1,5 @@
 const json = (data, status = 200, origin = '*') =>
-  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'vary': 'Origin', 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS', 'access-control-allow-headers': 'Content-Type,Authorization' } });
+  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'vary': 'Origin', 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'access-control-allow-headers': 'Content-Type,Authorization' } });
 
 const clean = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 const validEmail = (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -54,7 +54,7 @@ export default {
         return json({applications:results},200,allowedOrigin);
       }
       const match=url.pathname.match(/^\/api\/admin\/career-applications\/([0-9a-f-]{36})$/i);
-      if(match&&request.method==='PATCH'){
+      if(match&&request.method==='DELETE'){ await env.DB.prepare('DELETE FROM career_applications WHERE id=?').bind(match[1]).run(); return json({ok:true,id:match[1]},200,allowedOrigin); }\n      if(match&&request.method==='PATCH'){
         let body;try{body=await request.json();}catch{return json({error:'Invalid JSON.'},400,allowedOrigin);}
         const status=clean(body.status,16),note=clean(body.reviewer_note,1000);
         if(!['pending','approved','rejected','archived'].includes(status))return json({error:'Invalid status.'},422,allowedOrigin);
@@ -124,7 +124,7 @@ export default {
         return json({ listings: results }, 200, allowedOrigin);
       }
       const match = url.pathname.match(/^\/api\/admin\/listings\/([0-9a-f-]{36})$/i);
-      if (match && request.method === 'PATCH') {
+      if (match && request.method === 'DELETE') { await env.DB.prepare('DELETE FROM listing_events WHERE listing_id = ?').bind(match[1]).run(); const result = await env.DB.prepare('DELETE FROM listings WHERE id = ?').bind(match[1]).run(); if (!result.meta.changes) return json({ error: 'Listing not found.' }, 404, allowedOrigin); return json({ ok: true, id: match[1] }, 200, allowedOrigin); }\n      if (match && request.method === 'PATCH') {
         let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
         const status = clean(body.status, 16), note = clean(body.reviewer_note, 1000);
         if (!['pending', 'approved', 'rejected', 'archived'].includes(status)) return json({ error: 'Invalid review status.' }, 422, allowedOrigin);
@@ -181,7 +181,7 @@ export default {
         return json({ brokers: results }, 200, allowedOrigin);
       }
       const match = url.pathname.match(/^\/api\/admin\/customs-brokers\/([0-9a-f-]{36})$/i);
-      if (match && request.method === 'PATCH') {
+      if (match && request.method === 'DELETE') { const result = await env.DB.prepare('DELETE FROM customs_brokers WHERE id = ?').bind(match[1]).run(); if (!result.meta.changes) return json({ error: 'Broker application not found.' }, 404, allowedOrigin); return json({ ok: true, id: match[1] }, 200, allowedOrigin); }\n      if (match && request.method === 'PATCH') {
         let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
         const status = clean(body.status, 16), note = clean(body.reviewer_note, 1000);
         if (!['pending', 'approved', 'rejected', 'archived'].includes(status)) return json({ error: 'Invalid status.' }, 422, allowedOrigin);
