@@ -2,6 +2,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ApprovedListings from '../../components/ApprovedListings.astro';
 import { SITE } from '../../data/site';
 
 const title = 'بازار داخلی ایران | خرید عمده، فروش و تأمین محصولات';
@@ -207,6 +208,8 @@ const jsonLd = {
           ))}
         </div>
       </section>
+
+      <ApprovedListings heading="فرصت‌های تأییدشده خرید و فروش عمده" description="تمام درخواست‌های خرید و پیشنهادهای فروش تأییدشده در این فهرست زنده نمایش داده می‌شوند؛ اطلاعات با انتشار یا ویرایش آگهی به‌روزرسانی خواهد شد." />
 
       <section class="mt-16">
         <span class="text-sm font-bold text-teal-700">OUR SERVICES</span>
