@@ -1,0 +1,41 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { PRODUCT_CATEGORIES, MARKET_PRODUCTS } from '../../../data/market-products';
+const categoryCounts = PRODUCT_CATEGORIES.map((category) => ({ ...category, products: MARKET_PRODUCTS.filter((product) => product.categorySlug === category.slug) }));
+const title = 'دسته‌بندی کالاهای عمده و صنعتی | بازار B2B هاب‌سورسینگ';
+const description = 'دسته‌بندی تخصصی کالاهای عمده، مواد اولیه پتروشیمی، فلزات، محصولات کشاورزی، مواد غذایی و بسته‌بندی برای ارتباط خریداران و تأمین‌کنندگان در ایران.';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: 'https://hubsourcing.ir/marketplace/categories/',
+  inLanguage: 'fa-IR',
+  mainEntity: { '@type': 'ItemList', itemListElement: MARKET_PRODUCTS.map((product, index) => ({ '@type': 'ListItem', position: index + 1, name: product.name, url: 'https://hubsourcing.ir/marketplace/categories/' + product.slug + '/' })) }
+};
+---
+<Layout title={title} description={description} canonical="https://hubsourcing.ir/marketplace/categories/" jsonld={jsonld}>
+<main dir="rtl" class="min-h-screen bg-slate-50 text-slate-900">
+<section class="relative overflow-hidden bg-gradient-to-br from-[#071b36] via-[#10345c] to-[#174b70] text-white">
+ <div class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full border-[40px] border-white/[.04]"></div>
+ <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+  <nav aria-label="مسیر صفحه" class="text-xs text-blue-100"><a href="/" class="hover:text-white">خانه</a><span class="mx-2">/</span><a href="/marketplace/" class="hover:text-white">بازار عمده</a><span class="mx-2">/</span><span class="text-orange-200">دسته‌بندی کالاها</span></nav>
+  <span class="mt-7 inline-flex rounded-full border border-orange-200/30 bg-orange-300/10 px-4 py-2 text-xs font-bold text-orange-200">HUBSOURCING · B2B PRODUCT DIRECTORY</span>
+  <h1 class="mt-5 max-w-4xl text-3xl font-black leading-[1.6] sm:text-5xl">دایرکتوری تخصصی کالاهای عمده و صنعتی ایران</h1>
+  <p class="mt-5 max-w-3xl text-sm leading-8 text-blue-100 sm:text-lg">کالای موردنیازتان را پیدا کنید، مشخصات فنی و معیارهای خرید را بررسی کنید و درخواست تأمین یا معرفی ظرفیت فروش خود را از طریق هاب‌سورسینگ ثبت کنید.</p>
+  <div class="mt-8 flex flex-wrap gap-3"><a href="/marketplace/submit/?type=buy" class="rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-black text-white shadow-lg transition hover:bg-orange-400">ثبت درخواست خرید کالا</a><a href="/marketplace/submit/?type=sell" class="rounded-xl border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">معرفی محصول و ظرفیت فروش</a></div>
+  <div class="mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center"><div class="rounded-2xl border border-white/10 bg-white/[.06] p-4"><strong class="block text-2xl font-black">۳۰</strong><span class="mt-1 block text-xs text-blue-100">صفحه کالای تخصصی</span></div><div class="rounded-2xl border border-white/10 bg-white/[.06] p-4"><strong class="block text-2xl font-black">۴</strong><span class="mt-1 block text-xs text-blue-100">گروه کالایی</span></div><div class="rounded-2xl border border-white/10 bg-white/[.06] p-4"><strong class="block text-2xl font-black">B2B</strong><span class="mt-1 block text-xs text-blue-100">ارتباط تجاری</span></div></div>
+ </div>
+</section>
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+ <div class="mb-8 flex flex-wrap items-end justify-between gap-3"><div><p class="text-xs font-black tracking-widest text-orange-700">PRODUCT CATEGORIES</p><h2 class="mt-2 text-2xl font-black sm:text-3xl">انتخاب گروه کالایی</h2><p class="mt-2 text-sm leading-7 text-slate-500">برای مشاهده کالاها و راهنمای خرید، گروه موردنظر را انتخاب کنید.</p></div><a href="/marketplace/" class="text-sm font-bold text-blue-900 hover:text-orange-700">مشاهده آگهی‌های بازار ←</a></div>
+ <div class="grid gap-6 lg:grid-cols-2">
+ {categoryCounts.map((category,index)=><section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+  <div class="flex items-start justify-between gap-4 bg-gradient-to-l from-[#0b2345] to-[#17466b] p-6 text-white"><div><span class="text-xs font-bold text-orange-200">گروه {String(index+1).padStart(2,'0')}</span><h2 class="mt-2 text-xl font-black">{category.name}</h2><p class="mt-2 max-w-xl text-xs leading-6 text-blue-100">{category.description}</p></div><span class="flex h-12 min-w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-lg font-black">{category.products.length}</span></div>
+  <div class="grid gap-2 p-4 sm:grid-cols-2">{category.products.map(product=><a href={'/marketplace/categories/'+product.slug+'/'} class="group flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700 transition hover:border-orange-200 hover:bg-orange-50 hover:text-orange-800"><span>{product.name}</span><span aria-hidden="true" class="text-slate-400 transition group-hover:-translate-x-1 group-hover:text-orange-600">←</span></a>)}</div>
+ </section>)}
+ </div>
+ <div class="mt-10 rounded-3xl border border-orange-100 bg-gradient-to-l from-orange-50 to-white p-6 sm:p-8"><h2 class="text-xl font-black text-[#102b4d]">کالای موردنظر شما در فهرست نیست؟</h2><p class="mt-2 text-sm leading-7 text-slate-600">درخواست تأمین کالای خود را با مشخصات، مقدار و محل تحویل ثبت کنید تا امکان بررسی و هماهنگی تجاری فراهم شود.</p><a href="/marketplace/submit/?type=buy" class="mt-5 inline-flex rounded-xl bg-[#102b4d] px-5 py-3 text-sm font-bold text-white hover:bg-orange-600">ثبت درخواست تأمین کالا</a></div>
+</section>
+</main>
+</Layout>
