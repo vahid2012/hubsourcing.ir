@@ -21,6 +21,49 @@ export default {
     if (origin && !allowedOrigins.includes(origin)) return json({ error: 'Origin not allowed.' }, 403, allowedOrigin);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': allowedOrigin, 'vary': 'Origin', 'access-control-allow-methods': 'GET,POST,PATCH,OPTIONS', 'access-control-allow-headers': 'Content-Type,Authorization', 'access-control-max-age': '86400' } });
 
+
+    if (url.pathname === '/api/career-applications' && request.method === 'POST') {
+      if (!request.headers.get('content-type')?.includes('application/json')) return json({error:'JSON required.'},415,allowedOrigin);
+      const ip=request.headers.get('CF-Connecting-IP')||'';
+      if(!ip||!env.RATE_LIMIT_SECRET)return json({error:'Submission protection is not configured.'},503,allowedOrigin);
+      const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.RATE_LIMIT_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+      const digest=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(ip));
+      const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+      const minute=Math.floor(Date.now()/60000);
+      const rate=await env.DB.prepare('INSERT INTO submission_rate_limits (ip_hash,window_start,request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash,window_start) DO UPDATE SET request_count=request_count+1 RETURNING request_count').bind(hash,minute).first();
+      if((rate?.request_count||0)>3)return json({error:'تعداد ارسال بیش از حد مجاز است. کمی بعد تلاش کنید.'},429,allowedOrigin);
+      let body;try{body=await request.json();}catch{return json({error:'Invalid JSON.'},400,allowedOrigin);}
+      if(clean(body.website,200))return json({ok:true},202,allowedOrigin);
+      const name=clean(body.name,120),phone=clean(body.phone,30),email=clean(body.email,160),location=clean(body.location,120);
+      const education=clean(body.education,80),field=clean(body.field_of_study,140),experience=clean(body.experience,80),background=clean(body.background,2500),role=clean(body.role,140);
+      const skills=Array.isArray(body.skills)?body.skills.slice(0,20).map(v=>clean(v,100)).filter(Boolean):[];
+      const pay=Array.isArray(body.pay_model)?body.pay_model.slice(0,10).map(v=>clean(v,100)).filter(Boolean):[];
+      if(name.length<3||phone.replace(/\D/g,'').length<7||!validEmail(email)||!location||!education||!field||!experience||background.length<30||!role||!skills.length||!pay.length||!body.consent)return json({error:'لطفاً فیلدهای ضروری را بررسی کنید.'},422,allowedOrigin);
+      const resume=clean(body.resume_url,500);if(resume&&!/^https:\/\//i.test(resume))return json({error:'لینک رزومه باید با https شروع شود.'},422,allowedOrigin);
+      const id=crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO career_applications (id,name,phone,email,location,education,field_of_study,experience,job_title,skills,languages,resume_url,background,role,work_mode,availability,pay_model,monthly_salary,commission,project_fee,commission_basis,extra,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'pending')")
+      .bind(id,name,phone,email,location,education,field,experience,clean(body.job_title,140),JSON.stringify(skills),clean(body.languages,250),resume,background,role,clean(body.work_mode,80),clean(body.availability,80),JSON.stringify(pay),clean(body.monthly_salary,100),clean(body.commission,100),clean(body.project_fee,100),clean(body.commission_basis,100),clean(body.extra,1500)).run();
+      return json({ok:true,id,status:'pending'},201,allowedOrigin);
+    }
+    if(url.pathname.startsWith('/api/admin/career-applications')){
+      const auth=request.headers.get('Authorization')||'';
+      if(!env.ADMIN_TOKEN||auth!==`Bearer ${env.ADMIN_TOKEN}`)return json({error:'Unauthorized.'},401,allowedOrigin);
+      if(url.pathname==='/api/admin/career-applications'&&request.method==='GET'){
+        const status=clean(url.searchParams.get('status')||'pending',16);
+        const {results}=await env.DB.prepare('SELECT * FROM career_applications WHERE status=? ORDER BY created_at DESC LIMIT 300').bind(status).all();
+        return json({applications:results},200,allowedOrigin);
+      }
+      const match=url.pathname.match(/^\/api\/admin\/career-applications\/([0-9a-f-]{36})$/i);
+      if(match&&request.method==='PATCH'){
+        let body;try{body=await request.json();}catch{return json({error:'Invalid JSON.'},400,allowedOrigin);}
+        const status=clean(body.status,16),note=clean(body.reviewer_note,1000);
+        if(!['pending','approved','rejected','archived'].includes(status))return json({error:'Invalid status.'},422,allowedOrigin);
+        const result=await env.DB.prepare('UPDATE career_applications SET status=?,reviewer_note=?,reviewed_at=CURRENT_TIMESTAMP WHERE id=?').bind(status,note,match[1]).run();
+        if(!result.meta.changes)return json({error:'Application not found.'},404,allowedOrigin);
+        return json({ok:true,id:match[1],status},200,allowedOrigin);
+      }
+    }
+
     if (url.pathname === '/api/listings' && request.method === 'GET') {
       const { results } = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, country_code, city, location, price_terms, locale, created_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
       return json({ listings: results }, 200, allowedOrigin);

@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS career_applications (
+id TEXT PRIMARY KEY,name TEXT NOT NULL,phone TEXT NOT NULL,email TEXT,location TEXT NOT NULL,education TEXT NOT NULL,field_of_study TEXT NOT NULL,experience TEXT NOT NULL,job_title TEXT,skills TEXT NOT NULL,languages TEXT,resume_url TEXT,background TEXT NOT NULL,role TEXT NOT NULL,work_mode TEXT,availability TEXT,pay_model TEXT NOT NULL,monthly_salary TEXT,commission TEXT,project_fee TEXT,commission_basis TEXT,extra TEXT,status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected','archived')),reviewer_note TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,reviewed_at TEXT);
+CREATE INDEX IF NOT EXISTS idx_career_applications_review ON career_applications(status,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_career_applications_role ON career_applications(role,status);

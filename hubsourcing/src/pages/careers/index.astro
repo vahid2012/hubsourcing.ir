@@ -14,7 +14,7 @@ import { SITE } from '../../data/site';
   <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9">
    <h2 class="text-xl font-black text-[#102b4d]">فرم معرفی و پیشنهاد همکاری</h2>
    <p class="mt-2 text-sm leading-7 text-slate-600">لطفاً اطلاعات را دقیق تکمیل کنید. پس از فشردن دکمه، متن درخواست در واتساپ آماده ارسال خواهد شد؛ ارسال نهایی با تأیید شما انجام می‌شود.</p>
-   <form id="career-form" data-whatsapp={SITE.whatsapp} class="mt-8 space-y-7">
+   <form id="career-form" data-api="/api/career-applications" class="mt-8 space-y-7">
     <section class="space-y-4">
      <h3 class="border-b pb-2 font-black text-[#102b4d]">۱. اطلاعات فردی و تماس</h3>
      <div class="grid gap-4 sm:grid-cols-2">
@@ -64,33 +64,14 @@ import { SITE } from '../../data/site';
     </section>
     <label class="block text-sm font-bold">توضیحات تکمیلی یا پیشنهاد همکاری<textarea name="extra" rows="3" maxlength="1500" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 leading-7" placeholder="هر نکته‌ای که به ارزیابی بهتر پیشنهاد شما کمک می‌کند..."></textarea></label>
     <label class="flex items-start gap-3 rounded-xl bg-slate-100 p-4 text-sm leading-7 text-slate-700"><input name="consent" type="checkbox" required class="mt-2 h-4 w-4 accent-cyan-700"/>با ارسال این اطلاعات برای بررسی پیشنهاد همکاری توسط هاب‌سورسینگ موافقم.</label>
-    <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-black text-white transition hover:bg-[#123b68]">ارسال پیشنهاد همکاری در واتساپ ←</button>
-    <p id="career-status" role="status" aria-live="polite" class="text-center text-xs leading-6 text-slate-500">پس از باز شدن واتساپ، پیام را بررسی و برای ما ارسال کنید.</p>
+    <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-black text-white transition hover:bg-[#123b68]">ثبت و ارسال درخواست همکاری ←</button>
+    <p id="career-status" role="status" aria-live="polite" class="text-center text-xs leading-6 text-slate-500">درخواست شما به‌صورت محرمانه برای بررسی مدیران ثبت می‌شود.</p>
    </form>
   </section>
  </div>
 </main>
 <script>
- const form = document.querySelector<HTMLFormElement>('#career-form');
- form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const skills = data.getAll('skills').map(String);
-  const pay = data.getAll('pay_model').map(String);
-  if (!skills.length) { const s=document.querySelector<HTMLElement>('#career-status'); if(s)s.textContent='لطفاً حداقل یک حوزه تخصصی را انتخاب کنید.'; return; }
-  if (!pay.length) { const s=document.querySelector<HTMLElement>('#career-status'); if(s)s.textContent='لطفاً روش دریافت دستمزد پیشنهادی را انتخاب کنید.'; return; }
-  const fields: [string,string][] = [
-   ['نام',String(data.get('name')||'')],['تلفن',String(data.get('phone')||'')],['ایمیل',String(data.get('email')||'—')],['محل سکونت',String(data.get('location')||'')],
-   ['تحصیلات',String(data.get('education')||'')+' - '+String(data.get('field_of_study')||'')],['سابقه کار',String(data.get('experience')||'')],['سمت قبلی',String(data.get('job_title')||'—')],
-   ['مهارت‌ها',skills.join('، ')],['زبان‌ها',String(data.get('languages')||'—')],['رزومه',String(data.get('resume_url')||'—')],['سوابق و دستاوردها',String(data.get('background')||'')],
-   ['زمینه همکاری',String(data.get('role')||'')],['نوع همکاری',String(data.get('work_mode')||'')],['زمان شروع',String(data.get('availability')||'')],
-   ['مدل پرداخت',pay.join('، ')],['حقوق ماهانه',String(data.get('monthly_salary')||'—')],['پورسانت',String(data.get('commission')||'—')],['دستمزد پروژه',String(data.get('project_fee')||'—')],['مبنای پورسانت',String(data.get('commission_basis')||'')],['توضیحات',String(data.get('extra')||'—')]
-  ];
-  const target=form.dataset.whatsapp;
-  if(!target){const s=document.querySelector<HTMLElement>('#career-status');if(s)s.textContent='شماره واتساپ مقصد تنظیم نشده است.';return;}
-  const message='درخواست دعوت به همکاری جدید از وب‌سایت HubSourcing\n'+fields.map(([k,v])=>k+': '+v).join('\n');
-  window.location.assign(target+'?text='+encodeURIComponent(message));
- });
+const form=document.querySelector<HTMLFormElement>('#career-form'),status=document.querySelector<HTMLElement>('#career-status');
+form?.addEventListener('submit',async ev=>{ev.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),skills=d.getAll('skills').map(String),pay=d.getAll('pay_model').map(String);if(!skills.length||!pay.length){if(status)status.textContent='حداقل یک مهارت و یک روش پرداخت را انتخاب کنید.';return;}const keys=['name','phone','email','location','education','field_of_study','experience','job_title','languages','resume_url','background','role','work_mode','availability','monthly_salary','commission','project_fee','commission_basis','extra'];const payload=Object.fromEntries(keys.map(k=>[k,String(d.get(k)||'')]));Object.assign(payload,{skills,pay_model:pay,consent:d.has('consent')});const btn=form.querySelector<HTMLButtonElement>('button[type=submit]');if(btn){btn.disabled=true;btn.textContent='در حال ثبت…';}try{const r=await fetch('/api/career-applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}),x=await r.json();if(!r.ok)throw Error(x.error||'خطا در ثبت درخواست');form.reset();if(status)status.textContent='درخواست ثبت شد. کد پیگیری: '+x.id+' — در انتظار بررسی مدیران.';if(btn)btn.textContent='درخواست ثبت شد';}catch(err){if(status)status.textContent=err instanceof Error?err.message:'خطا';if(btn){btn.disabled=false;btn.textContent='ثبت و ارسال درخواست همکاری ←';}}});
 </script>
 </Layout>
