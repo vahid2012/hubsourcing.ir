@@ -1,5 +1,5 @@
 ---
-import { NAV_LINKS, SITE, BUYERS, IRAN_MARKET_LINKS } from '../data/site';
+import { NAV_LINKS, SITE, BUYERS, SOURCING } from '../data/site';
 const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
 const t = (fa: string, en: string) => isEnglish ? en : fa;
 const year = new Date().getFullYear();
@@ -19,22 +19,6 @@ const buyerEn: Record<string,string> = {'/buyers/apple/':'Apple buyers','/buyers
    </section>
   </div>
   <div class="container mx-auto px-4 py-8 lg:px-6">
-  <section class="mb-10 space-y-4" aria-label={t('فهرست خریداران و عرضه‌کنندگان','Buyer and supplier directories')}>
-   <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 sm:p-5">
-    <div class="mb-3 flex items-center justify-between gap-3"><h3 class="font-extrabold text-white">{t('خریداران و درخواست‌های خرید','Buyers and purchase requests')}</h3><a href={hrefFor('/buyers/')} class="shrink-0 text-xs font-bold text-secondary hover:text-white">{t('مشاهده همه ←','View all →')}</a></div>
-    <div class="footer-marquee" dir={isEnglish?'ltr':'rtl'}><div class="footer-marquee-track">
-     {BUYERS.map(item=><a href={hrefFor(item.href)} class="footer-marquee-card"><span aria-hidden="true" class="text-secondary">↗</span>{isEnglish?(buyerEn[item.href]||'Buyer request'):item.title}</a>)}
-     {BUYERS.map(item=><a href={hrefFor(item.href)} aria-hidden="true" tabindex="-1" class="footer-marquee-card"><span aria-hidden="true" class="text-secondary">↗</span>{isEnglish?(buyerEn[item.href]||'Buyer request'):item.title}</a>)}
-    </div></div>
-   </div>
-   <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 sm:p-5">
-    <div class="mb-3 flex items-center justify-between gap-3"><h3 class="font-extrabold text-white">{t('عرضه‌کنندگان و گروه‌های کالایی','Suppliers and product categories')}</h3><a href={hrefFor('/iran-market/')} class="shrink-0 text-xs font-bold text-secondary hover:text-white">{t('مشاهده بازار ←','Explore market →')}</a></div>
-    <div class="footer-marquee footer-marquee-reverse" dir={isEnglish?'ltr':'rtl'}><div class="footer-marquee-track">
-     {IRAN_MARKET_LINKS.slice(1).map(item=><a href={hrefFor(item.href)} class="footer-marquee-card"><span aria-hidden="true" class="text-emerald-300">◆</span>{isEnglish?(item.href.includes('sheep-wool')?'Sheep wool':item.href.includes('dried-apples')?'Dried apples':item.href.includes('cocopeat')?'Coco peat':item.href.includes('hotel-supplies')?'Hotel supplies':item.label):item.label}</a>)}
-     {IRAN_MARKET_LINKS.slice(1).map(item=><a href={hrefFor(item.href)} aria-hidden="true" tabindex="-1" class="footer-marquee-card"><span aria-hidden="true" class="text-emerald-300">◆</span>{isEnglish?(item.href.includes('sheep-wool')?'Sheep wool':item.href.includes('dried-apples')?'Dried apples':item.href.includes('cocopeat')?'Coco peat':item.href.includes('hotel-supplies')?'Hotel supplies':item.label):item.label}</a>)}
-    </div></div>
-   </div>
-  </section>
   <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
    <div><h3 class="mb-4 text-lg font-bold">HubSourcing</h3><p class="text-sm leading-relaxed text-primary-foreground/70">{t('هاب‌سورسینگ یک مجموعه منبع‌یابی و تسهیل‌گر تجارت B2B در ایران است که ارتباط خریداران، تولیدکنندگان و تأمین‌کنندگان را برای خرید عمده و همکاری تجاری هماهنگ می‌کند.','HubSourcing is an Iran-focused B2B sourcing and trade facilitation company, connecting buyers, manufacturers and suppliers for wholesale purchasing and business cooperation.')}</p></div>
    <div><h3 class="mb-4 text-sm font-bold">{t('دسترسی سریع','Quick links')}</h3><ul class="space-y-2">{NAV_LINKS.map(item=><li><a href={hrefFor(item.href)} class="text-sm text-primary-foreground/70 transition-colors hover:text-secondary">{isEnglish?(navEn[item.href]||item.label):item.label}</a></li>)}</ul></div>
