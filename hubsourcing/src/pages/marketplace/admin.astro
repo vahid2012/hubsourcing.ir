@@ -16,7 +16,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
       </section>
       <section id="dashboard" class="hidden">
         <section class="mb-6 rounded-2xl border border-orange-200 bg-orange-50 p-4"><h2 class="text-lg font-black">مدیریت آگهی‌ها</h2><p class="mt-1 text-sm text-slate-600">برای مشاهده، ویرایش یا خارج‌کردن آگهی‌های منتشرشده، بخش نارنجی را انتخاب کنید.</p><div class="mt-4 flex flex-wrap gap-3"><button data-status="pending" class="status-tab rounded-xl bg-slate-900 px-5 py-3 font-bold text-white">آگهی‌های در انتظار بررسی</button><button data-status="approved" class="status-tab rounded-xl border-2 border-orange-600 bg-orange-600 px-5 py-3 font-bold text-white">مدیریت آگهی‌های منتشرشده</button></div></section>
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3"><p id="count" class="font-bold"></p><div class="flex gap-2"><button id="refresh" class="rounded-lg border bg-white px-4 py-2 font-bold">به‌روزرسانی</button><button id="logout" class="rounded-lg border bg-white px-4 py-2 font-bold">خروج</button></div></div>
+        <div class="mb-5 grid gap-3 rounded-xl border bg-white p-4 sm:grid-cols-[1fr_auto]"><label class="text-sm font-bold">جست‌وجو در پرونده‌ها<input id="admin-search" type="search" placeholder="عنوان، نام، شرکت، تلفن، ایمیل، شهر..." class="mt-2 w-full rounded-lg border p-3 font-normal"/></label><div class="flex flex-wrap items-end gap-2"><button id="refresh" class="rounded-lg border bg-white px-4 py-2 font-bold">به‌روزرسانی</button><button id="logout" class="rounded-lg border bg-white px-4 py-2 font-bold">خروج</button></div></div><div class="mb-5 flex flex-wrap items-center justify-between gap-3"><p id="count" class="font-bold"></p><div class="flex gap-2"><button id="refresh" class="rounded-lg border bg-white px-4 py-2 font-bold">به‌روزرسانی</button><button id="logout" class="rounded-lg border bg-white px-4 py-2 font-bold">خروج</button></div></div>
         <div id="listings" class="grid gap-4"></div>
         <p id="empty" class="hidden rounded-xl bg-white p-8 text-center text-slate-500">آگهی‌ای در این بخش وجود ندارد.</p>
         <p id="dashboard-error" role="alert" class="mt-4 text-sm text-red-700"></p>
@@ -54,12 +54,12 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
     const showDashboard = (yes) => { $('#login').classList.toggle('hidden', yes); $('#dashboard').classList.toggle('hidden', !yes); };
     async function load() {
       $('#dashboard-error').textContent = '';
-      const data = await api('/api/admin/listings?status=' + currentStatus);
+      const data = await api('/api/admin/listings?status=' + currentStatus); const query = ($('#admin-search').value || '').trim().toLocaleLowerCase('fa'); const items = data.listings.filter(item => !query || [item.title,item.description,item.category,item.contact_name,item.company,item.phone,item.whatsapp_phone,item.email,item.city,item.country].some(value => String(value || '').toLocaleLowerCase('fa').includes(query)));
       const root = $('#listings'); root.replaceChildren();
-      $('#count').textContent = data.listings.length + (currentStatus === 'approved' ? ' آگهی منتشرشده' : ' آگهی در انتظار بررسی');
-      $('#empty').classList.toggle('hidden', data.listings.length !== 0);
-      for (const item of data.listings) {
-        const card = el('article', 'rounded-2xl border border-slate-200 bg-white p-6');
+      $('#count').textContent = items.length + ' پرونده از ' + data.listings.length;
+      $('#empty').classList.toggle('hidden', items.length !== 0);
+      for (const item of items) {
+        const card = el('article', 'admin-print-card rounded-2xl border border-slate-200 bg-white p-6');
         const heading = el('h2', 'text-xl font-black', item.title);
         const tag = el('p', 'mt-2 text-sm font-bold text-orange-700', (item.listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش') + ' · ' + item.category);
         const desc = el('p', 'mt-4 whitespace-pre-wrap leading-8 text-slate-700', item.description);
@@ -72,7 +72,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
         ];
         for (const [label, value] of rows) details.append(el('p', '', label + ': ' + value));
         const note = document.createElement('textarea'); note.className = 'mt-4 w-full rounded-xl border border-slate-300 p-3'; note.rows = 2; note.placeholder = 'یادداشت داخلی مدیر (اختیاری)';
-        const actions = el('div', 'mt-4 flex flex-wrap gap-2');
+        const actions = el('div', 'mt-4 flex flex-wrap gap-2 no-print'); const printButton = el('button', 'rounded-lg border px-4 py-2 text-sm font-bold', 'چاپ / ذخیره PDF'); printButton.addEventListener('click', () => { document.querySelectorAll('.admin-print-card').forEach(node => node.classList.toggle('print-hide', node !== card)); window.print(); document.querySelectorAll('.admin-print-card').forEach(node => node.classList.remove('print-hide')); }); actions.append(printButton);
         const editSection = el('section', 'mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4');
         editSection.append(el('p', 'mb-2 text-sm font-black text-blue-900', 'ویرایش آگهی'));
         const editTitle = document.createElement('input'); editTitle.value = item.title || ''; editTitle.className = 'w-full rounded-xl border border-slate-300 bg-white p-3'; editTitle.placeholder = 'عنوان آگهی';
@@ -109,7 +109,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
       try { await load(); showDashboard(true); $('#admin-token').value = ''; resetInactivityTimer(); }
       catch (error) { token = ''; $('#login-error').textContent = error.message === 'Unauthorized.' ? 'کلید مدیریت معتبر نیست.' : error.message; }
     });
-    $('#refresh').addEventListener('click', () => load().catch(error => $('#dashboard-error').textContent = error.message));
+    $('#refresh').addEventListener('click', () => load().catch(error => $('#dashboard-error').textContent = error.message)); $('#admin-search').addEventListener('input', () => load().catch(error => $('#dashboard-error').textContent = error.message));
     $('#logout').addEventListener('click', () => { token = ''; if (inactivityTimer) clearTimeout(inactivityTimer); $('#listings').replaceChildren(); showDashboard(false); $('#login-error').textContent = ''; });
   </script>
-</Layout>
+<style>@media print{body *{visibility:hidden!important}.admin-print-card:not(.print-hide),.admin-print-card:not(.print-hide) *{visibility:visible!important}.admin-print-card:not(.print-hide){position:absolute;inset:0 auto auto 0;width:100%;border:0!important;box-shadow:none!important}.no-print{display:none!important}}</style>\n</Layout>
