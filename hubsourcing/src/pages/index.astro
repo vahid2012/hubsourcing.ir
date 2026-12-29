@@ -419,49 +419,164 @@ const homeJsonLd = {
       </div>
     </section>
 
-    <!-- IRAN MARKET -->
-    <section class="bg-[#F4F7FB] py-20 lg:py-24">
+    <!-- BUYER & SUPPLIER LIVE DIRECTORIES -->
+    <section aria-labelledby="trade-stream-title" class="relative overflow-hidden bg-[#F3F6FB] py-16 sm:py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div class="max-w-2xl">
-            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-600">IRAN DOMESTIC MARKET</span>
-            <h2 class="mt-3 text-3xl font-black leading-relaxed text-[#0B2345] sm:text-4xl">
-              بازار داخلی؛ خرید و فروش عمده کالا
-            </h2>
-            <p class="mt-4 leading-8 text-slate-600">
-              مجموعه‌ای از محصولات و گروه‌های کالایی برای اتصال خریداران عمده به عرضه‌کنندگان و تولیدکنندگان ایرانی.
-            </p>
-          </div>
-          <a href="/iran-market/products/" class="shrink-0 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-orange-400 hover:text-orange-600">
-            مشاهده فهرست محصولات ←
-          </a>
+        <div class="mx-auto mb-10 max-w-3xl text-center">
+          <span class="text-xs font-extrabold tracking-[.2em] text-orange-600">B2B TRADE NETWORK</span>
+          <h2 id="trade-stream-title" class="mt-3 text-3xl font-black leading-relaxed text-[#0B2345] sm:text-4xl">جریان فرصت‌های خرید و عرضه</h2>
+          <p class="mt-3 text-sm leading-8 text-slate-600">درخواست‌های خریداران و مسیرهای ارتباط با تولیدکنندگان و تأمین‌کنندگان را در دو فهرست زنده مرور کنید.</p>
         </div>
 
-        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {marketProducts.map((product) => (
-            <article class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <span class="w-fit rounded-full bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700">{product.tag}</span>
-              <h3 class="mt-5 text-lg font-extrabold text-slate-900">{product.title}</h3>
-              <p class="mt-3 flex-1 text-sm leading-8 text-slate-600">{product.description}</p>
-              <a href={product.href} class="mt-6 inline-flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-bold text-blue-800 transition group-hover:text-orange-600">
-                اطلاعات و درخواست تأمین
-                <span aria-hidden="true">←</span>
-              </a>
-            </article>
-          ))}
-        </div>
+        <div class="space-y-6">
+          <section aria-labelledby="buyer-stream-title" class="overflow-hidden rounded-3xl border border-blue-100 bg-white p-5 shadow-[0_14px_45px_rgba(15,39,72,.07)] sm:p-7">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-xl text-blue-800">↙</span>
+                <div>
+                  <h3 id="buyer-stream-title" class="font-black text-[#102B4D]">خریداران و درخواست‌های خرید</h3>
+                  <p class="mt-1 text-xs text-slate-500">فرصت‌های اعلام‌شده برای تأمین کالا</p>
+                </div>
+              </div>
+              <a href="/buyers/" class="text-xs font-extrabold text-blue-800 transition hover:text-orange-600">همه خریداران ←</a>
+            </div>
+            <div class="trade-marquee" dir="rtl" aria-label="فهرست متحرک درخواست‌های خریداران">
+              <div class="trade-marquee__track trade-marquee__track--buyers">
+                {BUYERS.map((item) => (
+                  <a href={item.href} class="trade-list-item trade-list-item--buyer">
+                    <span class="trade-list-item__dot"></span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
+                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
+                    </span>
+                    <span class="ms-2 text-blue-700" aria-hidden="true">←</span>
+                  </a>
+                ))}
+                {BUYERS.map((item) => (
+                  <a href={item.href} tabindex="-1" aria-hidden="true" class="trade-list-item trade-list-item--buyer">
+                    <span class="trade-list-item__dot"></span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
+                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
+                    </span>
+                    <span class="ms-2 text-blue-700" aria-hidden="true">←</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
 
-        <div class="mt-8 rounded-2xl bg-[#0B2345] p-6 text-white sm:flex sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <h3 class="text-xl font-extrabold">محصول دیگری برای خرید یا فروش دارید؟</h3>
-            <p class="mt-2 text-sm leading-7 text-slate-300">درخواست خود را ارسال کنید تا امکان همکاری بررسی شود.</p>
-          </div>
-          <a href={`${SITE.whatsappUrl}?text=${encodeURIComponent('سلام، برای خرید یا فروش عمده یک محصول درخواست همکاری دارم.')}`} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600 sm:mt-0">
-            معرفی محصول جدید
-          </a>
+          <section aria-labelledby="supplier-stream-title" class="overflow-hidden rounded-3xl border border-orange-100 bg-white p-5 shadow-[0_14px_45px_rgba(15,39,72,.07)] sm:p-7">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-50 text-xl text-orange-700">↗</span>
+                <div>
+                  <h3 id="supplier-stream-title" class="font-black text-[#102B4D]">تولیدکنندگان و عرضه‌کنندگان</h3>
+                  <p class="mt-1 text-xs text-slate-500">دایرکتوری معرفی و ارتباط با منابع تأمین</p>
+                </div>
+              </div>
+              <a href="/sourcing/" class="text-xs font-extrabold text-orange-700 transition hover:text-blue-800">معرفی عرضه‌کننده ←</a>
+            </div>
+            <div class="trade-marquee" dir="rtl" aria-label="فهرست متحرک مسیرهای ارتباط با عرضه‌کنندگان">
+              <div class="trade-marquee__track trade-marquee__track--suppliers">
+                {SOURCING.map((item) => (
+                  <a href={item.href} class="trade-list-item trade-list-item--supplier">
+                    <span class="trade-list-item__dot"></span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
+                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
+                    </span>
+                    <span class="ms-2 text-orange-700" aria-hidden="true">←</span>
+                  </a>
+                ))}
+                {SOURCING.map((item) => (
+                  <a href={item.href} tabindex="-1" aria-hidden="true" class="trade-list-item trade-list-item--supplier">
+                    <span class="trade-list-item__dot"></span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-extrabold text-[#102B4D]">{item.title}</strong>
+                      <span class="mt-1 block max-w-[17rem] truncate text-xs text-slate-500">{item.shortDesc}</span>
+                    </span>
+                    <span class="ms-2 text-orange-700" aria-hidden="true">←</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </section>
+
+    <style>
+      .trade-marquee {
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+        mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+      }
+      .trade-marquee__track {
+        display: flex;
+        width: max-content;
+        gap: .85rem;
+        padding-block: .35rem;
+        will-change: transform;
+      }
+      .trade-marquee__track--buyers {
+        animation: trade-scroll-right 58s linear infinite;
+      }
+      .trade-marquee__track--suppliers {
+        animation: trade-scroll-left 66s linear infinite;
+      }
+      .trade-list-item {
+        display: flex;
+        flex: 0 0 18rem;
+        min-height: 4.6rem;
+        align-items: center;
+        gap: .8rem;
+        border: 1px solid #e5eaf1;
+        border-radius: 1rem;
+        background: #fbfcfe;
+        padding: .85rem 1rem;
+        text-decoration: none;
+        transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      }
+      .trade-list-item:hover {
+        transform: translateY(-2px);
+        border-color: #b9cce8;
+        background: white;
+      }
+      .trade-list-item--supplier:hover { border-color: #fed7aa; }
+      .trade-list-item__dot {
+        width: .55rem;
+        height: .55rem;
+        flex: 0 0 .55rem;
+        border-radius: 999px;
+        background: #3978d7;
+        box-shadow: 0 0 0 5px #eaf2ff;
+      }
+      .trade-list-item--supplier .trade-list-item__dot {
+        background: #ea8a2f;
+        box-shadow: 0 0 0 5px #fff2e5;
+      }
+      .trade-marquee:hover .trade-marquee__track,
+      .trade-marquee:focus-within .trade-marquee__track { animation-play-state: paused; }
+      @keyframes trade-scroll-right {
+        from { transform: translateX(0); }
+        to { transform: translateX(50%); }
+      }
+      @keyframes trade-scroll-left {
+        from { transform: translateX(50%); }
+        to { transform: translateX(0); }
+      }
+      @media (max-width: 640px) {
+        .trade-list-item { flex-basis: 15.5rem; }
+        .trade-marquee__track--buyers { animation-duration: 48s; }
+        .trade-marquee__track--suppliers { animation-duration: 54s; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .trade-marquee { overflow-x: auto; mask-image: none; }
+        .trade-marquee__track { animation: none !important; }
+      }
+    </style>
 
     <!-- BUYER REQUESTS -->
     <section class="py-20 lg:py-24">
