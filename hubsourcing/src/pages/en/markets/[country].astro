@@ -2,6 +2,15 @@
 import Layout from '../../../layouts/Layout.astro';
 import { SITE } from '../../../data/site';
 import { INTERNATIONAL_MARKETS } from '../../../data/international-markets';
+const MARKET_FLAGS: Record<string, string> = {
+ turkey: '🇹🇷', afghanistan: '🇦🇫', azerbaijan: '🇦🇿', armenia: '🇦🇲',
+ iraq: '🇮🇶', 'united-arab-emirates': '🇦🇪', kuwait: '🇰🇼', qatar: '🇶🇦',
+ pakistan: '🇵🇰', uzbekistan: '🇺🇿', russia: '🇷🇺', germany: '🇩🇪',
+ france: '🇫🇷', italy: '🇮🇹', greece: '🇬🇷', georgia: '🇬🇪',
+ 'saudi-arabia': '🇸🇦', syria: '🇸🇾', lebanon: '🇱🇧', switzerland: '🇨🇭',
+ belarus: '🇧🇾', denmark: '🇩🇰', sweden: '🇸🇪',
+ 'turkey-neighbouring-markets': '🌍'
+};
 
 export function getStaticPaths() {
   return INTERNATIONAL_MARKETS.map((market) => ({
@@ -28,7 +37,7 @@ const jsonld = {
   <section class="bg-[#071B36] px-4 py-16 text-white sm:px-6 lg:py-20">
    <div class="mx-auto max-w-6xl">
     <nav aria-label="Breadcrumb" class="text-sm text-slate-300"><a href="/en/" class="hover:text-white">Home</a><span class="px-2">/</span><a href="/en/markets/" class="hover:text-white">Target markets</a><span class="px-2">/</span><span class="text-white">{market.name}</span></nav>
-    <p class="mt-8 text-xs font-black tracking-[.2em] text-orange-300">INTERNATIONAL B2B SOURCING · IRAN</p>
+    <p class="mt-8 flex items-center gap-3 text-xs font-black tracking-[.2em] text-orange-300"><span aria-hidden="true" class="text-3xl tracking-normal">{MARKET_FLAGS[market.slug] ?? '🌐'}</span>INTERNATIONAL B2B SOURCING · IRAN</p>
     <h1 class="mt-4 max-w-4xl text-3xl font-black leading-tight sm:text-5xl">Sourcing from Iran for buyers in {market.name}</h1>
     <p class="mt-5 max-w-3xl text-base leading-8 text-slate-300">A market-entry and supplier-inquiry framework for businesses evaluating Iranian products. Product eligibility, buyer demand, pricing and delivery are confirmed case by case.</p>
     <div class="mt-7 flex flex-wrap gap-3">
@@ -65,7 +74,7 @@ const jsonld = {
     <div class="rounded-2xl border border-slate-200 bg-[#F5F8FC] p-6">
      <h2 class="text-lg font-black text-[#102B4D]">Market profile</h2>
      <dl class="mt-4 space-y-4 text-sm">
-      <div><dt class="font-bold text-slate-500">Market</dt><dd class="mt-1 font-semibold text-slate-900">{market.name}</dd></div>
+      <div><dt class="font-bold text-slate-500">Market</dt><dd class="mt-1 flex items-center gap-2 font-semibold text-slate-900"><span aria-hidden="true" class="text-xl">{MARKET_FLAGS[market.slug] ?? '🌐'}</span>{market.name}</dd></div>
       <div><dt class="font-bold text-slate-500">Region</dt><dd class="mt-1 text-slate-800">{market.region}</dd></div>
       <div><dt class="font-bold text-slate-500">Working languages to consider</dt><dd class="mt-1 leading-6 text-slate-800">{market.languages}</dd></div>
      </dl>
