@@ -13,6 +13,7 @@ const labels: Record<string, {contact:string; close:string; show:string; whatsap
  de:{contact:'Kontakt',close:'Schließen',show:'Kontaktmöglichkeiten anzeigen',whatsapp:'Kontakt per WhatsApp',call:'Unser Büro anrufen',instagram:'Instagram-Seite'}
 };
 const copy = labels[locale] || labels.en;
+const isEnglish = ['en','tr','de'].includes(locale);
 ---
 
 <div id="contact-fab" class="fixed bottom-5 end-4 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:end-6">
