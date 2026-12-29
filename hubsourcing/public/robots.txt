@@ -1,5 +1,15 @@
 User-agent: *
 Allow: /
 
+# Search visibility for AI-powered search engines
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://hubsourcing.ir/sitemap-index.xml
 Sitemap: https://hubsourcing.ir/marketplace-listings-sitemap.xml

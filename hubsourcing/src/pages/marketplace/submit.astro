@@ -93,6 +93,20 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
     </div>
   </main>
   <script>
+    import { MARKET_PRODUCTS } from '../../data/market-products';
+    const query = new URLSearchParams(window.location.search);
+    const requestedProduct = MARKET_PRODUCTS.find((item) => item.slug === query.get('product'));
+    const requestedType = query.get('type');
+    const listingType = document.querySelector<HTMLSelectElement>('#listing_type');
+    const titleField = document.querySelector<HTMLInputElement>('[name="title"]');
+    const descriptionField = document.querySelector<HTMLTextAreaElement>('[name="description"]');
+    if (requestedType === 'buy' || requestedType === 'sell') {
+      if (listingType) listingType.value = requestedType;
+    }
+    if (requestedProduct) {
+      if (titleField && !titleField.value) titleField.value = (requestedType === 'sell' ? 'پیشنهاد فروش عمده ' : 'درخواست خرید عمده ') + requestedProduct.name;
+      if (descriptionField) descriptionField.placeholder = 'لطفاً گرید یا مدل، مشخصات فنی، مقدار، بسته‌بندی، محل تحویل و زمان‌بندی موردنیاز برای ' + requestedProduct.name + ' را وارد کنید...';
+    }
     const overlay = document.querySelector<HTMLElement>('#notice-overlay')!;
     const noticeMessage = document.querySelector<HTMLElement>('#notice-message')!;
     const noticeIcon = document.querySelector<HTMLElement>('#notice-icon')!;
