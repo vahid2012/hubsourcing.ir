@@ -24,7 +24,8 @@ const path = Astro.url.pathname;
 const locale = Astro.props.locale ?? (path === '/en' || path.startsWith('/en/') ? 'en' : path.startsWith('/tr/') ? 'tr' : path.startsWith('/de/') ? 'de' : 'fa');
 const isEnglish = locale === 'en';
 const isLtr = ['en', 'tr', 'de', 'az'].includes(locale);
-const languageTag = locale === 'fa' ? 'fa-IR' : locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : locale === 'ar' ? 'ar' : locale === 'az' ? 'az' : 'en';
+const languageTag = locale === 'fa' ? (path.startsWith('/fa/markets/afghanistan/') ? 'fa-AF' : 'fa-IR') : locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : locale === 'ar' ? (path.startsWith('/ar/markets/iraq/') ? 'ar-IQ' : path.startsWith('/ar/markets/united-arab-emirates/') ? 'ar-AE' : 'ar') : locale === 'az' ? 'az-AZ' : 'en-US';
+const ogLocale = languageTag === 'fa-AF' ? 'fa_AF' : languageTag === 'fa-IR' ? 'fa_IR' : languageTag === 'ar-IQ' ? 'ar_IQ' : languageTag === 'ar-AE' ? 'ar_AE' : languageTag === 'az-AZ' ? 'az_AZ' : languageTag === 'tr-TR' ? 'tr_TR' : languageTag === 'de-DE' ? 'de_DE' : 'en_US';
 const isHomePage = Astro.url.pathname === '/' || Astro.url.pathname === '/en/';
 
 // Accept both absolute canonical URLs and site-relative paths.
@@ -35,7 +36,7 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
 ---
 
 <!doctype html>
-<html lang={locale} dir={isLtr ? 'ltr' : 'rtl'}>
+<html lang={languageTag} dir={isLtr ? 'ltr' : 'rtl'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,7 +53,7 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
     {alternates.map((item) => <link rel="alternate" hreflang={item.lang} href={item.url} />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content={locale === 'fa' ? 'fa_IR' : locale === 'tr' ? 'tr_TR' : locale === 'de' ? 'de_DE' : 'en_US'} />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content="HubSourcing" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
