@@ -36,7 +36,7 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
 ---
 
 <!doctype html>
-<html lang={languageTag} dir={isLtr ? 'ltr' : 'rtl'}>
+<html lang={languageTag} dir={isLtr ? 'ltr' : 'rtl'} data-locale={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -86,5 +86,44 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
     <Footer />
     {!isHomePage && <FloatingContactBar />}
     <WelcomeVoice isEnglish={isEnglish} />
+
+    {locale !== 'fa' && (
+      <script is:inline>
+        (() => {
+          const digits = /[۰-۹٠-٩]/g;
+          const toEnglishDigits = (value) => value.replace(digits, (digit) => {
+            const code = digit.charCodeAt(0);
+            return String(code >= 0x06f0 && code <= 0x06f9 ? code - 0x06f0 : code - 0x0660);
+          });
+          const ignored = 'SCRIPT,STYLE,CODE,PRE';
+          const convertText = (root) => {
+            if (root.nodeType === Node.TEXT_NODE) {
+              if (root.parentElement && !root.parentElement.closest(ignored)) {
+                const converted = toEnglishDigits(root.nodeValue || '');
+                if (converted !== root.nodeValue) root.nodeValue = converted;
+              }
+              return;
+            }
+            if (root.nodeType !== Node.ELEMENT_NODE || root.matches(ignored)) return;
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(convertText);
+            if (root.matches('input,textarea')) {
+              if (root.value) root.value = toEnglishDigits(root.value);
+            }
+            ['placeholder','title','aria-label','alt'].forEach((name) => {
+              const value = root.getAttribute(name);
+              if (value) root.setAttribute(name, toEnglishDigits(value));
+            });
+          };
+          convertText(document.body);
+          new MutationObserver((records) => records.forEach((record) => {
+            if (record.type === 'characterData') convertText(record.target);
+            record.addedNodes?.forEach(convertText);
+          })).observe(document.body, {subtree:true, childList:true, characterData:true});
+        })();
+      </script>
+    )}
   </body>
 </html>
