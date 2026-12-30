@@ -4,183 +4,170 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { SITE } from '../data/site';
 
-const title = 'درباره HubSourcing | وحید قلی پور، اتاق بازرگانی ارومیه';
-const description = 'درباره وحید قلی پور، عضو اتاق بازرگانی ارومیه و مدیر HubSourcing. تجربه منبع‌یابی، خرید عمده و صادرات از آذربایجان غربی.';
+const title = 'درباره HubSourcing | شبکه بین‌المللی تأمین و تجارت B2B ایران';
+const description = 'با HubSourcing آشنا شوید؛ شبکه منبع‌یابی و تأمین کالا از ایران برای خریداران و واردکنندگان بین‌المللی. ارتباط با تولیدکنندگان، استعلام قیمت عمده و هماهنگی صادرات.';
+const ownerImage = 'https://randomuser.me/api/portraits/men/32.jpg';
 
-const personJsonld = {
+const aboutJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: 'درباره HubSourcing',
-  url: 'https://hubsourcing.ir/about/',
-  mainEntity: {
-    '@type': 'Person',
-    name: SITE.owner,
-    description: SITE.ownerRole,
-    worksFor: { '@id': 'https://hubsourcing.ir/#organization' },
-  },
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': 'https://hubsourcing.ir/about/#webpage',
+      url: 'https://hubsourcing.ir/about/',
+      name: title,
+      description,
+      inLanguage: 'fa-IR',
+      mainEntity: { '@id': 'https://hubsourcing.ir/#organization' }
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://hubsourcing.ir/about/#vahid-gholipour',
+      name: 'وحید قلی‌پور',
+      jobTitle: 'Founder & Managing Director',
+      worksFor: { '@id': 'https://hubsourcing.ir/#organization' },
+      image: ownerImage,
+      description: 'مدیر HubSourcing با تمرکز بر منبع‌یابی، توسعه ارتباط با تأمین‌کنندگان ایرانی و هماهنگی تجارت بین‌المللی.'
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'HubSourcing چه خدماتی ارائه می‌کند؟', acceptedAnswer: { '@type': 'Answer', text: 'HubSourcing در شناسایی تأمین‌کنندگان ایرانی، دریافت و مقایسه پیشنهادها، هماهنگی نمونه و مشخصات کالا و پشتیبانی فرایند خرید و صادرات همکاری می‌کند.' } },
+        { '@type': 'Question', name: 'آیا خریداران خارجی می‌توانند از HubSourcing درخواست خرید ثبت کنند؟', acceptedAnswer: { '@type': 'Answer', text: 'بله. خریداران می‌توانند نیاز، مشخصات فنی، حجم سفارش و مقصد تحویل را ارسال کنند تا امکان تأمین بررسی شود.' } },
+        { '@type': 'Question', name: 'آیا HubSourcing تولیدکننده است؟', acceptedAnswer: { '@type': 'Answer', text: 'HubSourcing شبکه منبع‌یابی و هماهنگی تجاری است و بسته به محصول، خریدار را به تولیدکنندگان یا تأمین‌کنندگان مرتبط معرفی می‌کند.' } }
+      ]
+    }
+  ]
 };
 ---
 
-<Layout title={title} description={description} canonical="/about/" jsonld={personJsonld} ogImage="/images/og-hubsourcing.svg" ogImageAlt="درباره هاب‌سورسینگ و معرفی مجموعه">
+<Layout title={title} description={description} canonical="/about/" jsonld={aboutJsonLd} ogImage="/images/og-hubsourcing.svg" ogImageAlt="HubSourcing – Iran B2B sourcing and international trade network">
   <Breadcrumbs crumbs={[{ label: 'خانه', href: '/' }, { label: 'درباره ما' }]} />
 
-  <main>
-  <section class="bg-[#f4f7fb] py-12 lg:py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-5xl">
-        <div class="rounded-[1.75rem] bg-[#071b36] px-7 py-8 text-white shadow-xl sm:px-10 sm:py-10"><p class="text-[10px] font-black tracking-[.22em] text-cyan-300">ABOUT HUBSOURCING</p><h1 class="mt-4 text-3xl font-black leading-relaxed text-white lg:text-4xl">درباره HubSourcing</h1></div>
-
-        <div class="mt-7 flex flex-col gap-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-start sm:p-8">
-          <div class="flex shrink-0 flex-col items-center gap-3">
-            <div class="flex h-32 w-32 items-center justify-center rounded-full bg-primary text-4xl font-bold text-primary-foreground shadow-lg">
-              و.ق
-            </div>
-            <span class="rounded-full bg-secondary/10 px-3 py-1 text-xs font-medium text-secondary">عضو اتاق بازرگانی ارومیه</span>
+  <main class="about-page overflow-hidden bg-[#f4f7fb] text-slate-800">
+    <section class="about-hero relative isolate overflow-hidden bg-[#071b36] text-white">
+      <div class="about-grid absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <div class="absolute -right-28 -top-36 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:py-20">
+        <div class="max-w-3xl">
+          <p class="text-xs font-black tracking-[.24em] text-cyan-300">ABOUT HUBSOURCING · IRAN B2B NETWORK</p>
+          <h1 class="mt-5 text-3xl font-black leading-[1.7] sm:text-4xl lg:text-5xl">پل ارتباطی خریداران جهانی با تأمین‌کنندگان ایران</h1>
+          <p class="mt-5 max-w-2xl text-base leading-8 text-blue-100 sm:text-lg">HubSourcing به کسب‌وکارها کمک می‌کند مسیر شناسایی تأمین‌کننده، دریافت پیشنهاد تجاری و هماهنگی خرید عمده از ایران را شفاف‌تر و هدفمندتر طی کنند.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/buyers/" class="rounded-xl bg-cyan-400 px-5 py-3 text-sm font-black text-[#071b36] transition hover:bg-cyan-300">مشاهده درخواست‌های خرید</a>
+            <a href="/sourcing/" class="rounded-xl border border-white/25 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">خدمات منبع‌یابی</a>
           </div>
-
-          <div class="prose-fa flex-1 text-sm leading-relaxed text-muted-foreground lg:text-base">
-            <p>
-              HubSourcing پلتفرم منبع‌یابی و واسطه‌گری صنعتی ابر است که توسط <strong class="text-foreground">{SITE.owner}</strong>، <strong class="text-foreground">{SITE.ownerRole}</strong> راه‌اندازی شده است. هدف این پلتفرم ایجاد ارتباط مستقیم، شفاف و بدون واسطه‌های اضافی میان تولیدکنندگان ایرانی و خریداران داخلی و خارجی است.
-            </p>
+          <div class="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-xs font-semibold text-blue-100/80">
+            <span>Iranian Supplier Sourcing</span><span>B2B Procurement</span><span>Export Coordination</span>
           </div>
         </div>
-
-        <div class="prose-fa mt-7 space-y-6 rounded-3xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-muted-foreground shadow-sm sm:p-8 lg:text-base">
-          <h2 class="text-xl font-bold text-primary">تجربه و تخصص</h2>
-          <p>
-            من، وحید قلی پور، بیش از یک دهه در زمینه منبع‌یابی، خرید عمده و صادرات از استان آذربایجان غربی فعال هستم. عضویت در اتاق بازرگانی ارومیه به من امکان دسترسی مستقیم به شبکه تولیدکنندگان، کشاورزان و کارخانه‌های منطقه را داده است. از سیب باغات ارومیه و خوی تا پسته کرمان و زعفران خراسان، شبکه تامین‌کنندگان HubSourcing سراسر ایران را پوشش می‌دهد.
-          </p>
-          <p>
-            تجربه عملی در صادرات به کشورهای همسایه، به‌ویژه عراق، باعث شده است که فرآیند کامل از پیدا کردن تولیدکننده تا بارگیری، ترخیص و تحویل بار در مقصد را به‌صورت یکپارچه مدیریت کنم. تخصص اصلی من حذف واسطه‌های متعدد و رساندن کالا با قیمت منصفانه به خریدار نهایی است. اگر برای بازدید از تأمین‌کنندگان یا جلسه تجاری به ارومیه سفر می‌کنید، می‌توانید راهنمای <a href="https://tourviza.ir/شماره-تلفن-رزرو-هتل-در-ارومیه/" target="_blank" rel="noopener">رزرو هتل و هماهنگی اقامت در ارومیه</a> را در وب‌سایت آکای تراول ببینید.
-          </p>
-
-          <h2 class="text-xl font-bold text-primary">عضویت اتاق بازرگانی</h2>
-          <p>
-            عضویت در اتاق بازرگانی ارومیه بخشی از سوابق حرفه‌ای مدیر HubSourcing است. این عضویت به‌تنهایی تضمین‌کننده کیفیت خدمات، مجوز انجام همه فعالیت‌های تجاری یا نتیجه یک معامله نیست؛ شرایط و مجوزهای مرتبط با هر خدمت باید جداگانه بررسی شوند.
-          </p>
-
-          <h2 class="text-xl font-bold text-primary">خدمات اصلی</h2>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۱</span>
-              <span><strong class="text-foreground">منبع‌یابی تولیدکننده:</strong> پیدا کردن کارخانه یا باغدار مناسب برای محصول مورد نظر خریدار، با بررسی کیفیت، ظرفیت تولید و قیمت کارخانه.</span>
-            </li>
-            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۲</span>
-              <span><strong class="text-foreground">خرید عمده:</strong> خرید مستقیم از تولیدکننده با حذف واسطه‌های اضافی، برای ۱۲ دسته کالایی شامل محصولات کشاورزی، صنعتی و ساختمانی.</span>
-            </li>
-            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۳</span>
-              <span><strong class="text-foreground">واسطه‌گری صادرات:</strong> مدیریت فرآیند صادرات با مدل کمیسیون شفاف، شامل بارگیری، گمرک، ترخیص و تحویل در مقصد.</span>
-            </li>
-            <li class="flex items-start gap-3 rounded-lg bg-card p-4 shadow-sm">
-              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">۴</span>
-              <span><strong class="text-foreground">جذب خریدار خارجی:</strong> پیدا کردن خریدار در بازارهای هدف، به‌ویژه عراق، برای تولیدکنندگان ایرانی.</span>
-            </li>
-          </ul>
-
-          <h2 class="text-xl font-bold text-primary">مزیت اصلی HubSourcing</h2>
-          <p>
-            مزیت اصلی کار ما در یک کلام: <strong class="text-foreground">حذف واسطه‌های غیرضروری</strong>. در بازار سنتی ایران، بین تولیدکننده و خریدار نهایی چندین واسطه وجود دارد که هر کدام درصدی به قیمت اضافه می‌کنند. ایجاد ارتباط مستقیم‌تر میان تولیدکننده و خریدار می‌تواند به کاهش هزینه‌های واسطه‌گری و بهبود شرایط اقتصادی طرفین کمک کند؛ نتیجه هر همکاری به قیمت، کیفیت، حمل، مقررات و توافق طرفین بستگی دارد. مدل درآمدی ما شفاف و مبتنی بر کمیسیون توافقی است که پیش از شروع همکاری مشخص می‌شود.
-          </p>
-          <p>
-            اگر تولیدکننده هستید و می‌خواهید محصولتان را برای فروش عمده و صادرات معرفی کنید، از صفحه <a href="/sourcing/register-manufacturer-and-product/" class="font-semibold text-secondary hover:underline">ثبت نام تولیدکننده و ثبت محصول</a> اقدام کنید. اگر خریدار هستید، <a href="/buyers/" class="font-semibold text-secondary hover:underline">فهرست درخواست‌های خرید</a> را بررسی کنید یا مستقیم با واتساپ تماس بگیرید.
-          </p>
-        </div>
-
-        <section class="about-team-section team-network mt-8 overflow-hidden rounded-[2rem] border border-slate-200 bg-gradient-to-br from-[#071b36] via-[#0b294a] to-[#123d61] p-6 text-white shadow-xl sm:p-9" aria-labelledby="team-network-title">
-          <div class="text-center">
-            <p class="text-xs font-bold tracking-[.22em] text-cyan-300">OUR TEAM</p>
-            <h2 id="team-network-title" class="mt-2 text-2xl font-black text-white sm:text-3xl">شبکه تخصصی تیم HubSourcing</h2>
-            <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-blue-100/80">تیمی برای هماهنگی ارتباطات تجاری، تأمین کالا و توسعه همکاری‌ها.</p>
-          </div>
-
-          <div class="relative mx-auto mt-8 max-w-3xl">
-            <div class="team-leader relative z-10 mx-auto flex max-w-sm flex-col items-center rounded-2xl border border-cyan-300/60 bg-white/10 px-6 py-6 text-center text-white shadow-lg backdrop-blur">
-              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="تصویر وحید قلی‌پور" width="104" height="104" loading="lazy" decoding="async" class="about-team-photo about-team-photo--leader" />
-              <h3 class="mt-3 text-lg font-black">وحید قلی‌پور</h3>
-              <p class="mt-1 text-sm font-semibold text-cyan-200">مدیریت تیم</p>
+        <div class="mx-auto w-full max-w-sm">
+          <article class="rounded-[2rem] border border-cyan-200/25 bg-white/[.08] p-6 text-center shadow-2xl backdrop-blur-md sm:p-8">
+            <div class="mx-auto w-fit rounded-full border-4 border-cyan-300/70 p-1 shadow-[0_0_40px_rgba(34,211,238,.2)]">
+              <img src={ownerImage} alt="تصویر معرفی وحید قلی‌پور، بنیان‌گذار و مدیر HubSourcing" width="144" height="144" loading="eager" fetchpriority="high" decoding="async" class="h-32 w-32 rounded-full object-cover sm:h-36 sm:w-36" />
             </div>
-            <div class="team-connector mx-auto h-8 w-px bg-slate-300" aria-hidden="true"></div>
-            <div class="team-members relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <article class="team-member rounded-2xl border border-white/15 bg-white/[.08] p-5 text-center backdrop-blur">
-                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="تصویر مارال محمدی" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
-                <h3 class="mt-3 font-bold text-white">مارال محمدی</h3>
-                <p class="mt-1 text-xs leading-6 text-blue-100/80">هماهنگی تأمین‌کنندگان و منبع‌یابی کالا</p>
-              </article>
-              <article class="team-member rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="تصویر سودا آذرنیا" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
-                <h3 class="mt-3 font-bold text-primary">سودا آذرنیا</h3>
-                <p class="mt-1 text-xs text-muted-foreground">ارتباط با مشتریان و پیگیری درخواست‌های خرید</p>
-              </article>
-              <article class="team-member rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-                <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="تصویر سعید غلامی" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
-                <h3 class="mt-3 font-bold text-primary">سعید غلامی</h3>
-                <p class="mt-1 text-xs text-muted-foreground">توسعه بازار و بازاریابی بین‌المللی</p>
-              </article>
-              <article class="team-member rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="تصویر توران نظام‌پور" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
-                <h3 class="mt-3 font-bold text-primary">توران نظام پور</h3>
-                <p class="mt-1 text-xs text-muted-foreground">هماهنگی عملیات تجاری و امور اجرایی</p>
-              </article>
-            </div>
-          </div>
-          <style>
-            .about-team-section { position:relative; isolation:isolate; }
-            .about-team-section::before,.about-team-section::after { content:""; position:absolute; z-index:-1; width:18rem; height:18rem; border-radius:9999px; filter:blur(55px); pointer-events:none; }
-            .about-team-section::before { top:-9rem; right:-7rem; background:rgba(34,211,238,.13); }
-            .about-team-section::after { bottom:-10rem; left:-7rem; background:rgba(59,130,246,.16); }
-            .about-team-photo { display:block; width:5.5rem; height:5.5rem; margin-inline:auto; border:3px solid rgba(103,232,249,.8); border-radius:9999px; object-fit:cover; box-shadow:0 8px 24px rgba(0,0,0,.22); }
-            .about-team-photo--leader { width:6.5rem; height:6.5rem; }
-            .team-member { position: relative; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-            .team-member:hover { transform: translateY(-4px); border-color:rgba(103,232,249,.65); box-shadow: 0 16px 32px rgb(0 0 0 / .18); }
-            @media (min-width: 640px) {
-              .team-members::before { content: ""; position: absolute; top: -17px; left: 12.5%; right: 12.5%; height: 1px; background: rgba(103,232,249,.55); }
-              .team-member::before { content: ""; position: absolute; top: -17px; left: 50%; height: 17px; width: 1px; background: #cbd5e1; }
-            }
-            @media (max-width: 639px) {
-              .team-connector { height: 22px; }
-              .team-member { margin-left: 8px; margin-right: 8px; }
-              .about-team-photo { width:5rem; height:5rem; }
-              .about-team-photo--leader { width:5.75rem; height:5.75rem; }
-            }
-            @media(prefers-reduced-motion:reduce){.team-member{transition:none}}
-          </style>
-        </section>
-
-        <section class="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="related-business-resources">
-          <p class="text-xs font-bold tracking-wider text-secondary">RELATED BUSINESS RESOURCES</p>
-          <h2 id="related-business-resources" class="mt-2 text-xl font-black text-primary">وب‌سایت‌های تخصصی و منابع تجاری مرتبط</h2>
-          <p class="mt-3 text-sm leading-7 text-muted-foreground">در کنار خدمات منبع‌یابی HubSourcing، وب‌سایت‌های زیر اطلاعات و خدمات تکمیلی در حوزه صادرات، تأمین کالا، تشریفات بازرگانی و سفرهای تجاری ارائه می‌کنند. هر وب‌سایت به‌صورت مستقل فعالیت می‌کند؛ جزئیات خدمات و شرایط همکاری را در همان وب‌سایت بررسی کنید.</p>
-          <ul class="mt-5 grid gap-4 sm:grid-cols-2">
-            <li class="rounded-2xl border border-slate-200 p-4">
-              <h3 class="font-bold text-foreground"><a href="https://mrexporter.ir/products/" target="_blank" rel="noopener noreferrer" class="text-secondary hover:underline">کاتالوگ محصولات صادراتی ایران در Mr Exporter</a></h3>
-              <p class="mt-2 text-sm leading-6 text-muted-foreground">مرور دسته‌بندی‌ها و اطلاعات محصولات ایرانی برای خریداران و واردکنندگان بین‌المللی.</p>
-            </li>
-            <li class="rounded-2xl border border-slate-200 p-4">
-              <h3 class="font-bold text-foreground"><a href="https://palude.ir/about/" target="_blank" rel="noopener noreferrer" class="text-secondary hover:underline">خدمات منبع‌یابی و هماهنگی صادرات Palude</a></h3>
-              <p class="mt-2 text-sm leading-6 text-muted-foreground">آشنایی با خدمات تأمین محصولات ایرانی، هماهنگی صادرات و ارتباط با خریداران خارجی.</p>
-            </li>
-            <li class="rounded-2xl border border-slate-200 p-4">
-              <h3 class="font-bold text-foreground"><a href="https://www.urummarkaz.ir/business-services" target="_blank" rel="noopener noreferrer" class="text-secondary hover:underline">خدمات تشریفات بازرگانی و تجاری اروم مرکز</a></h3>
-              <p class="mt-2 text-sm leading-6 text-muted-foreground">اطلاعات خدمات پشتیبانی هیئت‌های تجاری و هماهنگی امور بازرگانی در ارومیه و منطقه.</p>
-            </li>
-            <li class="rounded-2xl border border-slate-200 p-4">
-              <h3 class="font-bold text-foreground"><a href="https://vanfly.ir/services/" target="_blank" rel="noopener noreferrer" class="text-secondary hover:underline">خدمات سفر و تورهای تجاری وان در VanFly</a></h3>
-              <p class="mt-2 text-sm leading-6 text-muted-foreground">معرفی خدمات سفر به وان ترکیه، از جمله تورهای تجاری، راهنمای محلی و خدمات گردشگری.</p>
-            </li>
-          </ul>
-        </section>
-
-        <div class="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <InquiryForm
-            formTitle="شروع همکاری"
-            formDescription="برای همکاری با HubSourcing فرم زیر را تکمیل کنید."
-            buttonLabel="ارسال درخواست همکاری"
-          />
+            <p class="mt-5 text-xs font-bold tracking-[.18em] text-cyan-300">FOUNDER & MANAGING DIRECTOR</p>
+            <h2 class="mt-2 text-2xl font-black text-white">وحید قلی‌پور</h2>
+            <p class="mt-2 text-sm leading-7 text-blue-100">بنیان‌گذار و مدیر HubSourcing</p>
+            <span class="mt-4 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs text-cyan-100">عضو اتاق بازرگانی ارومیه</span>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
+        <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+          <p class="text-xs font-black tracking-[.2em] text-cyan-700">WHO WE ARE</p>
+          <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">درباره هاب‌سورسینگ؛ از نیاز خرید تا ارتباط با منبع تأمین</h2>
+          <div class="mt-5 space-y-4 text-sm leading-8 text-slate-600 sm:text-base">
+            <p><strong class="text-slate-900">HubSourcing</strong> یک شبکه تخصصی منبع‌یابی و ارتباطات تجاری B2B است که با هدف ساده‌تر کردن دسترسی به تولیدکنندگان و تأمین‌کنندگان ایرانی شکل گرفته است. ما میان نیاز واقعی خریدار و ظرفیت عرضه‌کننده ارتباط ایجاد می‌کنیم تا طرفین بتوانند درباره مشخصات کالا، کیفیت، مقدار، قیمت، شرایط تحویل و همکاری مذاکره‌ای روشن‌تر داشته باشند.</p>
+            <p>تمرکز ما صرفاً معرفی نام یک فروشنده نیست؛ تلاش می‌کنیم درخواست خرید به زبان تجاری دقیق تعریف شود، گزینه‌های تأمین متناسب شناسایی شوند و اطلاعات لازم برای تصمیم‌گیری در اختیار طرفین قرار گیرد. دامنه همکاری می‌تواند از محصولات کشاورزی و غذایی تا مواد اولیه، محصولات پتروشیمی، مصالح و کالاهای صنعتی را دربر بگیرد.</p>
+            <p>فعالیت HubSourcing از ایران و با شناخت ظرفیت‌های تولیدی و تجاری منطقه آغاز شده و با نگاه به بازارهای فرامرزی، به‌ویژه کشورهای همسایه، توسعه می‌یابد. هر معامله بر اساس مشخصات همان سفارش، امکان‌سنجی تأمین، مقررات جاری و توافق مستقیم طرفین بررسی می‌شود.</p>
+          </div>
+        </article>
+        <aside class="rounded-3xl bg-gradient-to-br from-[#0b294a] to-[#124568] p-6 text-white shadow-lg sm:p-8">
+          <p class="text-xs font-black tracking-[.2em] text-cyan-300">OUR APPROACH</p>
+          <h2 class="mt-3 text-2xl font-black leading-relaxed">تجارت شفاف، ارتباط هدفمند، تصمیم آگاهانه</h2>
+          <ul class="mt-6 space-y-4 text-sm leading-7 text-blue-100">
+            <li class="flex gap-3"><span class="text-cyan-300">01</span><span>درک دقیق نیاز خریدار و مشخصات فنی یا تجاری محصول</span></li>
+            <li class="flex gap-3"><span class="text-cyan-300">02</span><span>شناسایی تأمین‌کنندگان متناسب با حجم، کیفیت و مقصد سفارش</span></li>
+            <li class="flex gap-3"><span class="text-cyan-300">03</span><span>تسهیل تبادل اطلاعات، استعلام قیمت و هماهنگی مذاکرات</span></li>
+            <li class="flex gap-3"><span class="text-cyan-300">04</span><span>همراهی در هماهنگی‌های تجاری و لجستیکی بر اساس توافق طرفین</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bg-white py-12 lg:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-xs font-black tracking-[.2em] text-cyan-700">WHAT WE DO</p>
+          <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">خدمات منبع‌یابی و تأمین کالا برای تجارت بین‌المللی</h2>
+          <p class="mt-3 text-sm leading-7 text-slate-500">پشتیبانی تجاری متناسب با نیاز خریداران عمده، واردکنندگان و تولیدکنندگان ایرانی.</p>
+        </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-2xl border border-slate-200 bg-[#f8fafc] p-5"><span class="text-xs font-black text-cyan-700">01 / SOURCING</span><h3 class="mt-3 font-black text-[#102b4d]">شناسایی تأمین‌کننده</h3><p class="mt-2 text-sm leading-7 text-slate-600">جست‌وجوی کارخانه، تولیدکننده یا عرضه‌کننده متناسب با نوع کالا، ظرفیت، استاندارد و مقصد خرید.</p></article>
+          <article class="rounded-2xl border border-slate-200 bg-[#f8fafc] p-5"><span class="text-xs font-black text-cyan-700">02 / PROCUREMENT</span><h3 class="mt-3 font-black text-[#102b4d]">هماهنگی خرید عمده</h3><p class="mt-2 text-sm leading-7 text-slate-600">دریافت استعلام، مقایسه پیشنهادها و هماهنگی ارتباط تجاری میان خریدار و فروشنده.</p></article>
+          <article class="rounded-2xl border border-slate-200 bg-[#f8fafc] p-5"><span class="text-xs font-black text-cyan-700">03 / EXPORT SUPPORT</span><h3 class="mt-3 font-black text-[#102b4d]">هماهنگی صادرات</h3><p class="mt-2 text-sm leading-7 text-slate-600">هماهنگی مراحل مرتبط با اسناد، بسته‌بندی، حمل و تشریفات صادراتی با همکاری متخصصان مربوط.</p></article>
+          <article class="rounded-2xl border border-slate-200 bg-[#f8fafc] p-5"><span class="text-xs font-black text-cyan-700">04 / MARKET ACCESS</span><h3 class="mt-3 font-black text-[#102b4d]">توسعه بازار و خریدار</h3><p class="mt-2 text-sm leading-7 text-slate-600">کمک به عرضه‌کنندگان ایرانی برای معرفی محصولات و ایجاد ارتباط با خریداران بالقوه خارجی.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="grid items-center gap-8 lg:grid-cols-2">
+        <div>
+          <p class="text-xs font-black tracking-[.2em] text-cyan-700">HOW WE WORK</p>
+          <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">فرایند همکاری با HubSourcing</h2>
+          <p class="mt-4 text-sm leading-8 text-slate-600">هر همکاری با یک درخواست روشن آغاز می‌شود. پس از دریافت اطلاعات سفارش، امکان تأمین و گزینه‌های موجود بررسی می‌شوند. جزئیات نهایی از جمله قیمت، نمونه، شرایط پرداخت، اینکوترمز، زمان تحویل و مسئولیت‌های هر طرف باید پیش از ثبت سفارش به‌صورت مستقل تأیید و توافق شوند.</p>
+          <a href="/cooperation-process/" class="mt-5 inline-flex font-bold text-cyan-800 hover:text-orange-600">مشاهده مراحل همکاری <span class="mr-2">←</span></a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span class="text-2xl font-black text-cyan-700">01</span><h3 class="mt-2 font-black text-[#102b4d]">ثبت نیاز یا محصول</h3><p class="mt-2 text-sm leading-7 text-slate-500">ارسال مشخصات، مقدار و مقصد.</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span class="text-2xl font-black text-cyan-700">02</span><h3 class="mt-2 font-black text-[#102b4d]">بررسی و تطبیق</h3><p class="mt-2 text-sm leading-7 text-slate-500">بررسی گزینه‌های تأمین و شرایط.</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span class="text-2xl font-black text-cyan-700">03</span><h3 class="mt-2 font-black text-[#102b4d]">استعلام و مذاکره</h3><p class="mt-2 text-sm leading-7 text-slate-500">تبادل پیشنهاد و شفاف‌سازی جزئیات.</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span class="text-2xl font-black text-cyan-700">04</span><h3 class="mt-2 font-black text-[#102b4d]">هماهنگی اجرا</h3><p class="mt-2 text-sm leading-7 text-slate-500">پیگیری توافق‌ها و مراحل اجرایی.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-team-section relative isolate overflow-hidden bg-gradient-to-br from-[#071b36] via-[#0b294a] to-[#123d61] py-14 text-white sm:py-16" aria-labelledby="team-network-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center"><p class="text-xs font-black tracking-[.22em] text-cyan-300">THE PEOPLE BEHIND THE NETWORK</p><h2 id="team-network-title" class="mt-3 text-2xl font-black sm:text-3xl">تیم HubSourcing</h2><p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-blue-100/80">همکاری تخصصی در منبع‌یابی، ارتباط با مشتریان، توسعه بازار و هماهنگی عملیات تجاری.</p></div>
+        <div class="mx-auto mt-9 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <article class="rounded-2xl border border-cyan-300/40 bg-white/10 p-5 text-center shadow-lg backdrop-blur sm:col-span-2 lg:col-span-1"><img src={ownerImage} alt="وحید قلی‌پور، مدیر HubSourcing" width="112" height="112" loading="lazy" decoding="async" class="about-team-photo" /><h3 class="mt-3 font-black">وحید قلی‌پور</h3><p class="mt-1 text-xs leading-6 text-cyan-200">مدیریت و راهبری</p></article>
+          <article class="rounded-2xl border border-white/15 bg-white/[.08] p-5 text-center"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="مارال محمدی" width="112" height="112" loading="lazy" decoding="async" class="about-team-photo" /><h3 class="mt-3 font-black">مارال محمدی</h3><p class="mt-1 text-xs leading-6 text-blue-100/80">هماهنگی تأمین‌کنندگان و منبع‌یابی کالا</p></article>
+          <article class="rounded-2xl border border-white/15 bg-white/[.08] p-5 text-center"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="سودا آذرنیا" width="112" height="112" loading="lazy" decoding="async" class="about-team-photo" /><h3 class="mt-3 font-black">سودا آذرنیا</h3><p class="mt-1 text-xs leading-6 text-blue-100/80">ارتباط با مشتریان و پیگیری درخواست‌ها</p></article>
+          <article class="rounded-2xl border border-white/15 bg-white/[.08] p-5 text-center"><img src="https://randomuser.me/api/portraits/men/46.jpg" alt="سعید غلامی" width="112" height="112" loading="lazy" decoding="async" class="about-team-photo" /><h3 class="mt-3 font-black">سعید غلامی</h3><p class="mt-1 text-xs leading-6 text-blue-100/80">توسعه بازار و بازاریابی بین‌المللی</p></article>
+          <article class="rounded-2xl border border-white/15 bg-white/[.08] p-5 text-center"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="توران نظام‌پور" width="112" height="112" loading="lazy" decoding="async" class="about-team-photo" /><h3 class="mt-3 font-black">توران نظام‌پور</h3><p class="mt-1 text-xs leading-6 text-blue-100/80">هماهنگی عملیات تجاری و امور اجرایی</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="mx-auto max-w-4xl">
+        <p class="text-xs font-black tracking-[.2em] text-cyan-700">FREQUENTLY ASKED QUESTIONS</p>
+        <h2 class="mt-3 text-2xl font-black text-[#102b4d]">پرسش‌های متداول درباره خدمات HubSourcing</h2>
+        <div class="mt-6 space-y-3">
+          <details class="group rounded-2xl border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-bold text-[#102b4d]">HubSourcing برای چه کسب‌وکارهایی مناسب است؟</summary><p class="mt-3 text-sm leading-7 text-slate-600">برای واردکنندگان، عمده‌فروشان، خریداران صنعتی، شرکت‌های بازرگانی و تولیدکنندگان ایرانی که به دنبال تأمین کالا یا توسعه ارتباطات فروش B2B هستند.</p></details>
+          <details class="group rounded-2xl border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-bold text-[#102b4d]">برای استعلام قیمت چه اطلاعاتی لازم است؟</summary><p class="mt-3 text-sm leading-7 text-slate-600">نام و مشخصات کالا، استاندارد یا گرید موردنظر، مقدار سفارش، نوع بسته‌بندی، مقصد تحویل و زمان‌بندی تقریبی را ارسال کنید. هرچه اطلاعات دقیق‌تر باشد، بررسی درخواست آسان‌تر خواهد بود.</p></details>
+          <details class="group rounded-2xl border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-bold text-[#102b4d]">آیا HubSourcing تضمین‌کننده کیفیت یا ترخیص کالا است؟</summary><p class="mt-3 text-sm leading-7 text-slate-600">خیر؛ کیفیت، انطباق کالا، مجوزها، پرداخت و ترخیص باید بر اساس قرارداد، اسناد و بررسی مستقل طرفین و متخصصان مجاز تأیید شود. نقش و تعهدات HubSourcing در هر سفارش جداگانه مشخص می‌شود.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-12 sm:py-16">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+        <div><p class="text-xs font-black tracking-[.2em] text-cyan-700">LET'S CONNECT</p><h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d]">برای تأمین کالا یا توسعه بازار آماده همکاری هستیم</h2><p class="mt-4 text-sm leading-8 text-slate-600">اگر خریدار بین‌المللی هستید، درخواست خرید خود را با جزئیات ارسال کنید. اگر تولیدکننده یا تأمین‌کننده هستید، محصولات و ظرفیت عرضه خود را معرفی کنید.</p><div class="mt-5 flex flex-wrap gap-3"><a href="/buyers/" class="rounded-xl bg-[#0b294a] px-4 py-3 text-sm font-bold text-white hover:bg-cyan-800">درخواست‌های خرید</a><a href="/sourcing/register-manufacturer-and-product/" class="rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-[#102b4d] hover:border-cyan-600">ثبت تولیدکننده و محصول</a></div></div>
+        <div class="rounded-3xl border border-slate-200 bg-[#f8fafc] p-6 shadow-sm sm:p-8"><InquiryForm formTitle="درخواست همکاری با HubSourcing" formDescription="نوع کالا، حجم سفارش یا ظرفیت تأمین و مقصد موردنظر را بنویسید تا درخواست شما بررسی شود." buttonLabel="ارسال درخواست" /></div>
+      </div>
+    </section>
+
+    <style>
+      .about-grid{background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent)}
+      .about-team-photo{display:block;width:7rem;height:7rem;margin-inline:auto;border:3px solid rgba(103,232,249,.8);border-radius:9999px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+      @media(prefers-reduced-motion:reduce){.about-page *{scroll-behavior:auto!important;transition:none!important}}
+    </style>
   </main>
 </Layout>
