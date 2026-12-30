@@ -9,11 +9,11 @@ const listingSlug = (value) => String(value || 'listing').normalize('NFC').toLoc
 const listingPath = (title, id) => `/marketplace/listing/${listingSlug(title)}-${id}/`;
 
 
-async function verifyTurnstile(token, secret, ip) {
+async function verifyTurnstile(token, secret, ip, action = 'listing_submit') {
   const body = new FormData(); body.set('secret', secret); body.set('response', token); if (ip) body.set('remoteip', ip);
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
   const result = await res.json();
-  return result.success === true && ['hubsourcing.ir', 'www.hubsourcing.ir'].includes(result.hostname || '') && result.action === 'listing_submit';
+  return result.success === true && ['hubsourcing.ir', 'www.hubsourcing.ir'].includes(result.hostname || '') && result.action === action;
 }
 
 export default {
@@ -67,6 +67,8 @@ export default {
       if(minute%10===0)await env.DB.prepare('DELETE FROM submission_rate_limits WHERE window_start < ?').bind(minute-1440).run();
       let body;try{body=await request.json();}catch{return json({error:'Invalid JSON.'},400,allowedOrigin);}
       if(clean(body.website,200))return json({ok:true},202,allowedOrigin);
+      const token=clean(body.turnstileToken,2048);
+      if(!token||!await verifyTurnstile(token,env.TURNSTILE_SECRET,ip,'career_application_submit'))return json({error:'لطفاً تأیید امنیتی را تکمیل کنید.'},403,allowedOrigin);
       const name=clean(body.name,120),phone=clean(body.phone,30),email=clean(body.email,160),location=clean(body.location,120);
       const education=clean(body.education,80),field=clean(body.field_of_study,140),experience=clean(body.experience,80),background=clean(body.background,2500),role=clean(body.role,140);
       const skills=Array.isArray(body.skills)?body.skills.slice(0,20).map(v=>clean(v,100)).filter(Boolean):[];
