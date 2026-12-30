@@ -102,6 +102,30 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
   const status = document.querySelector('#broker-status');
   const country = document.querySelector('#broker-country');
   const countryCode = document.querySelector('#broker-country-code');
+  let turnstileLoad: Promise<void> | null = null;
+  const ensureTurnstile = () => {
+    if (window.turnstile) return Promise.resolve();
+    if (!turnstileLoad) {
+      turnstileLoad = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        script.async = true;
+        script.defer = true;
+        script.onload = () => resolve();
+        script.onerror = () => {
+          turnstileLoad = null;
+          reject(new Error('بارگذاری تأیید امنیتی ناموفق بود. اتصال اینترنت را بررسی و دوباره تلاش کنید.'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+    return turnstileLoad;
+  };
+  form.addEventListener('focusin', () => {
+    ensureTurnstile().catch((error) => {
+      status.textContent = error instanceof Error ? error.message : 'بارگذاری تأیید امنیتی ناموفق بود.';
+    });
+  }, { once: true });
   country.addEventListener('change', () => { countryCode.value = country.selectedOptions[0]?.dataset.code || ''; });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -122,6 +146,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       data.languages = languages.join('، ');
       ['service_option','services_other','port_option','customs_ports_other','commodity_option','commodity_groups_other','language_option'].forEach(k => delete data[k]);
       if (!data.consent) throw new Error('برای ارسال درخواست، رضایت خود را تأیید کنید.');
+      await ensureTurnstile();
       const token = window.turnstile?.getResponse?.();
       if (!token) throw new Error('لطفاً تأیید امنیتی را تکمیل کنید.');
       data.turnstileToken = token;
@@ -138,5 +163,4 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
     } finally { button.disabled = false; button.textContent = 'ارسال درخواست عضویت برای بررسی'; }
   });
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </Layout>
