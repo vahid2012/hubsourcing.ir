@@ -15,4 +15,3 @@ User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://hubsourcing.ir/sitemap-index.xml
-Sitemap: https://hubsourcing.ir/marketplace-listings-sitemap.xml
