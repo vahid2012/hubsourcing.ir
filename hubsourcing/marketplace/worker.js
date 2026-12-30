@@ -85,11 +85,12 @@ export default {
       if(!env.ADMIN_TOKEN||auth!==`Bearer ${env.ADMIN_TOKEN}`)return json({error:'Unauthorized.'},401,allowedOrigin);
       if(url.pathname==='/api/admin/career-applications'&&request.method==='GET'){
         const status=clean(url.searchParams.get('status')||'pending',16);
+        if(!['pending','approved','rejected','archived'].includes(status))return json({error:'Invalid status.'},422,allowedOrigin);
         const {results}=await env.DB.prepare('SELECT * FROM career_applications WHERE status=? ORDER BY created_at DESC LIMIT 300').bind(status).all();
         return json({applications:results},200,allowedOrigin);
       }
       const match=url.pathname.match(/^\/api\/admin\/career-applications\/([0-9a-f-]{36})$/i);
-      if(match&&request.method==='DELETE'){ await env.DB.prepare('DELETE FROM career_applications WHERE id=?').bind(match[1]).run(); return json({ok:true,id:match[1]},200,allowedOrigin); }
+      if(match&&request.method==='DELETE'){ const result=await env.DB.prepare('DELETE FROM career_applications WHERE id=?').bind(match[1]).run(); if(!result.meta.changes)return json({error:'Application not found.'},404,allowedOrigin); return json({ok:true,id:match[1]},200,allowedOrigin); }
       if(match&&request.method==='PATCH'){
         let body;try{body=await request.json();}catch{return json({error:'Invalid JSON.'},400,allowedOrigin);}
         const status=clean(body.status,16),note=clean(body.reviewer_note,1000);
