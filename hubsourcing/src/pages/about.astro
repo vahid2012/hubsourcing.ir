@@ -88,53 +88,63 @@ const personJsonld = {
           </p>
         </div>
 
-        <section class="team-network mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="team-network-title">
+        <section class="about-team-section team-network mt-8 overflow-hidden rounded-[2rem] border border-slate-200 bg-gradient-to-br from-[#071b36] via-[#0b294a] to-[#123d61] p-6 text-white shadow-xl sm:p-9" aria-labelledby="team-network-title">
           <div class="text-center">
-            <p class="text-xs font-bold tracking-wider text-secondary">OUR TEAM</p>
-            <h2 id="team-network-title" class="mt-2 text-2xl font-black text-primary">شبکه اعضای تیم HubSourcing</h2>
-            <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">تیمی برای هماهنگی ارتباطات تجاری، تأمین کالا و توسعه همکاری‌ها.</p>
+            <p class="text-xs font-bold tracking-[.22em] text-cyan-300">OUR TEAM</p>
+            <h2 id="team-network-title" class="mt-2 text-2xl font-black text-white sm:text-3xl">شبکه تخصصی تیم HubSourcing</h2>
+            <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-blue-100/80">تیمی برای هماهنگی ارتباطات تجاری، تأمین کالا و توسعه همکاری‌ها.</p>
           </div>
 
           <div class="relative mx-auto mt-8 max-w-3xl">
-            <div class="team-leader relative z-10 mx-auto flex max-w-sm flex-col items-center rounded-2xl border-2 border-primary bg-[#071b36] px-6 py-6 text-center text-white shadow-lg">
-              <div class="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-white/10 text-xl font-black">و.ق</div>
+            <div class="team-leader relative z-10 mx-auto flex max-w-sm flex-col items-center rounded-2xl border border-cyan-300/60 bg-white/10 px-6 py-6 text-center text-white shadow-lg backdrop-blur">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="تصویر وحید قلی‌پور" width="104" height="104" loading="lazy" decoding="async" class="about-team-photo about-team-photo--leader" />
               <h3 class="mt-3 text-lg font-black">وحید قلی‌پور</h3>
               <p class="mt-1 text-sm font-semibold text-cyan-200">مدیریت تیم</p>
             </div>
             <div class="team-connector mx-auto h-8 w-px bg-slate-300" aria-hidden="true"></div>
             <div class="team-members relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <article class="team-member rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan-100 text-lg font-black text-cyan-900">م‌م</div>
-                <h3 class="mt-3 font-bold text-primary">مارال محمدی</h3>
-                <p class="mt-1 text-xs text-muted-foreground">هماهنگی تأمین‌کنندگان و منبع‌یابی کالا</p>
+              <article class="team-member rounded-2xl border border-white/15 bg-white/[.08] p-5 text-center backdrop-blur">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="تصویر مارال محمدی" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
+                <h3 class="mt-3 font-bold text-white">مارال محمدی</h3>
+                <p class="mt-1 text-xs leading-6 text-blue-100/80">هماهنگی تأمین‌کنندگان و منبع‌یابی کالا</p>
               </article>
               <article class="team-member rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan-100 text-lg font-black text-cyan-900">س‌آ</div>
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="تصویر سودا آذرنیا" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
                 <h3 class="mt-3 font-bold text-primary">سودا آذرنیا</h3>
                 <p class="mt-1 text-xs text-muted-foreground">ارتباط با مشتریان و پیگیری درخواست‌های خرید</p>
               </article>
               <article class="team-member rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan-100 text-lg font-black text-cyan-900">س‌غ</div>
+                <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="تصویر سعید غلامی" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
                 <h3 class="mt-3 font-bold text-primary">سعید غلامی</h3>
                 <p class="mt-1 text-xs text-muted-foreground">توسعه بازار و بازاریابی بین‌المللی</p>
               </article>
               <article class="team-member rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center">
-                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan-100 text-lg font-black text-cyan-900">ت‌ن</div>
+                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="تصویر توران نظام‌پور" width="160" height="160" loading="lazy" decoding="async" class="about-team-photo" />
                 <h3 class="mt-3 font-bold text-primary">توران نظام پور</h3>
                 <p class="mt-1 text-xs text-muted-foreground">هماهنگی عملیات تجاری و امور اجرایی</p>
               </article>
             </div>
           </div>
           <style>
-            .team-member { position: relative; transition: transform .2s ease, box-shadow .2s ease; }
-            .team-member:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgb(15 23 42 / .08); }
+            .about-team-section { position:relative; isolation:isolate; }
+            .about-team-section::before,.about-team-section::after { content:""; position:absolute; z-index:-1; width:18rem; height:18rem; border-radius:9999px; filter:blur(55px); pointer-events:none; }
+            .about-team-section::before { top:-9rem; right:-7rem; background:rgba(34,211,238,.13); }
+            .about-team-section::after { bottom:-10rem; left:-7rem; background:rgba(59,130,246,.16); }
+            .about-team-photo { display:block; width:5.5rem; height:5.5rem; margin-inline:auto; border:3px solid rgba(103,232,249,.8); border-radius:9999px; object-fit:cover; box-shadow:0 8px 24px rgba(0,0,0,.22); }
+            .about-team-photo--leader { width:6.5rem; height:6.5rem; }
+            .team-member { position: relative; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+            .team-member:hover { transform: translateY(-4px); border-color:rgba(103,232,249,.65); box-shadow: 0 16px 32px rgb(0 0 0 / .18); }
             @media (min-width: 640px) {
-              .team-members::before { content: ""; position: absolute; top: -17px; left: 12.5%; right: 12.5%; height: 1px; background: #cbd5e1; }
+              .team-members::before { content: ""; position: absolute; top: -17px; left: 12.5%; right: 12.5%; height: 1px; background: rgba(103,232,249,.55); }
               .team-member::before { content: ""; position: absolute; top: -17px; left: 50%; height: 17px; width: 1px; background: #cbd5e1; }
             }
             @media (max-width: 639px) {
               .team-connector { height: 22px; }
               .team-member { margin-left: 8px; margin-right: 8px; }
+              .about-team-photo { width:5rem; height:5rem; }
+              .about-team-photo--leader { width:5.75rem; height:5.75rem; }
+            }
+            @media(prefers-reduced-motion:reduce){.team-member{transition:none}}
             }
           </style>
         </section>
