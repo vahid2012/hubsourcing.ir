@@ -64,6 +64,7 @@ export default {
       const minute=Math.floor(Date.now()/60000);
       const rate=await env.DB.prepare('INSERT INTO submission_rate_limits (ip_hash,window_start,request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash,window_start) DO UPDATE SET request_count=request_count+1 RETURNING request_count').bind(hash,minute).first();
       if((rate?.request_count||0)>3)return json({error:'تعداد ارسال بیش از حد مجاز است. کمی بعد تلاش کنید.'},429,allowedOrigin);
+      if(minute%10===0)await env.DB.prepare('DELETE FROM submission_rate_limits WHERE window_start < ?').bind(minute-1440).run();
       let body;try{body=await request.json();}catch{return json({error:'Invalid JSON.'},400,allowedOrigin);}
       if(clean(body.website,200))return json({ok:true},202,allowedOrigin);
       const name=clean(body.name,120),phone=clean(body.phone,30),email=clean(body.email,160),location=clean(body.location,120);
@@ -187,6 +188,7 @@ export default {
       const minute = Math.floor(Date.now() / 60000);
       const rate = await env.DB.prepare('INSERT INTO submission_rate_limits (ip_hash, window_start, request_count) VALUES (?, ?, 1) ON CONFLICT(ip_hash, window_start) DO UPDATE SET request_count = request_count + 1 RETURNING request_count').bind(ipHash, minute).first();
       if ((rate?.request_count || 0) > 3) return json({ error: 'تعداد ارسال بیش از حد مجاز است. کمی بعد تلاش کنید.' }, 429, allowedOrigin);
+      if (minute % 10 === 0) await env.DB.prepare('DELETE FROM submission_rate_limits WHERE window_start < ?').bind(minute - 1440).run();
       let body; try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
       if (clean(body.website, 200)) return json({ ok: true }, 202, allowedOrigin);
       const token = clean(body.turnstileToken, 2048);
