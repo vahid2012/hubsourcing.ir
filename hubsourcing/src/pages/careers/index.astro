@@ -4,24 +4,24 @@ import { SITE } from '../../data/site';
 const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
 ---
 <Layout title="دعوت به همکاری و جذب نیروی متخصص | هاب‌سورسینگ" description="دعوت از افراد متخصص، تحصیل‌کرده و باتجربه برای همکاری در حوزه بازرگانی، منبع‌یابی، فروش و توسعه بازار." canonical="https://hubsourcing.ir/careers/" ogImage="/images/og-hubsourcing.svg" ogImageAlt="دعوت به همکاری و جذب نیروی متخصص در هاب‌سورسینگ">
-<main dir="rtl" class="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:py-14">
- <div class="mx-auto max-w-4xl">
-  <div class="overflow-hidden rounded-3xl bg-gradient-to-l from-[#071B36] via-[#10345C] to-[#16446D] p-6 text-white shadow-xl sm:p-10">
-   <p class="text-xs font-black tracking-[.18em] text-orange-300">HUBSOURCING · CAREER & PARTNERSHIP</p>
-   <h1 class="mt-3 text-3xl font-black leading-relaxed sm:text-4xl">دعوت به همکاری با هاب‌سورسینگ</h1>
-   <p class="mt-4 max-w-3xl text-sm leading-8 text-slate-200">اگر تحصیلات دانشگاهی، تجربه حرفه‌ای یا مهارت مؤثری در بازرگانی، صادرات و واردات، فروش، بازاریابی، منبع‌یابی یا توسعه بازار دارید، خوشحال می‌شویم پیشنهاد همکاری شما را بررسی کنیم.</p>
-   <div class="mt-6 flex flex-wrap gap-2 text-xs font-bold"><span class="rounded-full border border-white/20 bg-white/10 px-3 py-2">همکاری تخصصی و دورکاری</span><span class="rounded-full border border-white/20 bg-white/10 px-3 py-2">حقوق ثابت یا پورسانتی</span><span class="rounded-full border border-white/20 bg-white/10 px-3 py-2">همکاری پروژه‌ای</span></div>
+<main dir="rtl" class="career-page min-h-screen bg-[radial-gradient(ellipse_at_top,_#e0f2fe_0%,_#f8fafc_42%,_#f1f5f9_100%)] px-3 py-6 text-slate-900 sm:px-6 sm:py-12">
+ <div class="mx-auto max-w-5xl">
+  <div class="career-hero relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#06172d] via-[#10345c] to-[#176083] p-6 text-white shadow-2xl shadow-slate-900/15 sm:p-10 lg:p-12">
+   <p class="relative text-[11px] font-black tracking-[.18em] text-orange-300 sm:text-xs">HUBSOURCING · CAREER & PARTNERSHIP</p>
+   <h1 class="relative mt-3 max-w-3xl text-2xl font-black leading-[1.7] sm:text-4xl sm:leading-[1.5] lg:text-[2.7rem]">دعوت به همکاری با هاب‌سورسینگ</h1>
+   <p class="relative mt-4 max-w-3xl text-sm leading-8 text-slate-200 sm:text-base sm:leading-9">اگر تحصیلات دانشگاهی، تجربه حرفه‌ای یا مهارت مؤثری در بازرگانی، صادرات و واردات، فروش، بازاریابی، منبع‌یابی یا توسعه بازار دارید، خوشحال می‌شویم پیشنهاد همکاری شما را بررسی کنیم.</p>
+   <div class="relative mt-6 flex flex-wrap gap-2 text-[11px] font-bold sm:text-xs"><span class="rounded-full border border-white/20 bg-white/10 px-3 py-2">همکاری تخصصی و دورکاری</span><span class="rounded-full border border-white/20 bg-white/10 px-3 py-2">حقوق ثابت یا پورسانتی</span><span class="rounded-full border border-white/20 bg-white/10 px-3 py-2">همکاری پروژه‌ای</span></div>
   </div>
-  <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9">
-   <h2 class="text-xl font-black text-[#102b4d]">فرم معرفی و پیشنهاد همکاری</h2>
+  <section class="career-card mt-5 rounded-[1.75rem] border border-white/80 bg-white/95 p-4 shadow-xl shadow-slate-900/[0.06] backdrop-blur sm:mt-7 sm:p-8 lg:p-10">
+   <h2 class="text-lg font-black text-[#102b4d] sm:text-2xl">فرم معرفی و پیشنهاد همکاری</h2>
    <p class="mt-2 text-sm leading-7 text-slate-600">لطفاً اطلاعات را دقیق تکمیل کنید. پس از فشردن دکمه، متن درخواست در واتساپ آماده ارسال خواهد شد؛ ارسال نهایی با تأیید شما انجام می‌شود.</p>
-   <form id="career-form" data-api="/api/career-applications" class="mt-8 space-y-7">
+   <form id="career-form" data-api="/api/career-applications" class="mt-6 space-y-6 sm:mt-9 sm:space-y-8">
     <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label for="career-website">وب‌سایت</label><input id="career-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
     <section class="space-y-4">
      <h3 class="border-b pb-2 font-black text-[#102b4d]">۱. اطلاعات فردی و تماس</h3>
      <div class="grid gap-4 sm:grid-cols-2">
-      <label class="block text-sm font-bold">نام و نام خانوادگی <b class="text-rose-600">*</b><input name="name" required maxlength="120" autocomplete="name" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3" placeholder="نام کامل"/></label>
-      <label class="block text-sm font-bold">شماره تماس / واتساپ <b class="text-rose-600">*</b><input name="phone" required type="tel" dir="ltr" autocomplete="tel" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-left" placeholder="+98..."/></label>
+      <label class="block text-sm font-bold">نام و نام خانوادگی <b class="text-rose-600">*</b><input name="name" required maxlength="120" autocomplete="name" class="career-control mt-2 w-full rounded-xl border border-slate-300 bg-white p-3" placeholder="نام کامل"/></label>
+      <label class="block text-sm font-bold">شماره تماس / واتساپ <b class="text-rose-600">*</b><input name="phone" required type="tel" dir="ltr" autocomplete="tel" class="career-control mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-left" placeholder="+98..."/></label>
       <label class="block text-sm font-bold">ایمیل<input name="email" type="email" dir="ltr" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-left" placeholder="name@example.com"/></label>
       <label class="block text-sm font-bold">شهر و کشور محل سکونت<input name="location" required maxlength="120" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3" placeholder="مثلاً ارومیه، ایران"/></label>
      </div>
@@ -29,7 +29,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
     <section class="space-y-4">
      <h3 class="border-b pb-2 font-black text-[#102b4d]">۲. تحصیلات و سوابق حرفه‌ای</h3>
      <div class="grid gap-4 sm:grid-cols-2">
-      <label class="block text-sm font-bold">آخرین مقطع تحصیلی <b class="text-rose-600">*</b><select name="education" required class="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3"><option value="">انتخاب کنید</option><option>دیپلم</option><option>کاردانی</option><option>کارشناسی</option><option>کارشناسی ارشد</option><option>دکتری و بالاتر</option><option>تحصیلات حوزوی / تخصصی</option></select></label>
+      <label class="block text-sm font-bold">آخرین مقطع تحصیلی <b class="text-rose-600">*</b><select name="education" required class="career-control mt-2 w-full rounded-xl border border-slate-300 bg-white p-3"><option value="">انتخاب کنید</option><option>دیپلم</option><option>کاردانی</option><option>کارشناسی</option><option>کارشناسی ارشد</option><option>دکتری و بالاتر</option><option>تحصیلات حوزوی / تخصصی</option></select></label>
       <label class="block text-sm font-bold">رشته تحصیلی<input name="field_of_study" required maxlength="140" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3" placeholder="مثلاً مدیریت بازرگانی"/></label>
       <label class="block text-sm font-bold">سابقه کار مرتبط<select name="experience" required class="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3"><option value="">انتخاب کنید</option><option>بدون سابقه / تازه‌کار</option><option>۱ تا ۲ سال</option><option>۳ تا ۵ سال</option><option>۶ تا ۱۰ سال</option><option>بیش از ۱۰ سال</option></select></label>
       <label class="block text-sm font-bold">آخرین سمت یا عنوان شغلی<input name="job_title" maxlength="140" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3" placeholder="عنوان شغلی فعلی یا قبلی"/></label>
@@ -41,7 +41,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       <label class="block text-sm font-bold">زبان‌ها و سطح تسلط<input name="languages" maxlength="250" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3" placeholder="مثلاً انگلیسی: خوب، عربی: متوسط"/></label>
       <label class="block text-sm font-bold">لینک رزومه یا پروفایل حرفه‌ای (اختیاری)<input name="resume_url" type="url" dir="ltr" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-left" placeholder="https://..."/></label>
      </div>
-     <label class="block text-sm font-bold">شرح تجربه‌ها، دستاوردها و توانمندی‌های مهم <b class="text-rose-600">*</b><textarea name="background" required minlength="30" maxlength="2500" rows="5" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 leading-7" placeholder="نمونه پروژه‌ها، بازارهای آشنا، نتایج قابل اندازه‌گیری و مهارت‌های برجسته خود را توضیح دهید."></textarea></label>
+     <label class="block text-sm font-bold">شرح تجربه‌ها، دستاوردها و توانمندی‌های مهم <b class="text-rose-600">*</b><textarea name="background" required minlength="30" maxlength="2500" rows="5" class="career-control mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 leading-7" placeholder="نمونه پروژه‌ها، بازارهای آشنا، نتایج قابل اندازه‌گیری و مهارت‌های برجسته خود را توضیح دهید."></textarea></label>
     </section>
     <section class="space-y-4">
      <h3 class="border-b pb-2 font-black text-[#102b4d]">۳. زمینه و شیوه همکاری</h3>
@@ -51,7 +51,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       <label class="block text-sm font-bold">زمان آمادگی شروع همکاری<select name="availability" class="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3"><option>بلافاصله</option><option>حداکثر تا دو هفته آینده</option><option>تا یک ماه آینده</option><option>نیازمند هماهنگی</option></select></label>
      </div>
     </section>
-    <section class="space-y-4 rounded-2xl border border-orange-200 bg-orange-50/60 p-4 sm:p-5">
+    <section class="career-section space-y-4 rounded-2xl border border-orange-200/80 bg-gradient-to-br from-orange-50/90 to-amber-50/50 p-4 sm:p-6">
      <h3 class="font-black text-[#102b4d]">۴. پیشنهاد دستمزد و مدل پرداخت</h3>
      <p class="text-sm leading-7 text-slate-600">مدل پرداخت موردنظر خود را مشخص کنید. امکان انتخاب چند روش وجود دارد؛ جزئیات نهایی پس از بررسی شرح مسئولیت‌ها مذاکره می‌شود.</p>
      <fieldset><legend class="mb-3 text-sm font-bold">روش دریافت دستمزد پیشنهادی <b class="text-rose-600">*</b></legend><div class="grid gap-2 sm:grid-cols-2">
@@ -67,7 +67,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
     <label class="block text-sm font-bold">توضیحات تکمیلی یا پیشنهاد همکاری<textarea name="extra" rows="3" maxlength="1500" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 leading-7" placeholder="هر نکته‌ای که به ارزیابی بهتر پیشنهاد شما کمک می‌کند..."></textarea></label>
     <label class="flex items-start gap-3 rounded-xl bg-slate-100 p-4 text-sm leading-7 text-slate-700"><input name="consent" type="checkbox" required class="mt-2 h-4 w-4 accent-cyan-700"/>با ارسال این اطلاعات برای بررسی پیشنهاد همکاری توسط هاب‌سورسینگ موافقم.</label>
     <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="career_application_submit" data-appearance="interaction-only"></div>
-    <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-black text-white transition hover:bg-[#123b68]">ثبت و ارسال درخواست همکاری ←</button>
+    <button type="submit" class="career-submit w-full rounded-2xl bg-gradient-to-l from-[#071B36] to-[#16446D] px-6 py-4 font-black text-white shadow-lg shadow-blue-950/15 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-wait disabled:opacity-60">ثبت و ارسال درخواست همکاری ←</button>
     <p id="career-status" role="status" aria-live="polite" class="text-center text-xs leading-6 text-slate-500">درخواست شما به‌صورت محرمانه برای بررسی مدیران ثبت می‌شود.</p>
    </form>
   </section>
