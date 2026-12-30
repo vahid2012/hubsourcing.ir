@@ -26,6 +26,8 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': allowedOrigin, 'vary': 'Origin', 'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS', 'access-control-allow-headers': 'Content-Type,Authorization', 'access-control-max-age': '86400' } });
 
 
+    if ((url.pathname === '/marketplace/listing' || url.pathname === '/marketplace/listing/') && request.method === 'GET') return Response.redirect('https://hubsourcing.ir/marketplace/', 301);
+
     // Public, crawlable listing detail pages. Only approved listings are exposed.
     if (url.pathname === '/marketplace-listings-sitemap.xml' && request.method === 'GET') {
       const { results } = await env.DB.prepare("SELECT id, title, reviewed_at, created_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 5000").all();
