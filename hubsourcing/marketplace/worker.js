@@ -29,13 +29,13 @@ export default {
     // Public, crawlable listing detail pages. Only approved listings are exposed.
     if (url.pathname === '/marketplace-listings-sitemap.xml' && request.method === 'GET') {
       const { results } = await env.DB.prepare("SELECT id, title, reviewed_at, created_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 5000").all();
-      const entries = results.map((item) => `<url><loc>https://hubsourcing.ir${listingPath(item.title, item.id)}</loc>${item.reviewed_at || item.created_at ? `<lastmod>${new Date(item.reviewed_at || item.created_at!).toISOString()}</lastmod>` : ''}</url>`).join('');
+      const entries = results.map((item) => `<url><loc>https://hubsourcing.ir${listingPath(item.title, item.id)}</loc>${item.reviewed_at || item.created_at ? `<lastmod>${new Date(item.reviewed_at || item.created_at).toISOString()}</lastmod>` : ''}</url>`).join('');
       return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</urlset>`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     const detailMatch = url.pathname.match(/^\/marketplace\/listing\/(?:([^/]+)-)?([0-9a-f-]{36})\/?$/i);
     if (detailMatch && request.method === 'GET') {
       const item = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, locale, created_at FROM listings WHERE id = ? AND status = 'approved'").bind(detailMatch[2]).first();
-      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
+      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
       if (!item) return new Response('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>آگهی پیدا نشد | هاب‌سورسینگ</title><body><main><h1>این آگهی در دسترس نیست</h1><a href="/marketplace/">بازگشت به بازار</a></main></body></html>', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
       const canonical = `https://hubsourcing.ir${listingPath(item.title, String(item.id))}`;
       if (url.pathname !== new URL(canonical).pathname) return Response.redirect(canonical, 301);
