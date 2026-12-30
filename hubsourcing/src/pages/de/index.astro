@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const title = 'Beschaffung aus Iran für deutsche Unternehmen | HubSourcing';
+const description = 'Informationen für deutsche Importeure und Industriekäufer zur Beschaffung aus Iran, Lieferantenprüfung und Vorbereitung internationaler B2B-Geschäfte.';
+const alternates = [
+  { lang: 'en', url: 'https://hubsourcing.ir/en/' },
+  { lang: 'tr', url: 'https://hubsourcing.ir/tr/' },
+  { lang: 'de', url: 'https://hubsourcing.ir/de/' },
+  { lang: 'x-default', url: 'https://hubsourcing.ir/en/' },
+];
+---
+<Layout title={title} description={description} locale="de" alternates={alternates}>
+  <main dir="ltr" class="min-h-screen bg-white text-slate-900">
+    <section class="bg-[#071B36] px-4 py-16 text-white sm:py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-xs font-black tracking-[.2em] text-orange-300">HUBSOURCING · IRAN B2B SOURCING</p>
+        <h1 class="mt-4 max-w-4xl text-3xl font-black leading-tight sm:text-5xl">Beschaffung aus Iran für Einkäufer in Deutschland</h1>
+        <p class="mt-6 max-w-3xl text-base leading-8 text-slate-200">HubSourcing unterstützt deutsche Importeure, Großhändler und Industrieunternehmen dabei, konkrete Beschaffungsanfragen für Produkte aus Iran zu strukturieren und Lieferantenoptionen zu prüfen. Verfügbarkeit, Preis, Konformität und Lieferbarkeit werden für jede Anfrage gesondert verifiziert.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/de/markets/" class="rounded-xl bg-orange-500 px-6 py-3.5 font-extrabold text-white hover:bg-orange-400">Marktleitfaden Deutschland</a>
+          <a href="/en/marketplace/submit/" class="rounded-xl border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10">Beschaffungsanfrage senden</a>
+        </div>
+      </div>
+    </section>
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <h2 class="text-2xl font-black text-[#102B4D]">Prüfbereiche für den deutschen Markt</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">Produkt- und Lieferantenprüfung</h3><p class="mt-2 text-sm leading-7 text-slate-600">Klärung von Spezifikation, Qualität, Herstellerangaben, Menge und Lieferort vor einer konkreten Anfrage.</p></article>
+        <article class="rounded-2xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">Compliance und Einfuhr</h3><p class="mt-2 text-sm leading-7 text-slate-600">Produktspezifische Prüfung von EU-Vorgaben, Dokumenten, Zoll und Transport; keine pauschale Importfreigabe.</p></article>
+        <article class="rounded-2xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">B2B-Handelskontakte</h3><p class="mt-2 text-sm leading-7 text-slate-600">Strukturierung von Käuferanfragen und Lieferantenangeboten; Konditionen und Angaben werden je Geschäft gesondert bestätigt.</p></article>
+      </div>
+      <h2 class="mt-10 text-xl font-black text-[#102B4D]">Weiterführende Seiten</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-blue-800">
+        <li><a href="/de/markets/germany/" class="hover:underline">Beschaffungsleitfaden für Deutschland</a></li>
+        <li><a href="/marketplace/" class="hover:underline">Großhandelsmarktplatz</a></li>
+        <li><a href="/customs-brokers/" class="hover:underline">Netzwerk für Zollabwicklung</a></li>
+        <li><a href="/contact/" class="hover:underline">Kontakt</a></li>
+        <li><a href="/en/" class="hover:underline">English</a></li>
+        <li><a href="/tr/" class="hover:underline">Türkçe</a></li>
+      </ul>
+    </section>
+  </main>
+</Layout>
