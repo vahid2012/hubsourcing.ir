@@ -1,12 +1,27 @@
 ---
 import { SITE, SOURCING } from '../data/site';
 const pathname = Astro.url.pathname;
-const locale = pathname.startsWith('/tr/') ? 'tr' : pathname.startsWith('/de/') ? 'de' : pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'fa';
+const locale = pathname === '/en' || pathname.startsWith('/en/') ? 'en' : ['tr','de','ar','az'].find((code) => pathname.startsWith(`/${code}/`)) ?? 'fa';
 const isEnglish = locale !== 'fa';
 const englishDigits = (value: string | number) => String(value).replace(/[۰-۹٠-٩]/g, (digit) => String(digit.charCodeAt(0) >= 0x06f0 && digit.charCodeAt(0) <= 0x06f9 ? digit.charCodeAt(0) - 0x06f0 : digit.charCodeAt(0) - 0x0660));
 const mobilePhoneDisplay = isEnglish ? englishDigits(SITE.mobilePhone) : SITE.mobilePhone;
 const officePhoneDisplay = isEnglish ? englishDigits(SITE.officePhone) : SITE.officePhone;
 const t = (fa: string, en: string) => isEnglish ? en : fa;
+const sourcingTitles: Record<string, string> = {
+  'iranian-manufacturers-directory': 'Iranian Manufacturers Directory',
+  'find-manufacturer-for-export': 'Find Manufacturers for Export',
+  'manufacturer-buyer-platform': 'Manufacturer–Buyer Platform',
+  'register-manufacturer-and-product': 'Manufacturer & Product Registration',
+  'find-supplier-for-import': 'Find Suppliers for Imports',
+  'direct-factory-contact': 'Direct Factory Contact in Iran',
+  'bulk-supplier-iran': 'Wholesale Suppliers in Iran',
+  'export-import-broker': 'Export & Import Brokerage',
+  'find-foreign-buyer-iraq': 'Find International Buyers',
+  'sourcing-for-online-shops': 'Sourcing for Online Stores',
+  'industrial-suppliers-iran': 'Industrial Suppliers in Iran',
+  'price-inquiry-iranian-manufacturer': 'Request a Quote from Iranian Manufacturers',
+};
+const sourcingTitle = (item: (typeof SOURCING)[number]) => isEnglish ? (sourcingTitles[item.slug] ?? item.slug) : item.title;
 const hrefFor = (href: string) => isEnglish ? (href === '/' ? '/en/' : '/en' + href) : href;
 const year = new Date().getFullYear();
 ---
@@ -20,8 +35,8 @@ const year = new Date().getFullYear();
         <div><p class="text-[10px] font-black tracking-[.18em] text-orange-300">SOURCING NETWORK</p><h3 class="mt-1 text-base font-extrabold">{t('شبکه تولیدکنندگان و راهکارهای تأمین','Manufacturers & sourcing network')}</h3></div>
         <a href={hrefFor('/sourcing/')} class="text-xs font-bold text-orange-200 transition hover:text-white">{t('مشاهده همه راهکارها ←','Explore all sourcing solutions →')}</a>
       </div>
-      <div class="footer-supplier-mask" dir="rtl"><div class="footer-supplier-track flex w-max items-center gap-3">
-        {[...SOURCING,...SOURCING].map((item)=><a href={hrefFor(item.href)} class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-[#ffffff0a] px-4 py-2.5 text-xs font-bold text-blue-50/90 transition hover:border-orange-300/50 hover:bg-white/10 hover:text-white"><span class="text-orange-300" aria-hidden="true">✦</span>{item.title}<span class="text-orange-200" aria-hidden="true">←</span></a>)}
+      <div class="footer-supplier-mask" dir={isEnglish ? "ltr" : "rtl"}><div class="footer-supplier-track flex w-max items-center gap-3">
+        {[...SOURCING,...SOURCING].map((item)=><a href={hrefFor(item.href)} class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-[#ffffff0a] px-4 py-2.5 text-xs font-bold text-blue-50/90 transition hover:border-orange-300/50 hover:bg-white/10 hover:text-white"><span class="text-orange-300" aria-hidden="true">✦</span>{sourcingTitle(item)}<span class="text-orange-200" aria-hidden="true">←</span></a>)}
       </div></div>
     </section>
 
