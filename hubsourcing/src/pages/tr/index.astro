@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const title = 'İran’dan Türkiye için B2B Tedarik | HubSourcing';
+const description = 'Türkiye’deki ithalatçılar, distribütörler ve sanayi alıcıları için İran’dan ürün tedariki, tedarikçi incelemesi ve ticaret hazırlığı.';
+const alternates = [
+  { lang: 'en', url: 'https://hubsourcing.ir/en/' },
+  { lang: 'tr', url: 'https://hubsourcing.ir/tr/' },
+  { lang: 'de', url: 'https://hubsourcing.ir/de/' },
+  { lang: 'x-default', url: 'https://hubsourcing.ir/en/' },
+];
+---
+<Layout title={title} description={description} locale="tr" alternates={alternates}>
+  <main dir="ltr" class="min-h-screen bg-white text-slate-900">
+    <section class="bg-[#071B36] px-4 py-16 text-white sm:py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-xs font-black tracking-[.2em] text-orange-300">HUBSOURCING · IRAN B2B SOURCING</p>
+        <h1 class="mt-4 max-w-4xl text-3xl font-black leading-tight sm:text-5xl">İran’dan Türkiye’deki alıcılar için ürün tedariki</h1>
+        <p class="mt-6 max-w-3xl text-base leading-8 text-slate-200">HubSourcing, Türkiye’deki ithalatçıların, distribütörlerin ve sanayi alıcılarının İran kaynaklı ürün taleplerini yapılandırmasına, tedarikçi seçeneklerini değerlendirmesine ve ticaret öncesi kontrolleri planlamasına yardımcı olur. Fiyat, stok, mevzuat uygunluğu ve teslimat her talep için ayrıca doğrulanır.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/tr/markets/" class="rounded-xl bg-orange-500 px-6 py-3.5 font-extrabold text-white hover:bg-orange-400">Türkiye pazarı rehberi</a>
+          <a href="/en/marketplace/submit/" class="rounded-xl border border-white/30 px-6 py-3.5 font-bold text-white hover:bg-white/10">Tedarik talebi gönder</a>
+        </div>
+      </div>
+    </section>
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <h2 class="text-2xl font-black text-[#102B4D]">Türkiye pazarı için çalışma alanları</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <article class="rounded-2xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">Ürün ve tedarikçi incelemesi</h3><p class="mt-2 text-sm leading-7 text-slate-600">Teknik şartname, kalite sınıfı, üretici bilgileri, miktar ve teslim noktası üzerinden talebin netleştirilmesi.</p></article>
+        <article class="rounded-2xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">Ticaret öncesi kontroller</h3><p class="mt-2 text-sm leading-7 text-slate-600">Ürüne ve güzergâha göre gümrük, belge, taşıma ve mevzuat gerekliliklerinin ayrıca kontrol edilmesi.</p></article>
+        <article class="rounded-2xl border border-slate-200 p-5"><h3 class="font-black text-[#17385f]">Toptan ticaret bağlantıları</h3><p class="mt-2 text-sm leading-7 text-slate-600">Alıcı taleplerinin ve tedarikçi tekliflerinin yapılandırılması; her işlem için şartların bağımsız teyidi.</p></article>
+      </div>
+      <h2 class="mt-10 text-xl font-black text-[#102B4D]">İlgili sayfalar</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold text-blue-800">
+        <li><a href="/tr/markets/turkey/" class="hover:underline">Türkiye pazarı için tedarik rehberi</a></li>
+        <li><a href="/marketplace/" class="hover:underline">Toptan ticaret pazarı</a></li>
+        <li><a href="/customs-brokers/" class="hover:underline">Gümrük müşavirleri ağı</a></li>
+        <li><a href="/contact/" class="hover:underline">İletişim</a></li>
+        <li><a href="/en/" class="hover:underline">English</a></li>
+        <li><a href="/de/" class="hover:underline">Deutsch</a></li>
+      </ul>
+    </section>
+  </main>
+</Layout>
