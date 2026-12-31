@@ -15,7 +15,7 @@ try {
   console.warn('Marketplace build-time listing snapshot unavailable; client-side loading remains enabled.', error);
 }
 const listingHref = (item: ApprovedListing) => {
-  const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\\p{Script=Arabic}\\p{Letter}\\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
+  const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\p{Script=Arabic}\p{Letter}\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
   return item.id ? '/marketplace/listing/' + slug + '-' + encodeURIComponent(item.id) + '/' : '/contact/';
 };
 ---
@@ -147,7 +147,7 @@ const listingHref = (item: ApprovedListing) => {
           const heading = document.createElement('h3'); heading.className = 'mt-4 text-lg font-extrabold leading-8 text-slate-900 group-hover:text-orange-800'; heading.textContent = item.title || 'بدون عنوان';
           const desc = document.createElement('p'); desc.className = 'mt-2 line-clamp-3 min-h-[5.25rem] text-sm leading-7 text-slate-600'; desc.textContent = item.description || 'برای دریافت اطلاعات تکمیلی و شرایط همکاری، جزئیات آگهی را مشاهده کنید.';
           const meta = document.createElement('p'); meta.className = 'mt-4 border-t border-slate-100 pt-3 text-xs leading-6 text-slate-500'; const publishedDate = item.reviewed_at ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'long', timeZone: 'Asia/Tehran' }).format(new Date(item.reviewed_at.includes('Z') || /[+-]\d\d:\d\d$/.test(item.reviewed_at) ? item.reviewed_at : item.reviewed_at.replace(' ', 'T') + 'Z')) : ''; meta.textContent = [item.quantity, item.unit, (item.country_code ? countryFlag(item.country_code) + ' ' : '') + [item.city || item.location, item.country].filter(Boolean).join('، '), publishedDate ? 'تاریخ انتشار: ' + publishedDate : ''].filter(Boolean).join(' · ');
-          const detail = document.createElement('a'); detail.className = 'mt-5 inline-flex items-center justify-center rounded-xl bg-[#071b36] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500'; const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\\p{Script=Arabic}\\p{Letter}\\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
+          const detail = document.createElement('a'); detail.className = 'mt-5 inline-flex items-center justify-center rounded-xl bg-[#071b36] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500'; const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\p{Script=Arabic}\p{Letter}\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
           detail.href = item.id ? '/marketplace/listing/' + slug + '-' + encodeURIComponent(String(item.id)) + '/' : '/contact/'; detail.textContent = item.id ? 'مشاهده جزئیات آگهی ←' : 'استعلام از دفتر هاب‌سورسینگ ←';
           card.append(tag, heading, desc, meta, detail); root.append(card);
         });
