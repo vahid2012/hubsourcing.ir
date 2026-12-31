@@ -164,6 +164,17 @@ const homeJsonLd = {
 >
   <main class="overflow-hidden bg-white text-slate-900">
 
+    <section id="franchise-opportunities" class="mx-auto mt-8 hidden max-w-[1360px] px-4 sm:px-6 lg:px-8" aria-labelledby="franchise-title">
+      <div class="overflow-hidden rounded-[1.75rem] border border-orange-200 bg-gradient-to-br from-[#fffaf4] via-white to-[#eef5fb] p-5 shadow-[0_14px_42px_rgba(16,43,77,.08)] sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs font-black tracking-[.18em] text-orange-700">FRANCHISE & DISTRIBUTION</p><h2 id="franchise-title" class="mt-2 text-2xl font-black text-[#102b4d]">فرص اعطای نمایندگی</h2><p class="mt-2 max-w-2xl text-sm leading-7 text-slate-600">فرصت‌های همکاری و نمایندگی تأییدشده از سوی کارخانه‌ها و شرکت‌ها</p></div><a href="/franchise/" class="rounded-xl bg-[#102b4d] px-5 py-3 text-sm font-black text-white shadow-lg transition hover:bg-orange-700">ثبت فرصت اعطای نمایندگی ←</a></div>
+        <div id="franchise-home-list" class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3"><p class="text-sm text-slate-500">در حال دریافت فرصت‌های تأییدشده…</p></div>
+      </div>
+    </section>
+    <script>
+      const franchiseRoot=document.querySelector("#franchise-home-list"), franchiseSection=document.querySelector("#franchise-opportunities");
+      const franchiseEsc=v=>String(v??"").replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c]));
+      fetch("/api/franchise-applications").then(r=>{if(!r.ok)throw new Error("load");return r.json()}).then(data=>{const items=Array.isArray(data.applications)?data.applications:[];if(!items.length){franchiseSection?.remove();return;}franchiseRoot.innerHTML=items.map(x=>`<article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-orange-300 hover:shadow-lg"><div class="flex items-start justify-between gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-xl">🏭</span><span class="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-black text-emerald-700">فرصت تأییدشده</span></div><h3 class="mt-4 text-lg font-black text-[#102b4d]">${franchiseEsc(x.brand_name||x.company_name)}</h3><p class="mt-1 text-xs font-bold text-slate-500">${franchiseEsc(x.company_name)}</p><p class="mt-3 text-sm leading-7 text-slate-600">${franchiseEsc(x.products)}</p><div class="mt-4 grid gap-2 rounded-xl bg-slate-50 p-3 text-xs text-slate-600"><p>📍 ${franchiseEsc([x.city,x.country].filter(Boolean).join("، "))}</p><p>🌐 محدوده: ${franchiseEsc(x.territory)}</p><p>🤝 نوع همکاری: ${franchiseEsc(x.franchise_type)}</p></div><p class="mt-3 line-clamp-3 text-xs leading-6 text-slate-500">${franchiseEsc(x.profile_description)}</p></article>`).join("");franchiseSection?.classList.remove("hidden");}).catch(()=>franchiseSection?.remove());
+    </script>
     <!-- BUYER & SUPPLIER LIVE DIRECTORIES -->
     <section aria-labelledby="trade-stream-title" class="relative mx-auto max-w-[1500px] overflow-hidden rounded-b-[2rem] bg-gradient-to-b from-[#071B36] via-[#0B2345] to-[#F3F6FB] px-3 py-4 shadow-[0_18px_50px_rgba(7,27,54,.12)] sm:px-5 sm:py-5 xl:px-8">
       <div class="mx-auto w-full max-w-[1360px]">
