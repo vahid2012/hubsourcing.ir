@@ -6,7 +6,7 @@ const title = 'بلاگ و دانشنامه تجارت | گازوئیل، قیر
 const description = 'راهنماهای تخصصی تجارت، صادرات و واردات ایران؛ آموزش خرید عمده گازوئیل و قیر، شرایط کارت بازرگانی، آزمون کارگزار گمرکی و منبع‌یابی از منابع معتبر.';
 const canonical = 'https://hubsourcing.ir/blog/';
 const featured = BLOG_POSTS.find((post) => post.slug === 'diesel-export-price-quality-guide') ?? BLOG_POSTS[0];
-const articles = BLOG_POSTS.filter((post) => post.slug !== featured.slug);
+const articles = BLOG_POSTS;
 const categories = ['همه مقالات', ...Array.from(new Set(BLOG_POSTS.map((post) => post.category).filter(Boolean)))];
 const collectionSchema = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description,
