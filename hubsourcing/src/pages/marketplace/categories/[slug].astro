@@ -8,7 +8,7 @@ export function getStaticPaths() {
 const { product } = Astro.props;
 const category = PRODUCT_CATEGORIES.find((item) => item.slug === product.categorySlug)!;
 const canonical = 'https://hubsourcing.ir/marketplace/categories/' + product.slug + '/';
-const isDriedFruit = product.slug === 'dried-fruit';
+const isDriedFruit = Astro.params.slug === 'dried-fruit' || product.slug === 'dried-fruit';
 const title = isDriedFruit ? 'خرید عمده میوه خشک و راهنمای صادرات | جدول HS Code انواع میوه خشک | هاب‌سورسینگ' : 'خرید عمده ' + product.name + ' | استعلام قیمت و تأمین‌کننده در ایران | هاب‌سورسینگ';
 const description = isDriedFruit ? 'مرجع تخصصی خرید عمده و صادرات میوه خشک ایران؛ جدول کد تعرفه HS خرما، کشمش، انجیر، قیسی، سیب، موز، انبه و سایر میوه‌ها، مشخصات فنی، کنترل کیفیت و مدارک صادرات.' : 'خرید عمده ' + product.name + '؛ بررسی مشخصات فنی، گرید، کیفیت و شرایط تحویل. برای استعلام قیمت و معرفی تأمین‌کننده در ایران درخواست ثبت کنید.';
 const jsonld = {
