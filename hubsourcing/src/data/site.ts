@@ -313,6 +313,9 @@ export interface BlogPost {
   datePublished: string;
   dateDisplay: string;
   href: string;
+  category?: string;
+  readTime?: string;
+  keyword?: string;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -324,6 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: '2025-10-15',
     dateDisplay: '۱۵ مهر ۱۴۰۴',
     href: '/blog/find-manufacturer-for-export-checklist/',
+    category: 'صادرات و منبع‌یابی', readTime: '۸ دقیقه', keyword: 'پیدا کردن تولیدکننده برای صادرات',
   },
   {
     slug: 'register-manufacturer-profile-guide',
@@ -333,6 +337,52 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: '2025-10-20',
     dateDisplay: '۲۰ مهر ۱۴۰۴',
     href: '/blog/register-manufacturer-profile-guide/',
+    category: 'صادرات و منبع‌یابی', readTime: '۷ دقیقه', keyword: 'ثبت نام تولیدکننده',
+  },
+  {
+    slug: 'diesel-export-price-quality-guide',
+    title: 'قیمت گازوئیل صادراتی و مشخصات فنی آن',
+    h1: 'قیمت گازوئیل صادراتی چگونه تعیین می‌شود؟ راهنمای خرید عمده و بررسی کیفیت',
+    shortDesc: 'عوامل مؤثر بر قیمت گازوئیل، مشخصات گوگرد و چگالی، گواهی آنالیز، شرایط تحویل و نکات حقوقی خرید عمده.',
+    datePublished: '2026-12-31', dateDisplay: '۱۰ دی ۱۴۰۵',
+    href: '/blog/diesel-export-price-quality-guide/',
+    category: 'فرآورده‌های نفتی', readTime: '۹ دقیقه', keyword: 'قیمت گازوئیل صادراتی',
+  },
+  {
+    slug: 'bitumen-6070-export-guide',
+    title: 'قیر ۶۰/۷۰ چیست؟ مشخصات، بسته‌بندی و صادرات',
+    h1: 'قیر ۶۰/۷۰ چیست و چگونه برای خرید عمده و صادرات آن استعلام بگیریم؟',
+    shortDesc: 'راهنمای گریدهای قیر، آزمون‌های کنترل کیفیت، بسته‌بندی بشکه و جامبوبگ، اسناد و محاسبه قیمت صادراتی.',
+    datePublished: '2026-12-31', dateDisplay: '۱۰ دی ۱۴۰۵',
+    href: '/blog/bitumen-6070-export-guide/',
+    category: 'فرآورده‌های نفتی', readTime: '۱۰ دقیقه', keyword: 'قیر ۶۰/۷۰ صادراتی',
+  },
+  {
+    slug: 'commercial-card-issuance-guide',
+    title: 'شرایط دریافت کارت بازرگانی',
+    h1: 'شرایط دریافت کارت بازرگانی در ایران؛ مدارک، مراحل و نکات مهم',
+    shortDesc: 'راهنمای متقاضیان حقیقی و حقوقی درباره پیش‌نیازها، ثبت درخواست، آموزش، اعتبار و تمدید کارت بازرگانی.',
+    datePublished: '2026-12-31', dateDisplay: '۱۰ دی ۱۴۰۵',
+    href: '/blog/commercial-card-issuance-guide/',
+    category: 'قوانین و مجوزهای تجارت', readTime: '۱۱ دقیقه', keyword: 'شرایط دریافت کارت بازرگانی',
+  },
+  {
+    slug: 'customs-broker-exam-guide',
+    title: 'آزمون کارگزار گمرکی؛ شرایط و منابع مطالعه',
+    h1: 'آزمون کارگزار گمرکی چیست؟ شرایط شرکت، مواد امتحانی و مسیر دریافت پروانه',
+    shortDesc: 'آشنایی با شرایط قانونی داوطلبان، مواد آزمون، برنامه مطالعه و مراحل پس از قبولی در آزمون کارگزاری گمرک.',
+    datePublished: '2026-12-31', dateDisplay: '۱۰ دی ۱۴۰۵',
+    href: '/blog/customs-broker-exam-guide/',
+    category: 'قوانین و مجوزهای تجارت', readTime: '۱۲ دقیقه', keyword: 'آزمون کارگزار گمرکی',
+  },
+  {
+    slug: 'customs-broker-exam-sample-questions',
+    title: 'نمونه سؤالات آزمون کارگزار گمرکی و برنامه آمادگی',
+    h1: 'نمونه سؤالات آزمون کارگزار گمرکی؛ مباحث پرتکرار و برنامه مطالعه',
+    shortDesc: 'نقشه راه مطالعه قانون امور گمرکی، آیین‌نامه اجرایی، صادرات و واردات، تعرفه و تشریفات گمرکی همراه با نمونه تمرین.',
+    datePublished: '2026-12-31', dateDisplay: '۱۰ دی ۱۴۰۵',
+    href: '/blog/customs-broker-exam-sample-questions/',
+    category: 'قوانین و مجوزهای تجارت', readTime: '۱۰ دقیقه', keyword: 'نمونه سوالات آزمون کارگزار گمرکی',
   },
 ];
 

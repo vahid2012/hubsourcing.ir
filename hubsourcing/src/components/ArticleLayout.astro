@@ -73,7 +73,7 @@ const articleStructuredData =
   <main class="bg-[#f4f7fb] py-8 text-slate-900 lg:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
-        <article class="min-w-0 overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_18px_60px_-42px_rgba(7,27,54,.35)]">
+        <article class="blog-article min-w-0 overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_18px_60px_-42px_rgba(7,27,54,.35)]">
           <header class="bg-[#071b36] px-6 py-8 text-white sm:px-9 sm:py-10">
             <p class="text-[10px] font-black tracking-[.22em] text-cyan-300">HUBSOURCING · TRADE KNOWLEDGE</p>
             <h1 class="mt-4 text-2xl font-black leading-[1.7] tracking-tight text-white sm:text-3xl lg:text-4xl">{h1}</h1>
@@ -145,3 +145,13 @@ const articleStructuredData =
     </div>
   </main>
 </Layout>
+
+<style>
+  .blog-article{animation:article-enter .65s cubic-bezier(.2,.7,.2,1) both}
+  .blog-article>header{background-image:radial-gradient(circle at 90% 10%,rgba(34,211,238,.13),transparent 35%)}
+  .blog-article figure img{transition:transform .7s ease}
+  .blog-article figure:hover img{transform:scale(1.025)}
+  .blog-article .prose-fa h2{scroll-margin-top:6rem}
+  @keyframes article-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){.blog-article{animation:none}.blog-article figure img{transition:none}}
+</style>
