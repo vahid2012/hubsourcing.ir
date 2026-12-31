@@ -384,6 +384,15 @@ export const BLOG_POSTS: BlogPost[] = [
     href: '/blog/customs-broker-exam-sample-questions/',
     category: 'قوانین و مجوزهای تجارت', readTime: '۱۰ دقیقه', keyword: 'نمونه سوالات آزمون کارگزار گمرکی',
   },
+  {
+    slug: 'tobacco-dust-powder-quality-export-guide',
+    title: 'خاک توتون و پودر توتون؛ کیفیت، قیمت و صادرات',
+    h1: 'خاک توتون و پودر توتون چیست؟ راهنمای تشخیص کیفیت، خرید عمده و صادرات',
+    shortDesc: 'تفاوت خاک و پودر توتون، شاخص‌های کنترل کیفیت، نمونه‌برداری، بسته‌بندی، ایمنی، عوامل قیمت و الزامات قانونی صادرات ضایعات توتون.',
+    datePublished: '2026-12-31', dateDisplay: '۱۰ دی ۱۴۰۵',
+    href: '/blog/tobacco-dust-powder-quality-export-guide/',
+    category: 'مواد اولیه و ضایعات صنعتی', readTime: '۱۲ دقیقه', keyword: 'خاک توتون و پودر توتون',
+  },
 ];
 
 // ==========================================
