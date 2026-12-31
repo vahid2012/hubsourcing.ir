@@ -1,0 +1,203 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SITE } from '../../../data/site';
+
+const title = 'خرید و فروش خودروهای منطقه آزاد ماکو در ارومیه | هاب‌سورسینگ';
+const description = 'راهنمای خرید و فروش خودروهای پلاک منطقه آزاد ماکو در ارومیه؛ بررسی آگهی و قیمت، استعلام مشخصات، کارشناسی، مدارک و شرایط تردد. ارتباط خریدار و فروشنده.';
+const canonical = 'https://hubsourcing.ir/iran-market/maku-free-zone-cars-urmia/';
+const wa = (message: string) => `${SITE.whatsappUrl}?text=${encodeURIComponent(message)}`;
+
+const faqs = [
+  { q: 'از کجا خودروی پلاک منطقه آزاد ماکو را در ارومیه پیدا کنیم؟', a: 'برای شروع، مدل، سال ساخت، کارکرد، بودجه و نوع پلاک موردنظر را مشخص کنید و از فروشنده درخواست تصویر مدارک، شماره شاسی قابل تطبیق و گزارش کارشناسی کنید. برای معرفی درخواست خرید یا فروش می‌توانید از راه ارتباطی هاب‌سورسینگ استفاده کنید؛ موجودی هر خودرو باید مستقیماً تأیید شود.' },
+  { q: 'قیمت خودروهای پلاک منطقه آزاد ماکو چگونه تعیین می‌شود؟', a: 'قیمت به برند و مدل، سال ساخت، کارکرد، وضعیت بدنه و فنی، سوابق تصادف، نوع و اعتبار اسناد، وضعیت پلاک و شرایط معامله بستگی دارد. قیمت آگهی به‌تنهایی معیار کافی نیست؛ پیش از پرداخت، کارشناسی مستقل و بررسی مدارک ضروری است.' },
+  { q: 'آیا خودرو با پلاک منطقه آزاد ماکو در ارومیه قابل تردد است؟', a: 'قواعد تردد خودروهای مناطق آزاد ممکن است با مصوبه‌ها و ابلاغیه‌های زمان‌دار تغییر کند. محدوده مجاز، مدت اعتبار مجوز و شرایط مربوط به همان خودرو را پیش از خرید از پلیس راهور و سازمان منطقه آزاد ماکو استعلام کنید؛ به گفته فروشنده یا آگهی اکتفا نکنید.' },
+  { q: 'هنگام خرید ماشین پلاک ماکو چه مدارکی را بررسی کنیم؟', a: 'اصل اسناد مالکیت و شماره‌گذاری، تطبیق شماره شاسی و موتور با مدارک، هویت فروشنده و اختیار قانونی فروش، وضعیت بدهی‌ها و عوارض، بیمه و هرگونه محدودیت نقل‌وانتقال باید بررسی شود. جزئیات دقیق به نوع خودرو و وضعیت ثبتی آن بستگی دارد.' },
+  { q: 'آیا قیمت خودروهای منطقه آزاد ماکو از خودروهای پلاک ملی ارزان‌تر است؟', a: 'مقایسه صرف قیمت آگهی گمراه‌کننده است. نوع پلاک، محدودیت‌ها و هزینه‌های احتمالی، شرایط نقل‌وانتقال، بیمه، خدمات و ارزش فروش مجدد را در محاسبه هزینه نهایی لحاظ کنید.' },
+  { q: 'چطور خودروی منطقه آزاد ماکو را قبل از خرید کارشناسی کنیم؟', a: 'کارشناسی مستقل بدنه، رنگ، شاسی، موتور، گیربکس، دیاگ، کیلومتر و سوابق سرویس را در مرکز مورد اعتماد خریدار انجام دهید. بهتر است پرداخت نهایی به تأیید کارشناسی و استعلام اسناد موکول شود.' },
+  { q: 'چطور خودروی خود را برای فروش در ارومیه معرفی کنیم؟', a: 'برند، مدل، سال ساخت، کارکرد، وضعیت بدنه و فنی، نوع پلاک، شهر محل بازدید، قیمت پیشنهادی و تصاویر واقعی را آماده کنید. اطلاعات هویتی حساس و تصویر کامل اسناد را در آگهی عمومی منتشر نکنید.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': canonical + '#webpage',
+    name: title,
+    description,
+    url: canonical,
+    inLanguage: 'fa-IR',
+    about: [
+      { '@type': 'Thing', name: 'خرید خودرو پلاک منطقه آزاد ماکو' },
+      { '@type': 'Thing', name: 'فروش خودرو منطقه آزاد ماکو در ارومیه' },
+      { '@type': 'Place', name: 'ارومیه، آذربایجان غربی' },
+      { '@type': 'Place', name: 'منطقه آزاد ماکو' },
+    ],
+    mainEntity: { '@id': canonical + '#service' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': canonical + '#service',
+    name: 'معرفی و ارتباط خریداران و فروشندگان خودروهای منطقه آزاد ماکو در ارومیه',
+    serviceType: 'معرفی فرصت‌های خرید و فروش و تسهیل ارتباط اولیه خریدار و فروشنده خودرو',
+    areaServed: [
+      { '@type': 'City', name: 'ارومیه' },
+      { '@type': 'AdministrativeArea', name: 'آذربایجان غربی' },
+      { '@type': 'Place', name: 'منطقه آزاد ماکو' },
+    ],
+    provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    url: canonical,
+    description: 'اطلاع‌رسانی و ایجاد مسیر ارتباط اولیه؛ موجودی، قیمت، اصالت مدارک و نتیجه معامله باید مستقلاً توسط طرفین بررسی و تأیید شود.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': canonical + '#faq',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} jsonld={jsonLd}>
+  <main class="maku-cars-page overflow-hidden bg-[#f5f7fb] text-slate-800">
+    <Breadcrumbs crumbs={[
+      { label: 'خانه', href: '/' },
+      { label: 'بازار ایران', href: '/iran-market/' },
+      { label: 'خرید و فروش خودرو منطقه آزاد ماکو در ارومیه' },
+    ]} />
+
+    <section class="hero relative isolate overflow-hidden bg-[#071b36] text-white">
+      <div class="hero-orb orb-one" aria-hidden="true"></div>
+      <div class="hero-orb orb-two" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
+        <div class="hero-copy">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-4 py-2 text-xs font-extrabold text-amber-200">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-amber-300"></span>
+            راهنمای بازار خودرو · ارومیه و منطقه آزاد ماکو
+          </span>
+          <h1 class="mt-6 text-3xl font-black leading-[1.65] sm:text-4xl lg:text-[2.7rem]">
+            خرید و فروش خودروهای <span class="text-amber-300">منطقه آزاد ماکو</span> در ارومیه
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-9 text-slate-200 sm:text-lg">
+            برای خرید ماشین پلاک ماکو یا معرفی خودروی خود در ارومیه، اطلاعات را شفاف مقایسه کنید؛
+            از قیمت و کارکرد تا کارشناسی فنی، مدارک مالکیت و شرایط روز تردد. این صفحه راه ارتباط
+            اولیه خریدار و فروشنده و یک چک‌لیست کاربردی برای معامله آگاهانه است.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={wa('سلام، برای خرید خودروی پلاک منطقه آزاد ماکو در ارومیه راهنمایی و معرفی گزینه‌های موجود را می‌خواهم. لطفاً شرایط را اعلام کنید.')} target="_blank" rel="noopener noreferrer" class="cta-primary rounded-xl px-6 py-4 text-sm font-black text-[#071b36] shadow-lg transition">درخواست خرید خودرو <span aria-hidden="true">←</span></a>
+            <a href={wa('سلام، قصد معرفی و فروش خودروی پلاک منطقه آزاد ماکو در ارومیه را دارم. لطفاً بفرمایید چه اطلاعاتی ارسال کنم.')} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/25 bg-white/5 px-6 py-4 text-sm font-extrabold text-white transition hover:bg-white/10">معرفی خودرو برای فروش</a>
+          </div>
+          <p class="mt-4 text-xs leading-6 text-slate-400">آگهی، قیمت و موجودی قطعی فقط پس از تأیید مستقیم فروشنده معتبر است.</p>
+        </div>
+        <div class="hero-panel relative rounded-[2rem] border border-white/15 bg-white/[.07] p-5 shadow-2xl backdrop-blur-sm sm:p-7">
+          <div class="absolute -right-3 -top-3 rounded-xl bg-amber-300 px-4 py-2 text-xs font-black text-[#071b36] shadow-lg">راهنمای معامله هوشمند</div>
+          <div class="car-art relative flex min-h-48 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#193e65] to-[#0b2545]">
+            <div class="road-line"></div>
+            <svg viewBox="0 0 560 240" role="img" aria-label="تصویر گرافیکی خودروی مدرن" class="relative z-10 w-full max-w-[520px] drop-shadow-2xl">
+              <defs><linearGradient id="carPaint" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".55" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient></defs>
+              <path d="M92 151 L119 107 Q130 89 159 84 L345 72 Q370 72 389 94 L431 137 L470 147 Q484 151 486 169 L480 189 L72 189 L70 166 Q72 155 92 151Z" fill="url(#carPaint)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+              <path d="M145 105 Q153 94 172 92 L251 86 L248 139 L118 139Z" fill="#173b60"/><path d="M266 85 L342 81 Q359 81 373 98 L409 139 L266 139Z" fill="#173b60"/>
+              <path d="M87 151 L472 151" stroke="#64748b" stroke-width="4"/><path d="M82 163 L111 163" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/><path d="M449 161 L474 161" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="157" cy="185" r="31" fill="#0b1220"/><circle cx="157" cy="185" r="16" fill="#94a3b8"/><circle cx="157" cy="185" r="6" fill="#e2e8f0"/>
+              <circle cx="397" cy="185" r="31" fill="#0b1220"/><circle cx="397" cy="185" r="16" fill="#94a3b8"/><circle cx="397" cy="185" r="6" fill="#e2e8f0"/>
+              <path d="M108 148 Q278 143 459 148" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>
+            </svg>
+            <span class="absolute bottom-3 left-4 rounded-full border border-white/15 bg-[#071b36]/70 px-3 py-1 text-[10px] font-bold text-slate-200">نمای گرافیکی · نه تصویر خودروی آگهی‌شده</span>
+          </div>
+          <div class="mt-5 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-white/5 p-3"><span class="block text-lg font-black text-amber-300">01</span><span class="mt-1 block text-[11px] text-slate-300">استعلام مدارک</span></div>
+            <div class="rounded-xl bg-white/5 p-3"><span class="block text-lg font-black text-amber-300">02</span><span class="mt-1 block text-[11px] text-slate-300">کارشناسی خودرو</span></div>
+            <div class="rounded-xl bg-white/5 p-3"><span class="block text-lg font-black text-amber-300">03</span><span class="mt-1 block text-[11px] text-slate-300">توافق امن</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+      <div class="grid gap-4 md:grid-cols-3">
+        <article class="info-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><span class="text-2xl">⌕</span><h2 class="mt-3 text-lg font-black text-[#0b2345]">جستجوی خودروی مناسب</h2><p class="mt-2 text-sm leading-8 text-slate-600">مدل، سال ساخت، کارکرد، بودجه و محل بازدید را پیش از تماس مشخص کنید.</p></article>
+        <article class="info-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><span class="text-2xl">✓</span><h2 class="mt-3 text-lg font-black text-[#0b2345]">بررسی پیش از معامله</h2><p class="mt-2 text-sm leading-8 text-slate-600">کارشناسی مستقل و تطبیق اسناد با مشخصات خودرو را در اولویت قرار دهید.</p></article>
+        <article class="info-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><span class="text-2xl">↗</span><h2 class="mt-3 text-lg font-black text-[#0b2345]">ارتباط مستقیم</h2><p class="mt-2 text-sm leading-8 text-slate-600">درخواست خرید یا فروش را ارسال کنید تا مسیر ارتباط اولیه بررسی شود.</p></article>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-7xl gap-8 px-5 pb-12 sm:px-8 lg:grid-cols-[1fr_320px]">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
+        <p class="text-xs font-black tracking-wider text-amber-700">راهنمای انتخاب و مقایسه</p>
+        <h2 class="mt-2 text-2xl font-black text-[#0b2345]">قبل از خرید خودرو پلاک ماکو در ارومیه چه چیزهایی را بررسی کنیم؟</h2>
+        <div class="mt-5 space-y-4 text-sm leading-9 text-slate-700">
+          <p>بازار خودروهای منطقه آزاد ماکو برای خریداران ارومیه‌ای نیازمند بررسی دقیق‌تری از یک خرید معمولی خودرو است. علاوه بر برند، مدل و وضعیت فنی، باید نوع پلاک، وضعیت حقوقی خودرو، شرایط نقل‌وانتقال و محدوده مجاز تردد در زمان معامله روشن باشد.</p>
+          <p>برای مقایسه قیمت خودرو منطقه آزاد ماکو، فقط قیمت اعلام‌شده را در نظر نگیرید. هزینه‌های احتمالی، وضعیت بیمه، شرایط خدمات و قطعات، محدودیت‌های قانونی و امکان فروش مجدد می‌توانند بر هزینه واقعی مالکیت اثر بگذارند.</p>
+          <p>در جستجوی عباراتی مانند «خرید ماشین پلاک ماکو در ارومیه»، «فروش خودرو پلاک منطقه آزاد ماکو» یا «قیمت خودروهای منطقه آزاد ماکو» به تاریخ انتشار آگهی و زمان به‌روزرسانی قیمت توجه کنید. قیمت قدیمی یا آگهی بدون مشخصات کامل، مبنای قابل اتکایی برای تصمیم نیست.</p>
+        </div>
+        <h3 class="mt-8 text-lg font-black text-[#0b2345]">چک‌لیست کارشناسی و مدارک</h3>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {['تطبیق شماره شاسی و موتور با اسناد','بررسی اصالت و اختیار قانونی فروشنده','کارشناسی رنگ، بدنه و شاسی','بررسی موتور، گیربکس و دیاگ','استعلام بیمه، عوارض و بدهی‌های مرتبط','بررسی اعتبار پلاک و شرایط تردد روز','ثبت قرارداد و شرایط پرداخت شفاف','دریافت رسید و مدارک معامله'].map((item) => <li class="check-item rounded-xl bg-slate-50 px-4 py-3 text-sm font-semibold leading-7 text-slate-700">{item}</li>)}
+        </ul>
+      </div>
+      <aside class="h-fit rounded-3xl bg-[#0b2345] p-6 text-white shadow-xl lg:sticky lg:top-28">
+        <span class="text-xs font-black tracking-widest text-amber-300">برای خریداران و فروشندگان</span>
+        <h2 class="mt-3 text-xl font-black leading-9">درخواست خود را ثبت کنید</h2>
+        <p class="mt-3 text-sm leading-8 text-slate-300">برای خرید، بودجه و مشخصات مدنظر را بفرستید. برای فروش، مشخصات خودرو و شهر محل بازدید را اعلام کنید.</p>
+        <a href={wa('سلام، درخواست ارتباط درباره خرید و فروش خودروهای منطقه آزاد ماکو در ارومیه دارم.')} target="_blank" rel="noopener noreferrer" class="mt-5 block rounded-xl bg-amber-300 px-4 py-4 text-center text-sm font-black text-[#071b36] transition hover:bg-amber-200">شروع گفتگو در واتساپ</a>
+        <p class="mt-4 text-[11px] leading-6 text-slate-400">هاب‌سورسینگ موجودی، قیمت، اصالت خودرو یا نتیجه معامله را تضمین نمی‌کند.</p>
+      </aside>
+    </section>
+
+    <section class="bg-white py-12">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <h2 class="text-2xl font-black text-[#0b2345]">چه اطلاعاتی در آگهی فروش خودرو درج شود؟</h2>
+        <p class="mt-3 max-w-3xl text-sm leading-8 text-slate-600">آگهی کامل‌تر، تماس‌های غیرمرتبط را کمتر می‌کند و مقایسه خودروها را آسان‌تر می‌سازد.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {['برند، مدل و تیپ دقیق','سال ساخت و کارکرد','نوع پلاک و وضعیت اسناد','وضعیت بدنه و رنگ','گزارش کارشناسی فنی','قیمت پیشنهادی و امکان مذاکره','شهر و زمان بازدید','تصاویر واقعی از زوایای خودرو'].map((item, i) => <div class="detail-tile rounded-xl border border-slate-200 p-4"><span class="text-xs font-black text-amber-700">۰{i+1}</span><p class="mt-2 text-sm font-bold leading-7 text-slate-700">{item}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-5 py-14 sm:px-8">
+      <h2 class="text-2xl font-black text-[#0b2345]">سؤالات پرتکرار خرید و فروش خودرو منطقه آزاد ماکو</h2>
+      <div class="mt-6 space-y-3">
+        {faqs.map((faq) => <details class="faq-row group rounded-2xl border border-slate-200 bg-white p-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-extrabold leading-8 text-slate-800">{faq.q}<span class="faq-plus text-xl text-amber-600">＋</span></summary><p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">{faq.a}</p></details>)}
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+      <div class="rounded-3xl border border-amber-200 bg-gradient-to-l from-[#fff8e8] to-white p-7 sm:p-10">
+        <h2 class="text-xl font-black text-[#0b2345]">نکته مهم درباره قوانین تردد خودروهای منطقه آزاد</h2>
+        <p class="mt-3 text-sm leading-8 text-slate-700">مقررات تردد خودروهای دارای پلاک مناطق آزاد ممکن است موقت، محدود به بازه زمانی یا وابسته به ابلاغیه‌های جدید باشد. پیش از پرداخت وجه یا تحویل خودرو، آخرین وضعیت را از پلیس راهور و سازمان منطقه آزاد ماکو به‌صورت رسمی استعلام کنید. این صفحه جایگزین استعلام حقوقی یا انتظامی نیست.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://www.freezones.ir/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50">سازمان مناطق آزاد</a>
+          <a href="https://rahvar120.ir/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50">پلیس راهور</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .hero{background-image:radial-gradient(circle at 82% 20%,rgba(245,185,66,.13),transparent 30%),linear-gradient(125deg,#071b36 0%,#102f52 58%,#071b36 100%)}
+  .hero-orb{position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:999px;pointer-events:none}
+  .orb-one{width:420px;height:420px;right:-120px;top:-210px;animation:orbit 18s linear infinite}
+  .orb-two{width:300px;height:300px;left:-120px;bottom:-190px;animation:orbit 24s linear infinite reverse}
+  .hero-copy{animation:rise-in .75s cubic-bezier(.2,.7,.2,1) both}
+  .hero-panel{animation:rise-in .9s .12s cubic-bezier(.2,.7,.2,1) both}
+  .cta-primary{background:linear-gradient(110deg,#f6d58a,#f4bd50)}
+  .car-art:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.08) 48%,transparent 68%);transform:translateX(-110%);animation:shine 5s ease-in-out infinite}
+  .road-line{position:absolute;bottom:23px;left:-10%;width:120%;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 34px,transparent 34px 64px);animation:road 3s linear infinite}
+  .info-card,.detail-tile,.faq-row{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .info-card:hover,.detail-tile:hover{transform:translateY(-4px);border-color:#e8c77e;box-shadow:0 18px 38px -28px rgba(7,27,54,.35)}
+  .check-item:before{content:"✓";display:inline-flex;margin-left:9px;color:#b7791f;font-weight:900}
+  .faq-row[open]{border-color:#e6c77f;box-shadow:0 12px 30px -25px rgba(7,27,54,.4)}
+  .faq-plus{transition:transform .25s ease}
+  .faq-row[open] .faq-plus{transform:rotate(45deg)}
+  @keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes shine{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+  @keyframes road{to{background-position:64px 0}}
+  @media(prefers-reduced-motion:reduce){.hero-copy,.hero-panel,.orb-one,.orb-two,.car-art:after,.road-line{animation:none}.info-card,.detail-tile,.faq-row,.faq-plus{transition:none}}
+</style>
