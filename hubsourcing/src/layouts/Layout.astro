@@ -51,6 +51,8 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
     {noIndex && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <link rel="canonical" href={canonicalUrl} />
     {alternates.map((item) => <link rel="alternate" hreflang={item.lang} href={item.url} />)}
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={ogLocale} />
