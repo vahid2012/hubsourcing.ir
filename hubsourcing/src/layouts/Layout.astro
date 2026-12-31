@@ -42,7 +42,6 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#071b36" />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
     <!-- Google Site Verification -->
     <meta name="google-site-verification" content="iBPAnxVt1p_gQIrczGwSeJS-nplMJrcDyocLq07GX8Y" />
@@ -69,11 +68,6 @@ const allJsonld = [ORG_JSONLD, { ...WEBSITE_JSONLD, inLanguage: languageTag }, .
     {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
     {socialImageUrl && <meta name="twitter:image:alt" content={socialImageAlt} />}
     <meta name="generator" content={Astro.generator} />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
-    />
     {allJsonld.map((obj) => (
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
     ))}
