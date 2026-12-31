@@ -47,6 +47,7 @@ export const NAV_LINKS: NavItem[] = [
 // منوهای کشویی
 export const IRAN_MARKET_LINKS: NavItem[] = [
   { label: 'همه محصولات بازار ایران', href: '/iran-market/' },
+  { label: 'خرید و فروش خودرو منطقه آزاد ماکو در ارومیه', href: '/iran-market/maku-free-zone-cars-urmia/' },
   { label: 'قرص فیتو اصل', href: '/iran-market/products/phyto-original/' },
   { label: 'محصولات بایوکسین ترکیه', href: '/iran-market/products/bioxin-products/' },
   { label: 'پشم گوسفندی', href: '/iran-market/products/sheep-wool/' },
