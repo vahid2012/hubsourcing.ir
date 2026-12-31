@@ -1,0 +1,121 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+const title = 'خرید عمده و صادرات میوه خشک ایران | جدول HS Code و راهنمای گمرکی | هاب‌سورسینگ';
+const description = 'راهنمای تخصصی بازار داخلی و صادرات میوه خشک ایران؛ جدول HS Code خرما، انجیر، کشمش، قیسی، سیب، موز، انبه و سایر میوه‌ها، مشخصات فنی، کنترل کیفیت و الزامات بسته‌بندی.';
+const canonical = 'https://hubsourcing.ir/marketplace/categories/dried-fruit/';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: 'fa-IR',
+  about: { '@type': 'Thing', name: 'میوه خشک و صادرات میوه خشک ایران', alternateName: 'Iran Dried Fruit' },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://hubsourcing.ir/' },
+    { '@type': 'ListItem', position: 2, name: 'بازار عمده', item: 'https://hubsourcing.ir/marketplace/' },
+    { '@type': 'ListItem', position: 3, name: 'میوه خشک', item: canonical }
+  ]}
+};
+const hsRows = [
+  ['خرما خشک','Dates','0804.10','ردیف اختصاصی خرما؛ تازه یا خشک'],
+  ['انجیر خشک','Figs','0804.20','ردیف اختصاصی انجیر؛ تازه یا خشک'],
+  ['آناناس خشک','Pineapples','0804.30','ردیف اختصاصی آناناس'],
+  ['انبه، گواوا و منگوستین','Guavas, mangoes, mangosteens','0804.50','انبه در این ردیف قرار می‌گیرد'],
+  ['موز خشک','Bananas','0803.90','موز؛ زیرردیف دقیق را با شرح کالا تطبیق دهید'],
+  ['کشمش و انگور خشک','Dried grapes / Raisins','0806.20','ردیف اختصاصی انگور خشک'],
+  ['مرکبات خشک','Dried citrus fruit','0805','خانواده تعرفه؛ زیرردیف به نوع مرکبات بستگی دارد'],
+  ['قیسی و زردآلو خشک','Dried apricots','0813.10','زردآلو خشک'],
+  ['آلو خشک و پرون','Dried prunes','0813.20','آلو خشک'],
+  ['سیب خشک','Dried apples','0813.30','سیب خشک در اشکال مختلف'],
+  ['کیوی و سایر میوه‌های خشک','Dried kiwi and other fruit','0813.40','سایر میوه‌های خشک خارج از ردیف‌های اختصاصی'],
+  ['مخلوط میوه خشک','Mixtures of dried fruits','0813.50','مخلوط میوه‌های خشک فصل 08']
+];
+const exportChecks = [
+  'فاکتور تجاری، پکینگ‌لیست و گواهی مبدأ در صورت نیاز معامله',
+  'گواهی بهداشت یا قرنطینه نباتی مطابق الزام کشور مقصد',
+  'گواهی آنالیز (COA) شامل رطوبت و شاخص‌های توافق‌شده',
+  'آزمون باقیمانده سموم، فلزات سنگین و آلودگی میکروبی متناسب با ریسک',
+  'کنترل آفلاتوکسین به‌ویژه برای انجیر خشک، طبق الزام مقصد',
+  'اعلام شکر افزوده، سولفیت، دی‌اکسید گوگرد و سایر افزودنی‌ها',
+  'برچسب مقصد، زبان، وزن خالص، مبدأ، شماره بچ و تاریخ‌ها',
+  'بسته‌بندی مقاوم به رطوبت و مناسب حمل، انبارش و پالت‌بندی'
+];
+---
+<Layout title={title} description={description} canonical={canonical} jsonld={jsonld}>
+<main dir="rtl" class="min-h-screen bg-slate-50 text-slate-900">
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#071b36] via-[#10345c] to-[#174b70] text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <nav aria-label="مسیر صفحه" class="text-xs text-blue-100"><a href="/">خانه</a><span class="mx-2">/</span><a href="/marketplace/">بازار عمده</a><span class="mx-2">/</span><a href="/marketplace/categories/">دسته‌بندی کالاها</a><span class="mx-2">/</span><span class="text-orange-200">میوه خشک</span></nav>
+      <span class="mt-7 inline-flex rounded-full border border-orange-200/30 bg-orange-300/10 px-4 py-2 text-xs font-bold text-orange-200">کشاورزی و صنایع غذایی • راهنمای خرید و صادرات</span>
+      <h1 class="mt-5 max-w-4xl text-3xl font-black leading-[1.6] sm:text-5xl">خرید عمده میوه خشک و راهنمای تخصصی صادرات از ایران</h1>
+      <p class="mt-4 max-w-3xl text-base leading-8 text-blue-100 sm:text-lg">مرجع تجاری تولیدکنندگان، باغداران، خشک‌کن‌ها، بسته‌بندی‌کنندگان، عمده‌فروشان و خریداران بین‌المللی؛ شامل جدول HS Code، مشخصات فنی، کنترل کیفیت، بسته‌بندی و آماده‌سازی اسناد صادراتی.</p>
+      <div class="mt-8 flex flex-wrap gap-3"><a href="/marketplace/submit/?type=buy&product=dried-fruit" class="rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-black text-white shadow-lg transition hover:bg-orange-400">درخواست خرید و استعلام میوه خشک</a><a href="/marketplace/submit/?type=sell&product=dried-fruit" class="rounded-xl border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">معرفی تأمین و تولید</a></div>
+    </div>
+  </section>
+  <section class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
+    <article class="min-w-0 space-y-7">
+      <section class="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-amber-50 p-6 shadow-sm sm:p-8">
+        <p class="text-xs font-black tracking-widest text-emerald-800">IRAN DRIED FRUIT • TRADE & EXPORT HANDBOOK</p>
+        <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">راهنمای خرید، فروش داخلی و صادرات میوه خشک ایران</h2>
+        <p class="mt-4 text-sm leading-8 text-slate-700">میوه خشک به‌صورت تک‌محصولی یا مخلوط برای خرده‌فروشی، صنایع غذایی، قنادی، هتل و رستوران و صادرات عرضه می‌شود. در بازار داخلی، یکنواختی کیفیت، قیمت‌گذاری بر مبنای گرید، حجم قابل تحویل و بسته‌بندی اهمیت دارد؛ در تجارت خارجی، طبقه‌بندی گمرکی، الزامات بهداشتی کشور مقصد، قابلیت ردیابی و اسناد هر محموله نیز باید بررسی شود.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-2xl border border-emerald-100 bg-white/90 p-4"><span class="text-2xl">🌿</span><h3 class="mt-2 text-sm font-black text-[#102b4d]">بازار داخلی</h3><p class="mt-1 text-xs leading-6 text-slate-600">تأمین از باغدار، واحد خشک‌کنی و کارخانه بسته‌بندی</p></div>
+          <div class="rounded-2xl border border-emerald-100 bg-white/90 p-4"><span class="text-2xl">📦</span><h3 class="mt-2 text-sm font-black text-[#102b4d]">خرید عمده و صنعتی</h3><p class="mt-1 text-xs leading-6 text-slate-600">فله، کارتن مادر، بسته‌بندی فروشگاهی و مواد اولیه</p></div>
+          <div class="rounded-2xl border border-emerald-100 bg-white/90 p-4"><span class="text-2xl">🌍</span><h3 class="mt-2 text-sm font-black text-[#102b4d]">صادرات و واردات</h3><p class="mt-1 text-xs leading-6 text-slate-600">HS Code، گواهی‌ها، برچسب مقصد و اسناد تجاری</p></div>
+        </div>
+        <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4"><h3 class="text-sm font-extrabold text-amber-950">نکته مهم درباره کد تعرفه</h3><p class="mt-2 text-sm leading-7 text-amber-950">کدهای این جدول در سطح بین‌المللی HS شش‌رقمی هستند. ردیف ملی ایران ممکن است در سطح هشت یا ده رقم جزئیات بیشتری داشته باشد. طبقه‌بندی نهایی را با شرح دقیق کالا، ترکیبات، روش فرآوری، آخرین کتاب مقررات صادرات و واردات و نظر گمرک تطبیق دهید؛ این جدول جایگزین نظر رسمی گمرک یا کارگزار ترخیص نیست.</p></div>
+      </section>
+      <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <p class="text-xs font-black tracking-widest text-orange-700">HS CODE QUICK REFERENCE</p><h2 class="mt-2 text-2xl font-black text-[#102b4d]">جدول کد تعرفه گمرکی HS انواع میوه خشک</h2>
+        <p class="mt-3 text-sm leading-8 text-slate-600">همه میوه‌های خشک ذیل 0813 قرار نمی‌گیرند. برخی محصولات حتی در حالت خشک‌شده ردیف اختصاصی خود را دارند؛ 0813 عمدتاً برای سایر میوه‌های خشک خارج از ردیف‌های اختصاصی فصل 08 است.</p>
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-200"><table class="w-full min-w-[680px] border-collapse text-right text-sm"><thead class="bg-[#102b4d] text-white"><tr><th class="p-3">نام محصول</th><th class="p-3">نام انگلیسی</th><th class="p-3">HS Code</th><th class="p-3">نکته طبقه‌بندی</th></tr></thead><tbody class="divide-y divide-slate-100 text-slate-700">{hsRows.map((row, i) => <tr class={i % 2 ? 'bg-slate-50/70' : ''}><td class="p-3 font-bold">{row[0]}</td><td class="p-3" dir="ltr">{row[1]}</td><td class="p-3 font-black text-emerald-800" dir="ltr">{row[2]}</td><td class="p-3">{row[3]}</td></tr>)}</tbody></table></div>
+        <p class="mt-4 text-xs leading-7 text-slate-500">افزودن شکر یا شربت، روکش شکلات، پخت یا فرآوری بیشتر، مخلوط با مغزها و ترکیبات چندجزئی ممکن است طبقه‌بندی را تغییر دهد. برای اظهارنامه صادراتی، کد ملی و شرح تعرفه سال جاری را استعلام کنید.</p>
+      </section>
+      <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <p class="text-xs font-black tracking-widest text-orange-700">IRAN DOMESTIC MARKET</p><h2 class="mt-2 text-2xl font-black">راهنمای خرید و فروش عمده میوه خشک در بازار داخلی</h2>
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 class="font-black text-[#102b4d]">برای خریدار عمده و بنکدار</h3><ul class="mt-3 list-disc space-y-2 pe-5 text-sm leading-7 text-slate-700"><li>قیمت را بر اساس نوع میوه، گرید، شکستگی، رنگ و رطوبت مقایسه کنید.</li><li>پیش از سفارش تناژی نمونه بگیرید و نمونه مرجع را نگهداری کنید.</li><li>وزن خالص، افت احتمالی، بسته‌بندی و شرایط مرجوعی را مکتوب کنید.</li><li>برای بسته‌بندی با برند خود، اندازه برش، ترکیب و طرح لیبل را مشخص کنید.</li></ul></div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5"><h3 class="font-black text-[#102b4d]">برای باغدار و تولیدکننده</h3><ul class="mt-3 list-disc space-y-2 pe-5 text-sm leading-7 text-slate-700"><li>ظرفیت واقعی ماهانه، فصل برداشت و استمرار تأمین را اعلام کنید.</li><li>گرید ممتاز، درجه یک، صنعتی و محصول مناسب آسیاب را تفکیک کنید.</li><li>روش خشک‌کردن، افزودنی‌ها، سولفیت و شکر افزوده را شفاف بنویسید.</li><li>عکس واقعی بچ، آنالیز و امکان ارائه نمونه را آماده داشته باشید.</li></ul></div>
+        </div>
+        <div class="mt-5 rounded-2xl border border-emerald-100 bg-emerald-50 p-5"><h3 class="font-black text-emerald-950">چه عواملی قیمت هر کیلو میوه خشک عمده را تعیین می‌کند؟</h3><p class="mt-2 text-sm leading-8 text-emerald-950">نوع و فصل میوه تازه، راندمان خشک‌کردن، روش فرآوری، کیفیت ظاهری، رطوبت و فعالیت آبی، درصد ضایعات، افزودنی‌ها، هزینه بسته‌بندی، حجم سفارش، محل تحویل و شرایط بازار بر قیمت اثر می‌گذارند. قیمت‌ها را با مشخصات فنی و شرایط تحویل یکسان مقایسه کنید.</p></div>
+      </section>
+      <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <p class="text-xs font-black tracking-widest text-orange-700">EXPORT READINESS</p><h2 class="mt-2 text-2xl font-black">صادرات میوه خشک از ایران؛ کنترل کیفیت، اسناد و بسته‌بندی</h2>
+        <p class="mt-3 text-sm leading-8 text-slate-600">پیش از اعلام قیمت FOB یا تحویل در مقصد، مشخصات کالا و الزامات واردات کشور هدف را با خریدار و کارگزار گمرکی تطبیق دهید. مدارک موردنیاز با توجه به مقصد، نوع محصول و مقررات روز متفاوت است.</p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">{exportChecks.map((item, i) => <div class="flex gap-3 rounded-xl border border-slate-200 p-4"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-emerald-900">{i + 1}</span><p class="text-sm leading-7 text-slate-700">{item}</p></div>)}</div>
+        <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4"><h3 class="text-sm font-extrabold text-amber-950">بازارهای هدف را کشوربه‌کشور بررسی کنید</h3><p class="mt-2 text-sm leading-7 text-amber-950">ترکیه، کشورهای حوزه خلیج فارس، اوراسیا و اتحادیه اروپا از نظر تعرفه، استاندارد، باقیمانده سموم، افزودنی مجاز، زبان لیبل و گواهی‌های لازم شرایط متفاوتی دارند. این راهنما به‌معنای مجازبودن خودکار صادرات به هیچ مقصدی نیست؛ مقررات جاری هر کشور باید پیش از قرارداد کنترل شود.</p></div>
+      </section>
+      <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <p class="text-xs font-black tracking-widest text-orange-700">QUALITY & PROCUREMENT SPECIFICATION</p><h2 class="mt-2 text-2xl font-black">چک‌لیست فنی خرید میوه خشک صادراتی و صنعتی</h2>
+        <div class="mt-5 overflow-x-auto"><table class="w-full min-w-[600px] text-right text-sm"><tbody class="divide-y divide-slate-100">
+          <tr><th class="w-1/4 py-3 pe-3 font-black text-[#102b4d]">هویت محصول</th><td class="py-3 text-slate-700">نام میوه، رقم، مبدأ، شکل برش و روش خشک‌کردن</td></tr>
+          <tr><th class="py-3 pe-3 font-black text-[#102b4d]">ویژگی فیزیکی</th><td class="py-3 text-slate-700">رنگ، اندازه، ضخامت، بافت، یکنواختی، شکستگی و مواد خارجی</td></tr>
+          <tr><th class="py-3 pe-3 font-black text-[#102b4d]">رطوبت و پایداری</th><td class="py-3 text-slate-700">درصد رطوبت و در صورت نیاز فعالیت آبی (aw)، با حدود توافق‌شده</td></tr>
+          <tr><th class="py-3 pe-3 font-black text-[#102b4d]">ترکیبات</th><td class="py-3 text-slate-700">بدون شکر افزوده یا شیرین‌شده، سولفیت، نگهدارنده، روغن یا پوشش سطحی</td></tr>
+          <tr><th class="py-3 pe-3 font-black text-[#102b4d]">ایمنی غذایی</th><td class="py-3 text-slate-700">آزمون‌های میکروبی، سموم کشاورزی، فلزات سنگین و مایکوتوکسین متناسب با محصول و مقصد</td></tr>
+          <tr><th class="py-3 pe-3 font-black text-[#102b4d]">بسته‌بندی</th><td class="py-3 text-slate-700">وزن خالص، لفاف، مانع رطوبت و اکسیژن، کارتن مادر، پالت و شرایط انبارش</td></tr>
+          <tr><th class="py-3 pe-3 font-black text-[#102b4d]">ردیابی</th><td class="py-3 text-slate-700">شماره بچ، تاریخ تولید، مبدأ مواد اولیه و سوابق کنترل کیفیت</td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="text-xl font-black">عبارت‌های جست‌وجوی تخصصی خرید و صادرات میوه خشک</h2><div class="mt-4 flex flex-wrap gap-2">{['کد تعرفه گمرکی میوه خشک','HS Code میوه خشک','صادرات میوه خشک از ایران','تولیدکننده میوه خشک در ایران','قیمت هر کیلو میوه خشک عمده','میوه خشک بدون شکر افزوده','میوه خشک فله برای بسته‌بندی','خرید عمده قیسی و زردآلو خشک','خرید عمده سیب خشک و کیوی خشک','تأمین کشمش و انجیر خشک صادراتی','Iran dried fruit supplier','bulk dried fruit exporter from Iran','Iran raisins and dried figs wholesale'].map((item)=><span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">{item}</span>)}</div></section>
+      <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="text-xl font-black">پرسش‌های متداول درباره خرید و صادرات میوه خشک</h2><div class="mt-4 space-y-3">
+        <details class="rounded-xl border border-slate-200 p-4"><summary class="cursor-pointer font-bold">کد HS میوه خشک چند است؟</summary><p class="mt-3 text-sm leading-8 text-slate-600">یک کد واحد برای همه میوه‌های خشک وجود ندارد. خرما، انجیر، کشمش، زردآلو، سیب و مخلوط میوه‌ها ردیف‌های متفاوتی دارند؛ جدول همین صفحه را به‌عنوان مرجع اولیه شش‌رقمی ببینید و کد ملی را استعلام کنید.</p></details>
+        <details class="rounded-xl border border-slate-200 p-4"><summary class="cursor-pointer font-bold">برای خرید عمده میوه خشک چه مشخصاتی لازم است؟</summary><p class="mt-3 text-sm leading-8 text-slate-600">نوع میوه، گرید، رطوبت، اندازه برش، رنگ، افزودنی‌ها، بسته‌بندی، مقدار سفارش، محل تحویل و نمونه مرجع را مشخص کنید.</p></details>
+        <details class="rounded-xl border border-slate-200 p-4"><summary class="cursor-pointer font-bold">آیا میوه خشک بدون شکر افزوده برای صادرات عرضه می‌شود؟</summary><p class="mt-3 text-sm leading-8 text-slate-600">این ویژگی باید در مشخصات فنی و برچسب محصول صریحاً قید و با نمونه و آنالیز بچ تأیید شود.</p></details>
+        <details class="rounded-xl border border-slate-200 p-4"><summary class="cursor-pointer font-bold">برای صادرات میوه خشک چه مدارکی لازم است؟</summary><p class="mt-3 text-sm leading-8 text-slate-600">بسته به مقصد و محصول، اسناد تجاری، گواهی مبدأ، مدارک بهداشتی یا قرنطینه، COA، نتایج آزمون و برچسب منطبق با مقررات مقصد ممکن است لازم باشد.</p></details>
+      </div></section>
+      <div class="flex flex-wrap gap-3"><a href="/marketplace/categories/" class="rounded-xl border border-slate-300 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-white">بازگشت به همه کالاها</a><a href="/marketplace/submit/?type=buy&product=dried-fruit" class="rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-white hover:bg-orange-400">ثبت درخواست تأمین میوه خشک</a></div>
+    </article>
+    <aside class="space-y-5">
+      <div class="rounded-3xl bg-[#102b4d] p-6 text-white shadow-lg"><span class="text-xs font-bold text-orange-200">HUBSOURCING B2B DESK</span><h2 class="mt-3 text-xl font-black">درخواست تأمین میوه خشک</h2><p class="mt-3 text-sm leading-7 text-blue-100">مقدار، نوع محصول، مشخصات فنی و محل تحویل را اعلام کنید تا درخواست برای بررسی و هماهنگی تجاری ثبت شود.</p><a href="/marketplace/submit/?type=buy&product=dried-fruit" class="mt-5 block rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-black text-white hover:bg-orange-400">ثبت درخواست خرید</a><a href="/marketplace/submit/?type=sell&product=dried-fruit" class="mt-3 block rounded-xl border border-white/25 px-4 py-3 text-center text-sm font-bold text-white hover:bg-white/10">ثبت پیشنهاد فروش</a></div>
+      <div class="rounded-3xl border border-slate-200 bg-white p-6"><h2 class="font-black">گروه کالایی</h2><a href="/marketplace/categories/" class="mt-3 block text-sm font-bold text-blue-800">کشاورزی و صنایع غذایی ←</a><p class="mt-4 text-xs leading-6 text-slate-500">راهنمای خرید و فروش عمده محصولات کشاورزی و غذایی.</p></div>
+    </aside>
+  </section>
+</main>
+<style>
+@media(prefers-reduced-motion:no-preference){main article>section{animation:df-enter .55s ease-out both}main article>section:nth-child(2){animation-delay:.06s}main article>section:nth-child(3){animation-delay:.12s}.df-stat{transition:transform .25s ease,box-shadow .25s ease}.df-stat:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(16,43,77,.10)}}
+@keyframes df-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){main article>section,.df-stat{animation:none!important;transition:none!important}}
+</style>
+</Layout>
