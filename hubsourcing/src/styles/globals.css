@@ -292,3 +292,35 @@
   h1 { hyphens: none; }
   table { max-width: 100%; }
 }
+
+
+/* Site-wide readability pass: consistent Persian typography and accessible small text. */
+@layer base {
+  html { font-size: 16px; }
+  body {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+    font-kerning: normal;
+    font-optical-sizing: auto;
+  }
+  p, li, dd, dt { line-height: 1.95; }
+  h1 { line-height: 1.55; }
+  h2 { line-height: 1.6; }
+  h3, h4, h5, h6 { line-height: 1.65; }
+  button, input, select, textarea { font-size: inherit; }
+  :where(th, td) { line-height: 1.8; }
+}
+@layer utilities {
+  /* Tailwind's default 12px text is too small for Persian long-form reading. */
+  .text-xs { font-size: 0.8125rem; line-height: 1.75; }
+  [class*="text-[10px]"] { font-size: 0.72rem; line-height: 1.65; }
+  [class*="text-[9px]"] { font-size: 0.68rem; line-height: 1.6; }
+  [class*="text-[11px]"] { font-size: 0.78rem; line-height: 1.7; }
+}
+@media (max-width: 639px) {
+  @layer base {
+    body { font-size: 16px; line-height: 1.95; }
+    p, li { line-height: 2; }
+  }
+}
