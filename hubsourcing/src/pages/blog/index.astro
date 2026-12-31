@@ -1,24 +1,131 @@
 ---
-import DirectoryLanding from '../../components/DirectoryLanding.astro';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { BLOG_POSTS, SITE } from '../../data/site';
-
-const title = 'بلاگ HubSourcing | راهنمای منبع‌یابی و صادرات';
-const description = 'مقالات عملی HubSourcing درباره پیدا کردن تولیدکننده، ثبت پروفایل، استعلام قیمت و صادرات از ایران. نوشته وحید قلی پور، عضو اتاق بازرگانی ارومیه.';
+const title = 'بلاگ و دانشنامه تجارت | گازوئیل، قیر، کارت بازرگانی و گمرک | HubSourcing';
+const description = 'راهنماهای تخصصی تجارت، صادرات و واردات ایران؛ آموزش خرید عمده گازوئیل و قیر، شرایط کارت بازرگانی، آزمون کارگزار گمرکی و منبع‌یابی از منابع معتبر.';
+const canonical = 'https://hubsourcing.ir/blog/';
+const featured = BLOG_POSTS.find((post) => post.slug === 'diesel-export-price-quality-guide') ?? BLOG_POSTS[0];
+const articles = BLOG_POSTS.filter((post) => post.slug !== featured.slug);
+const categories = ['همه مقالات', ...Array.from(new Set(BLOG_POSTS.map((post) => post.category).filter(Boolean)))];
+const collectionSchema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description,
+  url: canonical, inLanguage: 'fa-IR', isPartOf: { '@type': 'WebSite', '@id': SITE.url + '/#website' },
+  mainEntity: { '@type': 'ItemList', numberOfItems: BLOG_POSTS.length, itemListElement: BLOG_POSTS.map((post, index) => ({ '@type': 'ListItem', position: index + 1, name: post.title, url: SITE.url + post.href })) },
+};
 ---
-
-<DirectoryLanding
-  title={title}
-  description={description}
-  heading="بلاگ HubSourcing"
-  intro="مقالات عملی و میدانی درباره منبع‌یابی، صادرات و واسطه‌گری تجاری از ایران. هر مقاله بر اساس تجربه واقعی نوشته شده است — بدون تئوری‌های اضافی."
-  canonical="/blog/"
-  breadcrumbLabel="بلاگ"
-  eyebrow="TRADE KNOWLEDGE & INSIGHTS"
-  sectionLabel="KNOWLEDGE CENTER"
-  sectionHeading="راهنماهای منبع‌یابی و تجارت"
-  countLabel="مقاله و راهنما"
-  cardLabel="TRADE INSIGHT"
-  items={BLOG_POSTS}
-  author={SITE.owner}
-  editorial
-/>
+<Layout title={title} description={description} canonical={canonical} jsonld={collectionSchema} ogImage="/images/og-hubsourcing.svg" ogType="website">
+  <main class="blog-hub overflow-hidden bg-[#f4f7fb] text-slate-900">
+    <div class="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8"><Breadcrumbs crumbs={[{label:'خانه',href:'/'},{label:'دانشنامه تجارت'}]} /></div>
+    <section class="blog-hero relative isolate overflow-hidden bg-[#071b36] text-white">
+      <div class="blog-orb blog-orb-one"></div><div class="blog-orb blog-orb-two"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:py-24">
+        <div class="blog-intro">
+          <span class="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-200/10 px-4 py-2 text-[11px] font-black tracking-[.16em] text-cyan-200"><span class="h-2 w-2 animate-pulse rounded-full bg-cyan-300"></span> HUBSOURCING KNOWLEDGE CENTER</span>
+          <h1 class="mt-6 text-3xl font-black leading-[1.6] sm:text-4xl lg:text-5xl">دانش تجارت، <span class="text-cyan-300">تصمیم بهتر</span> در بازار واقعی</h1>
+          <p class="mt-5 max-w-2xl text-sm leading-9 text-slate-300 sm:text-base">راهنماهای کاربردی درباره صادرات و واردات، فرآورده‌های نفتی، مجوزهای بازرگانی و تشریفات گمرکی؛ برای تصمیم‌گیری آگاهانه‌تر، کاهش ریسک و پیدا کردن مسیر درست همکاری.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><a href="#articles" class="rounded-xl bg-cyan-300 px-6 py-3.5 text-sm font-black text-[#071b36] shadow-lg shadow-cyan-950/20 transition hover:-translate-y-1 hover:bg-cyan-200">مطالعه مقاله‌ها <span class="mr-2">←</span></a><a href="/contact/" class="rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">ارتباط با کارشناسان</a></div>
+          <div class="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs text-slate-400"><span>✦ محتوای فارسی تخصصی</span><span>✦ پیوند به منابع و خدمات مرتبط</span><span>✦ به‌روزرسانی محتوایی</span></div>
+        </div>
+        <div class="blog-featured relative"><div class="absolute -inset-5 rounded-[2rem] bg-cyan-400/10 blur-2xl"></div>
+          <article class="relative overflow-hidden rounded-[1.8rem] border border-white/15 bg-white/[.08] p-5 shadow-2xl backdrop-blur-md sm:p-7">
+            <div class="flex items-center justify-between"><span class="rounded-full bg-orange-300/15 px-3 py-1.5 text-[10px] font-black text-orange-200">پیشنهاد سردبیر</span><span class="text-xs text-slate-400">ویژه</span></div>
+            <div class="my-7 flex h-36 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-300/20 via-blue-300/10 to-orange-300/20"><div class="feature-fuel relative flex h-24 w-24 items-center justify-center rounded-[2rem] border border-cyan-200/30 bg-[#0d3156] text-5xl shadow-xl">⛽<span class="absolute -right-3 -top-3 h-5 w-5 rounded-full border-4 border-[#0d3156] bg-orange-300"></span></div></div>
+            <p class="text-[10px] font-black tracking-[.16em] text-cyan-200">فرآورده‌های نفتی · {featured.readTime ?? '۹ دقیقه'}</p>
+            <h2 class="mt-3 text-xl font-black leading-9 text-white sm:text-2xl">{featured.h1}</h2><p class="mt-3 text-sm leading-7 text-slate-300">{featured.shortDesc}</p>
+            <a href={featured.href} class="mt-6 inline-flex items-center gap-2 text-sm font-black text-cyan-200 transition hover:gap-4">مطالعه راهنما <span>←</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"><div class="grid gap-4 sm:grid-cols-3">
+      <div class="hub-stat"><span>۰۱</span><strong>محتوای کاربردی</strong><p>تمرکز بر پرسش‌های واقعی فعالان تجارت</p></div>
+      <div class="hub-stat"><span>۰۲</span><strong>منابع قابل پیگیری</strong><p>ارجاع به قوانین و مراجع رسمی در موضوعات مقرراتی</p></div>
+      <div class="hub-stat"><span>۰۳</span><strong>مسیر اقدام روشن</strong><p>اتصال مقاله‌ها به صفحات خدمات و بازار HubSourcing</p></div>
+    </div></section>
+    <section id="articles" class="mx-auto max-w-7xl scroll-mt-24 px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-5 border-b border-slate-200 pb-7 md:flex-row md:items-end md:justify-between">
+        <div><p class="text-xs font-black tracking-[.18em] text-cyan-800">TRADE INSIGHTS</p><h2 class="mt-2 text-2xl font-black text-[#0b2345] sm:text-3xl">مقاله‌ها و راهنماهای تخصصی</h2><p class="mt-2 text-sm leading-7 text-slate-500">موضوع موردنظر را جست‌وجو کنید یا بر اساس دسته‌بندی پیش بروید.</p></div>
+        <label class="relative block w-full md:max-w-xs"><span class="sr-only">جست‌وجو در مقاله‌ها</span><input id="blog-search" type="search" placeholder="مثلاً کارت بازرگانی، قیر، گمرک..." class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pe-11 text-sm outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100" /><span class="pointer-events-none absolute right-4 top-3 text-lg text-slate-400">⌕</span></label>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="فیلتر دسته‌بندی مقاله‌ها">
+        {categories.map((category, index) => <button type="button" data-blog-filter={index === 0 ? 'all' : category} aria-pressed={index === 0 ? 'true' : 'false'} class:list={['blog-filter rounded-full border px-4 py-2.5 text-xs font-bold transition', index === 0 ? 'is-active' : 'border-slate-200 bg-white text-slate-600 hover:border-cyan-300 hover:text-cyan-800']}>{category}</button>)}
+      </div>
+      <div class="mt-8 flex items-center justify-between"><p id="blog-results-count" class="text-xs font-bold text-slate-500">{BLOG_POSTS.length} مقاله و راهنما</p><a href="/sourcing/" class="text-xs font-black text-cyan-800 hover:text-orange-600">خدمات منبع‌یابی ←</a></div>
+      <div id="blog-card-grid" class="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {articles.map((post, index) => <article class="blog-card group" data-blog-card data-category={post.category ?? 'صادرات و منبع‌یابی'} data-search={[post.title,post.h1,post.shortDesc,post.keyword ?? ''].join(' ')} style={'--card-delay:' + (index * 65) + 'ms'}>
+          <div class:list={['blog-card-art', post.category === 'فرآورده‌های نفتی' ? 'art-energy' : post.category === 'قوانین و مجوزهای تجارت' ? 'art-law' : 'art-trade']}><span class="art-symbol" aria-hidden="true">{post.slug.includes('diesel') ? '⛽' : post.slug.includes('bitumen') ? '🛣️' : post.slug.includes('customs') ? '⚖️' : post.slug.includes('commercial') ? '📑' : '🏭'}</span><span class="art-index">{String(index + 2).padStart(2,'0')}</span></div>
+          <div class="flex flex-1 flex-col p-6"><div class="flex flex-wrap items-center gap-2 text-[10px] font-black"><span class="rounded-full bg-cyan-50 px-3 py-1.5 text-cyan-800">{post.category ?? 'صادرات و منبع‌یابی'}</span><span class="text-slate-400">{post.readTime ?? '۸ دقیقه مطالعه'}</span></div>
+            <h3 class="mt-4 text-lg font-black leading-8 text-[#102b4d] transition group-hover:text-cyan-800">{post.h1}</h3><p class="mt-3 flex-1 text-sm leading-7 text-slate-500">{post.shortDesc}</p>
+            <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4"><span class="text-[10px] text-slate-400">{post.dateDisplay}</span><a href={post.href} class="inline-flex items-center gap-2 text-xs font-black text-cyan-800 transition group-hover:gap-4">مطالعه مقاله <span>←</span></a></div>
+          </div>
+        </article>)}
+      </div>
+      <p id="blog-empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">مقاله‌ای با این عبارت پیدا نشد. عبارت دیگری را جست‌وجو کنید.</p>
+    </section>
+    <section class="relative overflow-hidden bg-[#0b2345] px-4 py-14 text-white sm:px-6 lg:px-8"><div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div><p class="text-xs font-black tracking-[.18em] text-cyan-300">FROM KNOWLEDGE TO ACTION</p><h2 class="mt-3 text-2xl font-black leading-relaxed">برای یک معامله بهتر، از اطلاعات دقیق شروع کنید.</h2><p class="mt-2 max-w-2xl text-sm leading-7 text-slate-300">نیاز خرید، مشخصات کالا یا فرصت همکاری خود را ثبت کنید تا مسیر بررسی و ارتباط تجاری روشن‌تر شود.</p></div>
+      <div class="flex flex-wrap gap-3"><a href="/marketplace/" class="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-black text-[#071b36] transition hover:-translate-y-1 hover:bg-cyan-200">بازار عمده‌فروشی</a><a href="/contact/" class="rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10">تماس با ما</a></div>
+    </div></section>
+  </main>
+  <script>
+    const searchInput = document.querySelector('#blog-search');
+    const cards = [...document.querySelectorAll('[data-blog-card]')];
+    const filters = [...document.querySelectorAll('[data-blog-filter]')];
+    const count = document.querySelector('#blog-results-count');
+    const empty = document.querySelector('#blog-empty-state');
+    let activeCategory = 'all';
+    const applyBlogFilters = () => {
+      const term = (searchInput?.value || '').trim().toLocaleLowerCase('fa');
+      let visible = 0;
+      cards.forEach((card) => {
+        const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const searchMatch = !term || (card.dataset.search || '').toLocaleLowerCase('fa').includes(term);
+        const show = categoryMatch && searchMatch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (count) count.textContent = visible + ' مقاله';
+      if (empty) empty.classList.toggle('hidden', visible !== 0);
+    };
+    filters.forEach((button) => button.addEventListener('click', () => {
+      activeCategory = button.dataset.blogFilter || 'all';
+      filters.forEach((item) => {
+        const active = item === button;
+        item.setAttribute('aria-pressed', String(active));
+        item.classList.toggle('is-active', active);
+      });
+      applyBlogFilters();
+    }));
+    searchInput?.addEventListener('input', applyBlogFilters);
+  </script>
+  <style>
+    .blog-hero{background-image:radial-gradient(ellipse at 85% 15%,rgba(34,211,238,.12),transparent 36%),linear-gradient(125deg,#071b36,#0b2345 60%,#102f52)}
+    .blog-orb{position:absolute;pointer-events:none;border:1px solid rgba(255,255,255,.09);border-radius:9999px}
+    .blog-orb-one{width:34rem;height:34rem;right:-13rem;top:-18rem;animation:orb-float 16s ease-in-out infinite alternate}
+    .blog-orb-two{width:23rem;height:23rem;left:-12rem;bottom:-14rem;background:rgba(34,211,238,.035);animation:orb-float 20s ease-in-out infinite alternate-reverse}
+    .hub-stat{border:1px solid #e2e8f0;border-radius:1.25rem;background:#fff;padding:1.3rem;box-shadow:0 12px 30px rgba(15,39,72,.035);transition:transform .25s ease,box-shadow .25s ease}
+    .hub-stat:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(15,39,72,.09)}
+    .hub-stat span{display:inline-flex;width:2rem;height:2rem;align-items:center;justify-content:center;border-radius:.7rem;background:#e0f2fe;color:#075985;font-size:.7rem;font-weight:900}
+    .hub-stat strong{display:block;margin-top:.8rem;color:#102b4d;font-size:.95rem}
+    .hub-stat p{margin-top:.4rem;color:#64748b;font-size:.78rem;line-height:1.8}
+    .blog-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #e2e8f0;border-radius:1.4rem;background:white;box-shadow:0 12px 32px rgba(15,39,72,.04);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;animation:card-rise .65s both;animation-delay:var(--card-delay,0ms)}
+    .blog-card:hover{transform:translateY(-7px);border-color:#a5f3fc;box-shadow:0 24px 48px rgba(15,39,72,.11)}
+    .blog-card[hidden]{display:none}
+    .blog-card-art{position:relative;display:flex;height:10rem;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#dbeafe,#eff6ff)}
+    .blog-card-art:before,.blog-card-art:after{position:absolute;content:"";border:1px solid rgba(255,255,255,.65);border-radius:9999px}
+    .blog-card-art:before{width:13rem;height:13rem;right:-3rem;top:-8rem}.blog-card-art:after{width:9rem;height:9rem;left:-3rem;bottom:-6rem}
+    .art-energy{background:radial-gradient(circle at 70% 30%,#fdba74,#fed7aa 20%,#172f4e 21%,#0b2345 75%)}
+    .art-law{background:radial-gradient(circle at 70% 30%,#bae6fd,#dbeafe 20%,#17375a 21%,#0b2345 75%)}
+    .art-trade{background:radial-gradient(circle at 70% 30%,#a7f3d0,#d1fae5 20%,#17375a 21%,#0b2345 75%)}
+    .art-symbol{position:relative;z-index:1;display:flex;width:5.3rem;height:5.3rem;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:1.6rem;background:rgba(255,255,255,.12);font-size:2.4rem;box-shadow:0 15px 30px rgba(0,0,0,.15);backdrop-filter:blur(10px);transition:transform .35s ease}
+    .blog-card:hover .art-symbol{transform:rotate(-7deg) scale(1.08)}
+    .art-index{position:absolute;bottom:1rem;left:1.2rem;color:rgba(255,255,255,.55);font-size:.65rem;font-weight:900;letter-spacing:.2em}
+    .blog-filter{border-color:#e2e8f0;background:white;color:#475569}.blog-filter.is-active{border-color:#0e7490;background:#0e7490;color:white;box-shadow:0 5px 14px rgba(14,116,144,.18)}
+    .feature-fuel{animation:feature-float 4s ease-in-out infinite}
+    @keyframes card-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes feature-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+    @keyframes orb-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(24px,16px,0)}}
+    @media(prefers-reduced-motion:reduce){.blog-card,.blog-orb,.feature-fuel{animation:none!important;transition:none!important}.blog-card:hover,.hub-stat:hover{transform:none}}
+  </style>
+</Layout>
