@@ -14,7 +14,7 @@ interface Props {
   description: string;
   canonical: string;
   h1: string;
-  crumbs: Crumb[];
+  crumbs?: Crumb[];
   jsonld?: object;
   featuredImage?: string;
   featuredImageAlt?: string;
@@ -28,7 +28,7 @@ const {
   description,
   canonical,
   h1,
-  crumbs,
+  crumbs = [{ label: 'خانه', href: '/' }, { label: 'بلاگ', href: '/blog/' }, { label: h1 }],
   jsonld,
   featuredImage,
   featuredImageAlt,
