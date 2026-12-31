@@ -162,7 +162,7 @@ const homeJsonLd = {
   ogImageAlt="HubSourcing؛ منبع‌یابی و تأمین کالا در ایران و بازار B2B عمده‌فروشی"
   jsonld={homeJsonLd}
 >
-  <main class="overflow-hidden bg-white text-slate-900">
+  <main class="home-commercial overflow-hidden bg-white text-slate-900">
 
     <section id="franchise-opportunities" class="mx-auto mt-8 hidden max-w-[1360px] px-4 sm:px-6 lg:px-8" aria-labelledby="franchise-title">
       <div class="overflow-hidden rounded-[1.75rem] border border-orange-200 bg-gradient-to-br from-[#fffaf4] via-white to-[#eef5fb] p-5 shadow-[0_14px_42px_rgba(16,43,77,.08)] sm:p-8">
@@ -310,7 +310,7 @@ const homeJsonLd = {
             <span class="h-2 w-2 rounded-full bg-orange-400"></span>
             IRAN SOURCING · B2B TRADE
           </div>
-          <h1 id="home-title" class="relative z-10 mt-7 w-full max-w-2xl whitespace-nowrap rounded-2xl border border-orange-300/30 bg-gradient-to-l from-white/[0.12] via-white/[0.07] to-orange-400/[0.12] px-3 py-4 text-[clamp(1rem,4.4vw,2.65rem)] font-black leading-normal tracking-tight text-white shadow-[0_16px_45px_rgba(0,0,0,.2)] backdrop-blur-md sm:px-5 sm:py-5">
+          <h1 id="home-title" class="relative z-10 mt-7 w-full max-w-2xl rounded-2xl border border-white/10 bg-white/[0.045] px-3 py-4 text-[clamp(1.45rem,4vw,2.8rem)] font-black leading-[1.7] tracking-tight text-white shadow-[0_16px_45px_rgba(0,0,0,.16)] backdrop-blur-md sm:px-5 sm:py-5">
             تقاضا و عرضه را{' '}
             <span class="text-orange-400">به هم متصل می‌کنیم</span>
           </h1>
@@ -617,4 +617,48 @@ const homeJsonLd = {
     </style>
 
   </main>
+
+<style is:global>
+  /* HubSourcing — restrained, premium B2B visual system */
+  main.home-commercial{--hs-navy:#0b2342;--hs-ink:#142b46;--hs-gold:#c79b55;--hs-paper:#f5f7fa;--hs-line:#e4e9f0}
+  main.home-commercial>section[aria-labelledby="home-title"]{background:radial-gradient(ellipse at 14% 15%,rgba(199,155,85,.13),transparent 34%),linear-gradient(135deg,#07182e 0%,#0b2342 54%,#12375a 100%)}
+  main.home-commercial>section[aria-labelledby="home-title"]>div:first-child{opacity:.075!important;background-size:72px 72px!important}
+  main.home-commercial #home-title{border-color:rgba(255,255,255,.12);background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(255,255,255,.018));box-shadow:0 18px 48px rgba(0,0,0,.13)}
+  main.home-commercial #home-title span{color:#dfb978}
+  main.home-commercial .home-search{border:1px solid rgba(255,255,255,.8);border-radius:1rem;box-shadow:0 16px 40px rgba(0,0,0,.2)}
+  main.home-commercial .home-search::before{display:none}
+  main.home-commercial .home-search:focus-within{transform:translateY(-1px);box-shadow:0 0 0 4px rgba(199,155,85,.2),0 18px 42px rgba(0,0,0,.22)}
+  main.home-commercial .home-search__submit{border-radius:.8rem;background:#b98b49;box-shadow:none}
+  main.home-commercial .home-search__submit:hover{background:#d0a968;transform:translateY(-1px)}
+  main.home-commercial .home-plans-panel{border:1px solid rgba(223,185,120,.38);border-radius:1.5rem;background:linear-gradient(145deg,#163554 0%,#0b2342 60%,#081a31 100%);box-shadow:0 26px 70px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.07)}
+  main.home-commercial .home-plans-panel::before{background:radial-gradient(ellipse,rgba(199,155,85,.14),transparent 68%)}
+  main.home-commercial .home-plans-mark{border:1px solid rgba(223,185,120,.55);border-radius:1.15rem;background:linear-gradient(145deg,#dfbd82,#a87939);color:#10243b;box-shadow:0 12px 28px rgba(0,0,0,.18);animation:none}
+  main.home-commercial .home-plan-card{border:1px solid rgba(255,255,255,.14);border-radius:1rem;background:rgba(255,255,255,.055);box-shadow:none}
+  main.home-commercial .home-plan-card:hover{border-color:rgba(223,185,120,.7);background:rgba(255,255,255,.09);transform:translateY(-3px)}
+  main.home-commercial .home-plan-card--featured{border:1px solid #d9b477;background:linear-gradient(110deg,rgba(199,155,85,.22),rgba(255,255,255,.055));box-shadow:inset 3px 0 #d9b477;animation:none;transform:none}
+  main.home-commercial .home-plan-card--featured:hover{transform:translateY(-3px)}
+  main.home-commercial .home-plan-card--featured [class*="bg-amber-300"]{background:#d9b477;color:#1b2b3e}
+  main.home-commercial a:focus-visible,main.home-commercial button:focus-visible{outline:3px solid rgba(199,155,85,.75);outline-offset:3px}
+  main.home-commercial .trade-panel{border-color:var(--hs-line);border-radius:1.1rem;box-shadow:0 8px 26px rgba(16,39,66,.055)}
+  main.home-commercial .trade-panel--buyers::before,main.home-commercial .trade-panel--listings::before{height:3px;background:linear-gradient(90deg,#b98b49,#e2c895)}
+  main.home-commercial .trade-list-item{border-color:#e8edf2;border-radius:.85rem;box-shadow:none}
+  main.home-commercial .trade-list-item:hover{border-color:#d4b47d;box-shadow:0 10px 22px rgba(16,39,66,.08)}
+  main.home-commercial .trade-list-item__dot,main.home-commercial .trade-list-item--supplier .trade-list-item__dot{background:#b98b49;box-shadow:0 0 0 5px #f6f0e6}
+  main.home-commercial .target-market-card{border-color:rgba(223,185,120,.2);border-radius:1rem;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));box-shadow:0 8px 20px rgba(0,0,0,.1);animation:none}
+  main.home-commercial .target-market-card:hover{border-color:rgba(223,185,120,.75);box-shadow:0 14px 28px rgba(0,0,0,.18)}
+  main.home-commercial .target-market-flag{animation:none}
+  main.home-commercial .target-market-link{color:#dfbd82}
+  @media(max-width:640px){
+    main.home-commercial>section[aria-labelledby="home-title"] .relative.mx-auto.grid{gap:2rem;padding-top:2.75rem;padding-bottom:3rem}
+    main.home-commercial #home-title{white-space:normal;overflow-wrap:anywhere}
+    main.home-commercial .home-plans-panel{padding:1rem}
+    main.home-commercial .home-plans-panel h2{font-size:1.35rem;line-height:1.7}
+    main.home-commercial .home-plan-card{padding:1rem}
+    main.home-commercial .home-plan-card--featured{transform:none}
+    main.home-commercial .home-search{gap:.3rem;padding:.45rem}
+    main.home-commercial .home-search__filter{max-width:6.3rem}
+  }
+  @media(prefers-reduced-motion:reduce){main.home-commercial *{scroll-behavior:auto!important}}
+</style>
+
 </Layout>
