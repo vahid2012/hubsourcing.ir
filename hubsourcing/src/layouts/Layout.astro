@@ -21,7 +21,7 @@ interface Props {
 
 const { title, description, canonical, jsonld, ogImage, ogImageAlt, ogType = 'website', noIndex = false, alternates = [] } = Astro.props;
 const path = Astro.url.pathname;
-const locale = Astro.props.locale ?? (path === '/en' || path.startsWith('/en/') ? 'en' : path.startsWith('/tr/') ? 'tr' : path.startsWith('/de/') ? 'de' : 'fa');
+const locale = Astro.props.locale ?? (path === '/en' || path.startsWith('/en/') ? 'en' : path === '/ar' || path.startsWith('/ar/') ? 'ar' : path === '/tr' || path.startsWith('/tr/') ? 'tr' : path === '/de' || path.startsWith('/de/') ? 'de' : path === '/az' || path.startsWith('/az/') ? 'az' : path === '/fa' || path.startsWith('/fa/') ? 'fa' : 'fa');
 const isEnglish = locale === 'en';
 const isLtr = ['en', 'tr', 'de', 'az'].includes(locale);
 const languageTag = locale === 'fa' ? (path.startsWith('/fa/markets/afghanistan/') ? 'fa-AF' : 'fa-IR') : locale === 'tr' ? 'tr-TR' : locale === 'de' ? 'de-DE' : locale === 'ar' ? (path.startsWith('/ar/markets/iraq/') ? 'ar-IQ' : path.startsWith('/ar/markets/united-arab-emirates/') ? 'ar-AE' : 'ar') : locale === 'az' ? 'az-AZ' : 'en-US';

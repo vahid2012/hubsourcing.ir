@@ -3,6 +3,21 @@ import Layout from '../../layouts/Layout.astro';
 import { PRODUCT_CATEGORIES, MARKET_PRODUCTS } from '../../data/market-products';
 const title = 'بازار خرید و فروش عمده ایران | هاب‌سورسینگ';
 const description = 'فرصت‌های خرید عمده و پیشنهادهای فروش تولیدکنندگان و تأمین‌کنندگان ایرانی؛ ثبت آگهی رایگان و بدون عضویت با بررسی و تأیید هاب‌سورسینگ.';
+type ApprovedListing = { id?: string; listing_type?: string; title?: string; description?: string; quantity?: string; unit?: string; category?: string; country?: string; city?: string; location?: string; country_code?: string; reviewed_at?: string };
+let initialListings: ApprovedListing[] = [];
+try {
+  const response = await fetch('https://hubsourcing.ir/api/listings', { headers: { Accept: 'application/json' } });
+  if (response.ok) {
+    const payload = await response.json();
+    initialListings = Array.isArray(payload.listings) ? payload.listings.slice(0, 100) : [];
+  }
+} catch (error) {
+  console.warn('Marketplace build-time listing snapshot unavailable; client-side loading remains enabled.', error);
+}
+const listingHref = (item: ApprovedListing) => {
+  const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\p{Script=Arabic}\p{Letter}\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
+  return item.id ? '/marketplace/listing/' + slug + '-' + encodeURIComponent(item.id) + '/' : '/contact/';
+};
 ---
 <Layout title={title} description={description} canonical="https://hubsourcing.ir/marketplace/" ogImage="/images/og-hubsourcing.svg" ogImageAlt="بازار خرید و فروش عمده ایران در هاب‌سورسینگ">
   <main class="min-h-screen bg-slate-50 text-slate-900">
@@ -49,10 +64,19 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
           <div class="flex items-end"><button id="listing-reset" type="button" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-bold text-slate-700 hover:bg-slate-50">پاک‌کردن فیلترها</button></div>
         </div>
       </div>
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-2"><p id="listing-count" class="text-sm text-slate-500" aria-live="polite">در حال دریافت آگهی‌ها...</p></div>
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-2"><p id="listing-count" class="text-sm text-slate-500" aria-live="polite">{initialListings.length ? `${initialListings.length} آگهی تأییدشده` : 'در حال دریافت آگهی‌ها...'}</p></div>
       <div id="listing-results" aria-live="polite" class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map(() => <div aria-hidden="true" class="animate-pulse rounded-2xl border border-slate-200 bg-white p-6"><div class="h-6 w-24 rounded-full bg-slate-100"></div><div class="mt-5 h-6 w-3/4 rounded bg-slate-100"></div><div class="mt-3 h-4 w-full rounded bg-slate-100"></div><div class="mt-2 h-4 w-5/6 rounded bg-slate-100"></div><div class="mt-7 h-11 rounded-xl bg-slate-100"></div></div>)}
+        {initialListings.length ? initialListings.map((item) => (
+          <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p class="inline-flex w-fit rounded-full bg-orange-50 px-3 py-1.5 text-xs font-extrabold text-orange-800">{item.listing_type === 'buy' ? 'درخواست خرید' : 'پیشنهاد فروش'}</p>
+            <h3 class="mt-4 text-lg font-extrabold leading-8 text-slate-900">{item.title || 'بدون عنوان'}</h3>
+            <p class="mt-2 line-clamp-3 min-h-[5.25rem] text-sm leading-7 text-slate-600">{String(item.description || 'برای دریافت اطلاعات تکمیلی و شرایط همکاری، جزئیات آگهی را مشاهده کنید.').slice(0, 300)}</p>
+            <p class="mt-4 border-t border-slate-100 pt-3 text-xs leading-6 text-slate-500">{[item.quantity, item.unit, [item.city || item.location, item.country].filter(Boolean).join('، ')].filter(Boolean).join(' · ')}</p>
+            <a href={listingHref(item)} class="mt-5 inline-flex items-center justify-center rounded-xl bg-[#071b36] px-4 py-3 text-sm font-extrabold text-white">مشاهده جزئیات آگهی ←</a>
+          </article>
+        )) : Array.from({ length: 3 }).map(() => <div aria-hidden="true" class="animate-pulse rounded-2xl border border-slate-200 bg-white p-6"><div class="h-6 w-24 rounded-full bg-slate-100"></div><div class="mt-5 h-6 w-3/4 rounded bg-slate-100"></div><div class="mt-3 h-4 w-full rounded bg-slate-100"></div><div class="mt-2 h-4 w-5/6 rounded bg-slate-100"></div><div class="mt-7 h-11 rounded-xl bg-slate-100"></div></div>)}
       </div>
+      <script type="application/json" id="initial-listings" set:html={JSON.stringify(initialListings).replace(/</g, '\\u003c')}></script>
     </section>
     <section class="border-y border-slate-200 bg-white">
       <div class="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
@@ -70,7 +94,9 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
       const categoryFilter = document.querySelector<HTMLSelectElement>('#listing-category')!;
       const cityFilter = document.querySelector<HTMLSelectElement>('#listing-city')!;
       const count = document.querySelector<HTMLElement>('#listing-count')!;
+      const initialData = document.querySelector<HTMLScriptElement>('#initial-listings');
       let listings: Listing[] = [];
+      try { listings = JSON.parse(initialData?.textContent || '[]'); } catch { listings = []; }
       const initialParams = new URLSearchParams(window.location.search);
       const initialQuery = initialParams.get('q') || '';
       const initialCategory = initialParams.get('category') || '';
@@ -121,20 +147,32 @@ const description = 'فرصت‌های خرید عمده و پیشنهادهای
           const heading = document.createElement('h3'); heading.className = 'mt-4 text-lg font-extrabold leading-8 text-slate-900 group-hover:text-orange-800'; heading.textContent = item.title || 'بدون عنوان';
           const desc = document.createElement('p'); desc.className = 'mt-2 line-clamp-3 min-h-[5.25rem] text-sm leading-7 text-slate-600'; desc.textContent = item.description || 'برای دریافت اطلاعات تکمیلی و شرایط همکاری، جزئیات آگهی را مشاهده کنید.';
           const meta = document.createElement('p'); meta.className = 'mt-4 border-t border-slate-100 pt-3 text-xs leading-6 text-slate-500'; const publishedDate = item.reviewed_at ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'long', timeZone: 'Asia/Tehran' }).format(new Date(item.reviewed_at.includes('Z') || /[+-]\d\d:\d\d$/.test(item.reviewed_at) ? item.reviewed_at : item.reviewed_at.replace(' ', 'T') + 'Z')) : ''; meta.textContent = [item.quantity, item.unit, (item.country_code ? countryFlag(item.country_code) + ' ' : '') + [item.city || item.location, item.country].filter(Boolean).join('، '), publishedDate ? 'تاریخ انتشار: ' + publishedDate : ''].filter(Boolean).join(' · ');
-          const detail = document.createElement('a'); detail.className = 'mt-5 inline-flex items-center justify-center rounded-xl bg-[#071b36] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500'; const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\\p{Script=Arabic}\\p{Letter}\\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
+          const detail = document.createElement('a'); detail.className = 'mt-5 inline-flex items-center justify-center rounded-xl bg-[#071b36] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500'; const slug = String(item.title || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\p{Script=Arabic}\p{Letter}\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
           detail.href = item.id ? '/marketplace/listing/' + slug + '-' + encodeURIComponent(String(item.id)) + '/' : '/contact/'; detail.textContent = item.id ? 'مشاهده جزئیات آگهی ←' : 'استعلام از دفتر هاب‌سورسینگ ←';
           card.append(tag, heading, desc, meta, detail); root.append(card);
         });
       }
       [search, typeFilter, categoryFilter, cityFilter].forEach(el => el.addEventListener('input', render));
       document.querySelector<HTMLButtonElement>('#listing-reset')!.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; render(); });
+      fillOptions(categoryFilter, listings.map(x => x.category || ''), 'همه دسته‌ها');
+      fillOptions(cityFilter, listings.map(x => x.city || x.location || ''), 'همه شهرها');
+      if (initialCategory && [...categoryFilter.options].some(option => option.value === initialCategory)) categoryFilter.value = initialCategory;
+      render();
       fetch('/api/listings').then(r => { if (!r.ok) throw new Error('API unavailable'); return r.json(); }).then(data => {
-        listings = Array.isArray(data.listings) ? data.listings : [];
+        listings = Array.isArray(data.listings) ? data.listings : listings;
         fillOptions(categoryFilter, listings.map(x => x.category || ''), 'همه دسته‌ها');
         fillOptions(cityFilter, listings.map(x => x.city || x.location || ''), 'همه شهرها');
         if (initialCategory && [...categoryFilter.options].some(option => option.value === initialCategory)) categoryFilter.value = initialCategory;
         render();
-      }).catch(() => { count.textContent = 'دریافت آگهی‌ها ممکن نشد'; root.replaceChildren(); const empty = document.createElement('p'); empty.className = 'col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600'; empty.textContent = 'سامانه آگهی‌ها موقتاً در دسترس نیست. برای جست‌وجوی عبارت در گوگل، کلید Enter را بزنید.'; root.append(empty); });
+      }).catch(() => {
+        if (listings.length) { render(); return; }
+        count.textContent = 'دریافت آگهی‌ها ممکن نشد';
+        root.replaceChildren();
+        const empty = document.createElement('p');
+        empty.className = 'col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600';
+        empty.textContent = 'سامانه آگهی‌ها موقتاً در دسترس نیست. برای جست‌وجوی عبارت در گوگل، کلید Enter را بزنید.';
+        root.append(empty);
+      });
     </script>
   </main>
 </Layout>
