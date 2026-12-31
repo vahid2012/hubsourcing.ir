@@ -64,7 +64,7 @@ const listingHref = (item: ApprovedListing) => {
           <div class="flex items-end"><button id="listing-reset" type="button" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-bold text-slate-700 hover:bg-slate-50">پاک‌کردن فیلترها</button></div>
         </div>
       </div>
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-2"><p id="listing-count" class="text-sm text-slate-500" aria-live="polite">در حال دریافت آگهی‌ها...</p></div>
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-2"><p id="listing-count" class="text-sm text-slate-500" aria-live="polite">{initialListings.length ? `${initialListings.length} آگهی تأییدشده` : 'در حال دریافت آگهی‌ها...'}</p></div>
       <div id="listing-results" aria-live="polite" class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {initialListings.length ? initialListings.map((item) => (
           <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
