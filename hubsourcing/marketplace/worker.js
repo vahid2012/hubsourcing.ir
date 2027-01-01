@@ -122,7 +122,6 @@ export default {
       if (windowStart % 10 === 0) await env.DB.prepare('DELETE FROM submission_rate_limits WHERE window_start < ?').bind(windowStart - 1440).run();
       let body;
       try { body = await request.json(); } catch { return json({ error: 'Invalid JSON.' }, 400, allowedOrigin); }
-      if (!env.TURNSTILE_SECRET) return json({ error: 'Submission protection is not configured yet.' }, 503, allowedOrigin);
       if (clean(body.website, 200)) return json({ ok: true }, 202, allowedOrigin);
       const listing_type = clean(body.listing_type, 8), category = clean(body.category, 100);
       const title = clean(body.title, 140), description = clean(body.description, 5000);
@@ -133,8 +132,6 @@ export default {
       const location = [city, country].filter(Boolean).join(', ');
       const contact_name = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp_phone = clean(body.whatsapp_phone, 30), email = clean(body.email, 160);
       if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || digits(phone).length < 7 || digits(whatsapp_phone).length < 8 || digits(phone).length > 15 || digits(whatsapp_phone).length > 15 || !country || !/^[A-Z]{2}$/.test(country_code) || !city || (listing_type === 'sell' && !['supplier', 'manufacturer'].includes(supplier_type)) || (listing_type === 'buy' && supplier_type) || !validEmail(email) || body.consent === false || (barter_enabled && (!barter_product || !['full', 'partial', 'negotiable'].includes(barter_terms)))) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
-      const token = clean(body.turnstileToken, 2048);
-      if (!token || !await verifyTurnstile(token, env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP') || '')) return json({ error: 'Security verification failed.' }, 403, allowedOrigin);
       const id = crypto.randomUUID();
       await env.DB.prepare("INSERT INTO listings (id, listing_type, supplier_type, category, title, description, quantity, unit, country, country_code, city, location, price_terms, barter_enabled, barter_product, barter_terms, contact_name, company, phone, whatsapp_phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
         .bind(id, listing_type, supplier_type || null, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), country, country_code, city, location, clean(body.price_terms, 160), barter_enabled ? 1 : 0, barter_enabled ? barter_product : null, barter_enabled ? barter_terms : null, contact_name, clean(body.company, 160), phone, whatsapp_phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
