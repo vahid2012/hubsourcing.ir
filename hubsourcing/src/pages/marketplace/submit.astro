@@ -163,6 +163,7 @@ const description = 'ثبت رایگان درخواست خرید یا پیشنه
       if (!enabled) { barterProduct.value = ''; barterTerms.value = 'full'; }
     };
     barterEnabled.addEventListener('change', syncBarterFields);
+    if (query.get('barter') === '1') barterEnabled.checked = true;
     syncBarterFields();
     const countrySelect = document.querySelector<HTMLSelectElement>('#country-select')!;
     const countryName = document.querySelector<HTMLInputElement>('#country-name')!;
