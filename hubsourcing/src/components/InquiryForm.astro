@@ -105,6 +105,10 @@ const {
             <option value="negotiable">قابل مذاکره پس از ارزیابی کالاها</option>
           </select>
         </label>
+        <label class="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs font-normal leading-7 text-amber-950">
+          <input type="checkbox" name="barter_commission_ack" value="yes" required={barterMode} disabled={!barterMode} class="mt-1 h-4 w-4 shrink-0 rounded border-amber-400 text-orange-600 focus:ring-orange-500" />
+          <span><strong>پذیرش شرایط کمیسیون بروکری (الزامی):</strong> آگاه هستم که هاب‌سورسینگ واسطه/بروکر معامله تهاتر است و در صورت نهایی‌شدن معامله، از هر یک از دو طرف جداگانه ۱۰٪ ارزش توافق‌شده سهم همان طرف را به‌عنوان کمیسیون دریافت می‌کند. مبنای ارزش‌گذاری و زمان و روش تسویه پیش از نهایی‌شدن معامله مکتوب خواهد شد.</span>
+        </label>
       </div>
     </section>
 
@@ -135,7 +139,7 @@ const {
     if (barterFields) barterFields.hidden = !enabled;
     barterFields?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea").forEach((field) => {
       field.disabled = !enabled;
-      if (["barter_offer", "barter_want", "barter_value"].includes(field.name)) field.required = enabled;
+      if (["barter_offer", "barter_want", "barter_value", "barter_commission_ack"].includes(field.name)) field.required = enabled;
     });
     if (barterProduct) { barterProduct.disabled = !enabled; barterProduct.required = enabled; }
     if (barterTerms) barterTerms.disabled = !enabled;
@@ -163,6 +167,7 @@ const {
         `محل تحویل: ${String(values.get("barter_location") || "اعلام نشده")}`,
         `زمان/شرایط تحویل: ${String(values.get("barter_delivery") || "قابل مذاکره")}`,
         `مدل تهاتر: ${String(values.get("barter_terms") || "") === "full" ? "کامل" : String(values.get("barter_terms") || "") === "partial" ? "بخشی + مابه‌التفاوت نقدی" : "قابل مذاکره"}`,
+        `پذیرش کمیسیون بروکری: ${values.get("barter_commission_ack") === "yes" ? "تأیید شد؛ آگاهی از کمیسیون ۱۰٪ برای هر طرف" : "تأیید نشده"}`,
       ] : []),
     ];
     const target = inquiryForm.dataset.whatsapp;
