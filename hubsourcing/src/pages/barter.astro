@@ -84,7 +84,17 @@ const jsonld = {
         </ul>
         <div class="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-xs leading-7 text-amber-950"><b>نکته مهم:</b> پیش از تحویل یا پرداخت، هویت طرف مقابل، مالکیت و اصالت کالا، کیفیت، اسناد، هزینه‌های حمل و مجوزها را بررسی کنید. هاب‌سورسینگ جایگزین ارزیاب مستقل، مشاور حقوقی یا قرارداد رسمی نیست.</div>
       </div>
-      <div class="min-w-0"><InquiryForm formTitle="فرم تخصصی درخواست تهاتر کالا" formDescription="اطلاعات تماس و شرح مبادله پیشنهادی را وارد کنید. پس از ارسال، متن درخواست برای هماهنگی اولیه در واتساپ آماده می‌شود." buttonLabel="ارسال درخواست تهاتر" barterMode={true} /></div>
+      <div class="min-w-0 space-y-5">
+        <InquiryForm formTitle="فرم تخصصی درخواست تهاتر کالا" formDescription="اطلاعات تماس و شرح مبادله پیشنهادی را وارد کنید. پس از ارسال، متن درخواست برای هماهنگی اولیه در واتساپ آماده می‌شود." buttonLabel="ارسال درخواست تهاتر" barterMode={true} />
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 class="font-extrabold text-[#102b4d]">می‌خواهید آگهی تهاتر در بازار سایت منتشر شود؟</h3>
+          <p class="mt-2 text-xs leading-7 text-slate-600">برای ثبت آگهی قابل بررسی و انتشار عمومی، از فرم ثبت آگهی بازار استفاده کنید. آگهی پس از بررسی کارشناسان منتشر می‌شود.</p>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <a href="/marketplace/submit/?type=buy&amp;barter=1" class="rounded-xl bg-[#102b4d] px-4 py-3 text-center text-sm font-extrabold text-white transition hover:bg-orange-700">درخواست خرید تهاتری</a>
+            <a href="/marketplace/submit/?type=sell&amp;barter=1" class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-center text-sm font-extrabold text-amber-900 transition hover:bg-amber-100">پیشنهاد فروش تهاتری</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="bg-[#0b2345] py-14 text-white">
