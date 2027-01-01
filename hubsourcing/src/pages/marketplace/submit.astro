@@ -59,6 +59,26 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
               <input name="price_terms" maxlength="160" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-3" placeholder="توافقی، هر کیلو ... تومان"/>
             </label>
           </div>
+          <section class="rounded-2xl border border-orange-200 bg-orange-50/70 p-5">
+            <label for="barter_enabled" class="flex cursor-pointer items-start gap-3 text-sm font-extrabold text-[#102b4d]">
+              <input id="barter_enabled" name="barter_enabled" type="checkbox" value="true" class="mt-1 h-5 w-5 rounded border-slate-300 text-orange-600 focus:ring-orange-500"/>
+              <span>بله، امکان تهاتر کالا وجود دارد.
+                <span class="mt-1 block text-xs font-normal leading-6 text-slate-600">اگر مایل هستید تمام یا بخشی از معامله با کالای دیگری تسویه شود، این گزینه را فعال کنید.</span>
+              </span>
+            </label>
+            <div id="barter-fields" hidden class="mt-4 grid gap-4 border-t border-orange-200 pt-4 sm:grid-cols-2">
+              <label class="block text-sm font-bold">کالای پیشنهادی برای تهاتر
+                <input name="barter_product" maxlength="160" disabled class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 font-normal" placeholder="نام کالا، مشخصات یا مدل پیشنهادی"/>
+              </label>
+              <label class="block text-sm font-bold">شرایط تهاتر
+                <select name="barter_terms" disabled class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 font-normal">
+                  <option value="full">تهاتر کامل کالا با کالا</option>
+                  <option value="partial">تهاتر بخشی از مبلغ + مابه‌التفاوت نقدی</option>
+                  <option value="negotiable">شرایط قابل مذاکره</option>
+                </select>
+              </label>
+            </div>
+          </section>
           <div class="border-t border-slate-200 pt-5">
             <h2 class="text-lg font-extrabold">اطلاعات تماس محرمانه</h2>
             <p class="mt-1 text-sm text-slate-500">این اطلاعات در آگهی عمومی نمایش داده نمی‌شود.</p>
@@ -130,6 +150,20 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
     const type = document.querySelector<HTMLSelectElement>('#listing_type');
     const supplierWrap = document.querySelector<HTMLElement>('#supplier-type-wrap');
     const supplierType = document.querySelector<HTMLSelectElement>('#supplier_type');
+    const barterEnabled = document.querySelector<HTMLInputElement>('#barter_enabled')!;
+    const barterFields = document.querySelector<HTMLElement>('#barter-fields')!;
+    const barterProduct = document.querySelector<HTMLInputElement>('[name="barter_product"]')!;
+    const barterTerms = document.querySelector<HTMLSelectElement>('[name="barter_terms"]')!;
+    const syncBarterFields = () => {
+      const enabled = barterEnabled.checked;
+      barterFields.hidden = !enabled;
+      barterProduct.disabled = !enabled;
+      barterTerms.disabled = !enabled;
+      barterProduct.required = enabled;
+      if (!enabled) { barterProduct.value = ''; barterTerms.value = 'full'; }
+    };
+    barterEnabled.addEventListener('change', syncBarterFields);
+    syncBarterFields();
     const countrySelect = document.querySelector<HTMLSelectElement>('#country-select')!;
     const countryName = document.querySelector<HTMLInputElement>('#country-name')!;
     const citySelect = document.querySelector<HTMLSelectElement>('#city-select')!;
@@ -208,6 +242,9 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
       payload.country_code = countrySelect.value;
+      payload.barter_enabled = barterEnabled.checked;
+      payload.barter_product = barterEnabled.checked ? barterProduct.value.trim() : '';
+      payload.barter_terms = barterEnabled.checked ? barterTerms.value : '';
       payload.turnstileToken = formData.get('cf-turnstile-response') || '';
       delete payload.consent;
       if (!payload.turnstileToken) { status!.textContent = 'لطفاً ابتدا تأیید امنیتی را تکمیل کنید.'; showNotice('برای جلوگیری از ارسال خودکار، لطفاً تأیید امنیتی را تکمیل کنید.', 'error'); button.disabled = false; button.textContent = 'ارسال برای بررسی'; return; }
@@ -218,6 +255,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
         form.reset();
         (window as any).turnstile?.reset();
         syncSupplierType();
+        syncBarterFields();
         syncCountry();
         status!.textContent = 'درخواست شما با موفقیت ثبت شد و در انتظار بررسی کارشناسان است. کد پیگیری: ' + result.id;
         showNotice('آگهی شما با موفقیت ثبت شد و پس از بررسی کارشناسان منتشر خواهد شد.\nکد پیگیری: ' + result.id, 'success', result.adminWhatsAppUrl || undefined);
