@@ -61,7 +61,7 @@ const listingHref = (item: ApprovedListing) => {
           <label class="block text-sm font-bold text-slate-700">شهر / محل
             <select id="listing-city" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 font-normal"><option value="">همه شهرها</option></select>
           </label>
-          <div class="flex items-end"><button id="listing-reset" type="button" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-bold text-slate-700 hover:bg-slate-50">پاک‌کردن فیلترها</button></div>
+          <label class="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900"><input id="listing-barter-only" type="checkbox" class="h-5 w-5 rounded border-amber-300 text-orange-600 focus:ring-orange-500" /> فقط آگهی‌های دارای امکان تهاتر</label><div class="flex items-end"><button id="listing-reset" type="button" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-bold text-slate-700 hover:bg-slate-50">پاک‌کردن فیلترها</button></div>
         </div>
       </div>
       <div class="mt-6 flex flex-wrap items-center justify-between gap-2"><p id="listing-count" class="text-sm text-slate-500" aria-live="polite">{initialListings.length ? `${initialListings.length} آگهی تأییدشده` : 'در حال دریافت آگهی‌ها...'}</p></div>
@@ -94,6 +94,7 @@ const listingHref = (item: ApprovedListing) => {
       const typeFilter = document.querySelector<HTMLSelectElement>('#listing-type')!;
       const categoryFilter = document.querySelector<HTMLSelectElement>('#listing-category')!;
       const cityFilter = document.querySelector<HTMLSelectElement>('#listing-city')!;
+      const barterFilter = document.querySelector<HTMLInputElement>('#listing-barter-only')!;
       const count = document.querySelector<HTMLElement>('#listing-count')!;
       const initialData = document.querySelector<HTMLScriptElement>('#initial-listings');
       let listings: Listing[] = [];
@@ -101,6 +102,8 @@ const listingHref = (item: ApprovedListing) => {
       const initialParams = new URLSearchParams(window.location.search);
       const initialQuery = initialParams.get('q') || '';
       const initialCategory = initialParams.get('category') || '';
+      const initialBarterOnly = initialParams.get('barter') === '1';
+      barterFilter.checked = initialBarterOnly;
       search.value = initialQuery;
 
       const norm = (value: unknown) => String(value ?? '').normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200e\u200f]/g, '').trim().toLocaleLowerCase('fa');
@@ -119,7 +122,7 @@ const listingHref = (item: ApprovedListing) => {
         clear.type = 'button';
         clear.className = 'rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50';
         clear.textContent = 'پاک‌کردن جست‌وجو';
-        clear.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; render(); search.focus(); });
+        clear.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; barterFilter.checked = false; render(); search.focus(); });
         const request = document.createElement('a');
         request.href = '/marketplace/submit/?type=buy' + (query ? '&title=' + encodeURIComponent(query) : '');
         request.className = 'rounded-xl bg-[#071b36] px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-600';
@@ -134,10 +137,10 @@ const listingHref = (item: ApprovedListing) => {
       }
       const countryFlag = (code?: string) => code && /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...code.toUpperCase().split('').map(char => 127397 + char.charCodeAt(0))) : '🌐';
       function render() {
-        const q = norm(search.value), type = typeFilter.value, category = categoryFilter.value, city = cityFilter.value;
+        const q = norm(search.value), type = typeFilter.value, category = categoryFilter.value, city = cityFilter.value, barterOnly = barterFilter.checked;
         const filtered = listings.filter(item => {
           const haystack = norm([item.title, item.description, item.category, item.location, item.city].join(' '));
-          return (!q || haystack.includes(q)) && (!type || item.listing_type === type) && (!category || item.category === category) && (!city || (item.city || item.location) === city);
+          return (!q || haystack.includes(q)) && (!type || item.listing_type === type) && (!category || item.category === category) && (!city || (item.city || item.location) === city) && (!barterOnly || Boolean(item.barter_enabled));
         });
         count.textContent = filtered.length + ' آگهی از ' + listings.length + ' آگهی';
         root.replaceChildren();
@@ -155,8 +158,8 @@ const listingHref = (item: ApprovedListing) => {
           card.append(tag); if (barterTag) card.append(barterTag); card.append(heading, desc, meta, detail); root.append(card);
         });
       }
-      [search, typeFilter, categoryFilter, cityFilter].forEach(el => el.addEventListener('input', render));
-      document.querySelector<HTMLButtonElement>('#listing-reset')!.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; render(); });
+      [search, typeFilter, categoryFilter, cityFilter, barterFilter].forEach(el => el.addEventListener('input', render));
+      document.querySelector<HTMLButtonElement>('#listing-reset')!.addEventListener('click', () => { search.value = ''; typeFilter.value = ''; categoryFilter.value = ''; cityFilter.value = ''; barterFilter.checked = false; render(); });
       fillOptions(categoryFilter, listings.map(x => x.category || ''), 'همه دسته‌ها');
       fillOptions(cityFilter, listings.map(x => x.city || x.location || ''), 'همه شهرها');
       if (initialCategory && [...categoryFilter.options].some(option => option.value === initialCategory)) categoryFilter.value = initialCategory;

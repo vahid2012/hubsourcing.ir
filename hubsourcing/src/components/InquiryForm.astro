@@ -5,12 +5,14 @@ interface Props {
   formTitle?: string;
   formDescription?: string;
   buttonLabel?: string;
+  barterMode?: boolean;
 }
 
 const {
   formTitle = 'فرم درخواست',
   formDescription = 'برای ارتباط مستقیم با واتساپ، فرم زیر را تکمیل کنید.',
   buttonLabel = 'ارسال درخواست',
+  barterMode = false,
 } = Astro.props;
 ---
 
@@ -64,6 +66,27 @@ const {
       <textarea id="message" name="message" required rows="5" placeholder="نام کالا، مقدار مورد نیاز یا ظرفیت عرضه، مشخصات فنی، محل تحویل و شرایط مدنظر را بنویسید..." class="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm leading-7 text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"></textarea>
     </div>
 
+    <section class="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-4 sm:p-5">
+      <label for="inquiry-barter-enabled" class="flex cursor-pointer items-start gap-3 text-sm font-extrabold text-[#102b4d]">
+        <input id="inquiry-barter-enabled" name="barter_enabled" type="checkbox" value="true" checked={barterMode} class="mt-1 h-5 w-5 rounded border-slate-300 text-orange-600 focus:ring-orange-500" />
+        <span>امکان تهاتر کالا به کالا هم دارم
+          <span class="mt-1 block text-xs font-normal leading-6 text-slate-600">اگر آماده‌اید کالای خود را با کالا یا خدمات موردنیاز مبادله کنید، این گزینه را فعال کنید.</span>
+        </span>
+      </label>
+      <div id="inquiry-barter-fields" hidden={!barterMode} class="mt-4 grid gap-4 border-t border-amber-200 pt-4">
+        <label for="inquiry-barter-product" class="block text-sm font-extrabold text-slate-800">چه کالایی می‌خواهید دریافت کنید یا برای تهاتر عرضه می‌کنید؟
+          <input id="inquiry-barter-product" name="barter_product" maxlength="180" disabled={!barterMode} required={barterMode} placeholder="مثلاً مواد اولیه پلیمری در برابر محصول کشاورزی" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+        </label>
+        <label for="inquiry-barter-terms" class="block text-sm font-extrabold text-slate-800">مدل تهاتر
+          <select id="inquiry-barter-terms" name="barter_terms" disabled={!barterMode} class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
+            <option value="full">تهاتر کامل کالا با کالا</option>
+            <option value="partial">تهاتر بخشی از ارزش + مابه‌التفاوت نقدی</option>
+            <option value="negotiable">قابل مذاکره پس از ارزیابی کالاها</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
     <div class="rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3 text-xs leading-6 text-blue-900">
       <span class="font-extrabold">محرمانگی اطلاعات:</span>
       اطلاعات تماس برای بررسی درخواست استفاده می‌شود و در آگهی عمومی نمایش داده نخواهد شد.
@@ -82,6 +105,18 @@ const {
 
 <script>
   const inquiryForm = document.querySelector<HTMLFormElement>("#inquiry-form");
+  const barterToggle = document.querySelector<HTMLInputElement>("#inquiry-barter-enabled");
+  const barterFields = document.querySelector<HTMLElement>("#inquiry-barter-fields");
+  const barterProduct = document.querySelector<HTMLInputElement>("#inquiry-barter-product");
+  const barterTerms = document.querySelector<HTMLSelectElement>("#inquiry-barter-terms");
+  const syncBarterFields = () => {
+    const enabled = Boolean(barterToggle?.checked);
+    if (barterFields) barterFields.hidden = !enabled;
+    if (barterProduct) { barterProduct.disabled = !enabled; barterProduct.required = enabled; }
+    if (barterTerms) barterTerms.disabled = !enabled;
+  };
+  barterToggle?.addEventListener("change", syncBarterFields);
+  syncBarterFields();
   inquiryForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!inquiryForm.reportValidity()) return;
@@ -94,6 +129,11 @@ const {
       `نوع درخواست: ${String(values.get("inquiry_type") || "") === "buyer" ? "خریدار" : "تأمین‌کننده"}`,
       "شرح درخواست:",
       String(values.get("message") || ""),
+      `تهاتر کالا به کالا: ${values.get("barter_enabled") === "true" ? "بله" : "خیر"}`,
+      ...(values.get("barter_enabled") === "true" ? [
+        `کالای موردنظر برای تهاتر: ${String(values.get("barter_product") || "")}`,
+        `مدل تهاتر: ${String(values.get("barter_terms") || "") === "full" ? "کامل" : String(values.get("barter_terms") || "") === "partial" ? "بخشی + مابه‌التفاوت نقدی" : "قابل مذاکره"}`,
+      ] : []),
     ];
     const target = inquiryForm.dataset.whatsapp;
     const status = document.querySelector<HTMLElement>("#inquiry-form-status");
