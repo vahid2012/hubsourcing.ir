@@ -163,19 +163,16 @@ const homeJsonLd = {
   jsonld={homeJsonLd}
 >
   <main class="home-commercial overflow-hidden bg-white text-slate-900">
-    <section aria-label="اطلاعیه ویژه خدمات تهاتر" class="mx-auto mt-4 w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
-      <a href="/barter/" class="group relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-amber-300/70 bg-gradient-to-l from-[#102b4d] via-[#173d61] to-[#7c431b] p-4 text-white shadow-[0_12px_32px_rgba(16,43,77,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(16,43,77,.22)] sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
-        <span aria-hidden="true" class="pointer-events-none absolute -left-8 -top-12 h-36 w-36 rounded-full border border-white/10"></span>
-        <span class="relative flex items-start gap-3">
-          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-300 text-2xl text-[#102b4d]" aria-hidden="true">⇄</span>
-          <span>
-            <span class="block text-xs font-black tracking-wide text-amber-200">اطلاعیه ویژه هاب‌سورسینگ</span>
-            <strong class="mt-1 block text-base font-black sm:text-lg">خدمات بروکری و تهاتر کالا؛ ارتباط مستقیم فرصت‌های تجاری</strong>
-            <span class="mt-1 block text-xs leading-6 text-blue-100 sm:text-sm">ثبت درخواست اولیه رایگان است. در صورت نهایی‌شدن معامله، کمیسیون بروکری هر طرف جداگانه ۱۰٪ ارزش توافق‌شده سهم همان طرف خواهد بود.</span>
-          </span>
-        </span>
-        <span class="relative inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-amber-300 px-5 py-2 text-sm font-black text-[#102b4d] transition group-hover:bg-amber-200">جزئیات و ثبت درخواست <span class="ms-2" aria-hidden="true">←</span></span>
+    <section aria-label="تهاتر کالا با کالا" class="mx-auto mt-4 w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
+      <a href="/barter/" class="home-barter-flash group flex min-h-14 items-center justify-center rounded-2xl border border-amber-300 bg-gradient-to-l from-[#102b4d] to-[#8a4b1d] px-5 py-3 text-center text-lg font-black text-white shadow-lg transition hover:brightness-110 sm:text-xl">
+        <span aria-hidden="true" class="me-3 inline-block h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+        <span>تهاتر کالا با کالا</span>
       </a>
+      <style>
+        .home-barter-flash{animation:home-barter-blink 1.15s ease-in-out infinite}
+        @keyframes home-barter-blink{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.48;filter:brightness(1.35)}}
+        @media(prefers-reduced-motion:reduce){.home-barter-flash{animation:none}}
+      </style>
     </section>
 
     <section id="franchise-opportunities" class="mx-auto mt-8 hidden max-w-[1360px] px-4 sm:px-6 lg:px-8" aria-labelledby="franchise-title">
