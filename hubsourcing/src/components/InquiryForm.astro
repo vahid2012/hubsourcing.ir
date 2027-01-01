@@ -132,6 +132,10 @@ const {
   const syncBarterFields = () => {
     const enabled = Boolean(barterToggle?.checked);
     if (barterFields) barterFields.hidden = !enabled;
+    barterFields?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea").forEach((field) => {
+      field.disabled = !enabled;
+      if (field.name === "barter_offer" || field.name === "barter_want") field.required = enabled;
+    });
     if (barterProduct) { barterProduct.disabled = !enabled; barterProduct.required = enabled; }
     if (barterTerms) barterTerms.disabled = !enabled;
   };
