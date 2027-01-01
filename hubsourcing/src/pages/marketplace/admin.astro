@@ -68,6 +68,7 @@ const description = 'پنل خصوصی بررسی و مدیریت آگهی‌ه�
           ['شناسه', item.id], ['تاریخ انتشار', item.status === 'approved' && item.reviewed_at ? new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date(item.reviewed_at.includes('Z') || /[+-]\d\d:\d\d$/.test(item.reviewed_at) ? item.reviewed_at : item.reviewed_at.replace(' ', 'T') + 'Z')) : '—'], ['ثبت‌کننده', item.contact_name], ['شرکت', item.company || '—'],
           ['نوع فروشنده', item.supplier_type === 'manufacturer' ? 'تولیدکننده' : item.supplier_type === 'supplier' ? 'تأمین‌کننده' : '—'],
           ['کشور / شهر', [item.country, item.city].filter(Boolean).join(' / ')], ['مقدار', [item.quantity, item.unit].filter(Boolean).join(' ') || '—'],
+          ['امکان تهاتر', item.barter_enabled ? 'بله' : 'خیر'], ['کالای پیشنهادی برای تهاتر', item.barter_enabled ? (item.barter_product || '—') : '—'], ['شرایط تهاتر', item.barter_terms === 'full' ? 'تهاتر کامل کالا با کالا' : item.barter_terms === 'partial' ? 'تهاتر بخشی + مابه‌التفاوت نقدی' : item.barter_terms === 'negotiable' ? 'قابل مذاکره' : '—'],
           ['تلفن', item.phone], ['واتساپ', item.whatsapp_phone], ['ایمیل', item.email || '—'], ['شرایط قیمت', item.price_terms || '—']
         ];
         for (const [label, value] of rows) details.append(el('p', '', label + ': ' + value));

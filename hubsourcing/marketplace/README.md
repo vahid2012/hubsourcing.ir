@@ -16,7 +16,7 @@
 - `/marketplace/admin/`: Persian moderation dashboard (requires the Worker API route and `ADMIN_TOKEN`).
 
 ## Data model
-Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also apply migrations `0002_add_whatsapp_phone.sql`, `0003_add_supplier_type_country_city.sql` and `0004_submission_rate_limits.sql`. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
+Apply `schema.sql` to a Cloudflare D1 database. Existing databases must also apply migrations `0002_add_whatsapp_phone.sql`, `0003_add_supplier_type_country_city.sql`, `0004_submission_rate_limits.sql`, `0005_add_country_code.sql` and `0008_add_listing_barter.sql`. Contact data is stored in the private D1 table and excluded from public SELECT responses. Keep admin credentials in Worker secrets, never in Git.
 
 ## Deployment prerequisites
 
