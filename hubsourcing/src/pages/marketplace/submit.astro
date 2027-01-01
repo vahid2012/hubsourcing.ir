@@ -2,7 +2,6 @@
 import Layout from '../../layouts/Layout.astro';
 const title = 'ثبت آگهی خرید یا فروش عمده | هاب‌سورسینگ';
 const description = 'ثبت رایگان درخواست خرید یا پیشنهاد فروش عمده بدون ساخت حساب کاربری.';
-const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
 ---
 <Layout title={title} description={description} canonical="https://hubsourcing.ir/marketplace/submit/">
   <main class="min-h-screen bg-gradient-to-br from-slate-100 via-white to-orange-50 px-4 py-10 text-slate-900 sm:py-14">
@@ -106,7 +105,7 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
             با ذخیره و استفاده از اطلاعات تماس برای بررسی آگهی و پیگیری درخواست توسط هاب‌سورسینگ موافقم.
           </label>
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden"/>
-          {turnstileSiteKey ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="listing_submit" data-appearance="interaction-only"></div> : <p class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">ثبت آگهی تا زمان تنظیم تأیید امنیتی فعال نیست.</p>}
+          <p class="text-xs text-slate-500">ثبت آگهی بدون کپچا؛ سامانه همچنان محدودیت ارسال و بررسی اطلاعات را اعمال می‌کند.</p>
           <button type="submit" class="w-full rounded-xl bg-[#071B36] px-6 py-4 font-extrabold text-white hover:bg-[#12365f]">ارسال برای بررسی</button>
           <p id="form-status" role="status" aria-live="polite" class="text-sm leading-7 text-slate-600"></p>
         </form>
@@ -246,15 +245,12 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       payload.barter_enabled = barterEnabled.checked;
       payload.barter_product = barterEnabled.checked ? barterProduct.value.trim() : '';
       payload.barter_terms = barterEnabled.checked ? barterTerms.value : '';
-      payload.turnstileToken = formData.get('cf-turnstile-response') || '';
       payload.consent = formData.get('consent') === 'on';
-      if (!payload.turnstileToken) { status!.textContent = 'لطفاً ابتدا تأیید امنیتی را تکمیل کنید.'; showNotice('برای جلوگیری از ارسال خودکار، لطفاً تأیید امنیتی را تکمیل کنید.', 'error'); button.disabled = false; button.textContent = 'ارسال برای بررسی'; return; }
       try {
         const response = await fetch('/api/listings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'ارسال درخواست انجام نشد.');
         form.reset();
-        (window as any).turnstile?.reset();
         syncSupplierType();
         syncBarterFields();
         syncCountry();
@@ -272,7 +268,6 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
           status!.append(document.createTextNode(' برای اطلاع مدیر از ثبت آگهی، شماره واتساپ مدیر هنوز در سامانه تنظیم نشده است.'));
         }
       } catch (error) {
-        (window as any).turnstile?.reset();
         status!.textContent = error instanceof Error ? error.message : 'خطا در ارسال. لطفاً بعداً تلاش کنید.';
         showNotice(status!.textContent || 'خطا در ارسال. لطفاً بعداً تلاش کنید.', 'error');
       } finally {
@@ -281,7 +276,6 @@ const turnstileSiteKey = '0x4AAAAAAHFDdYyZgpqMs6Br';
       }
     });
   </script>
-  {turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   <style is:global>
     @keyframes marketplaceFormEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     #listing-form > * { animation: marketplaceFormEnter .45s ease both; }
