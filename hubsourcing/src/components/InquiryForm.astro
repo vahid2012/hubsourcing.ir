@@ -74,9 +74,29 @@ const {
         </span>
       </label>
       <div id="inquiry-barter-fields" hidden={!barterMode} class="mt-4 grid gap-4 border-t border-amber-200 pt-4">
-        <label for="inquiry-barter-product" class="block text-sm font-extrabold text-slate-800">چه کالایی می‌خواهید دریافت کنید یا برای تهاتر عرضه می‌کنید؟
-          <input id="inquiry-barter-product" name="barter_product" maxlength="180" disabled={!barterMode} required={barterMode} placeholder="مثلاً مواد اولیه پلیمری در برابر محصول کشاورزی" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
-        </label>
+        {!barterMode && <label for="inquiry-barter-product" class="block text-sm font-extrabold text-slate-800">کالای پیشنهادی یا موردنیاز برای تهاتر
+          <input id="inquiry-barter-product" name="barter_product" maxlength="180" disabled={!barterMode} required={barterMode} placeholder="مثلاً مواد اولیه پلیمری یا محصول کشاورزی" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+        </label>}
+        {barterMode && <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm font-extrabold text-slate-800">کالایی که برای مبادله عرضه می‌کنید <span class="text-rose-500">*</span>
+            <input name="barter_offer" required maxlength="180" placeholder="نام کالا، برند، گرید، کیفیت و مشخصات" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+          <label class="block text-sm font-extrabold text-slate-800">کالایی که در مقابل نیاز دارید <span class="text-rose-500">*</span>
+            <input name="barter_want" required maxlength="180" placeholder="نام دقیق کالا یا خدمت موردنیاز" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+          <label class="block text-sm font-extrabold text-slate-800">مقدار کالای قابل عرضه
+            <input name="barter_quantity" maxlength="100" placeholder="مثلاً ۲۰ تن، ۵۰۰ عدد یا ظرفیت ماهانه" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+          <label class="block text-sm font-extrabold text-slate-800">ارزش تقریبی یا مبنای قیمت‌گذاری
+            <input name="barter_value" maxlength="120" placeholder="مثلاً توافقی یا حدود ۲ میلیارد تومان" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+          <label class="block text-sm font-extrabold text-slate-800">شهر و محل تحویل
+            <input name="barter_location" maxlength="120" placeholder="مثلاً تهران، انبار شهرک صنعتی..." class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+          <label class="block text-sm font-extrabold text-slate-800">زمان و شرایط تحویل
+            <input name="barter_delivery" maxlength="160" placeholder="مثلاً آماده تحویل، تحویل مرحله‌ای یا پس از سفارش" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </label>
+        </div>}
         <label for="inquiry-barter-terms" class="block text-sm font-extrabold text-slate-800">مدل تهاتر
           <select id="inquiry-barter-terms" name="barter_terms" disabled={!barterMode} class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
             <option value="full">تهاتر کامل کالا با کالا</option>
@@ -131,7 +151,12 @@ const {
       String(values.get("message") || ""),
       `تهاتر کالا به کالا: ${values.get("barter_enabled") === "true" ? "بله" : "خیر"}`,
       ...(values.get("barter_enabled") === "true" ? [
-        `کالای موردنظر برای تهاتر: ${String(values.get("barter_product") || "")}`,
+        `کالای قابل عرضه: ${String(values.get("barter_offer") || values.get("barter_product") || "در توضیحات درخواست")}`,
+        `کالای موردنیاز: ${String(values.get("barter_want") || "در توضیحات درخواست")}`,
+        `مقدار قابل عرضه: ${String(values.get("barter_quantity") || "اعلام نشده")}`,
+        `ارزش تقریبی: ${String(values.get("barter_value") || "نیازمند مذاکره")}`,
+        `محل تحویل: ${String(values.get("barter_location") || "اعلام نشده")}`,
+        `زمان/شرایط تحویل: ${String(values.get("barter_delivery") || "قابل مذاکره")}`,
         `مدل تهاتر: ${String(values.get("barter_terms") || "") === "full" ? "کامل" : String(values.get("barter_terms") || "") === "partial" ? "بخشی + مابه‌التفاوت نقدی" : "قابل مذاکره"}`,
       ] : []),
     ];
