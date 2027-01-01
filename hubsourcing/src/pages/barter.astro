@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+
+const title = 'تهاتر کالا و مبادله کالا به کالا | بازار تهاتر B2B ایران | هاب‌سورسینگ';
+const description = 'بدون پرداخت کامل نقدی، برای تهاتر کالا با کالا در ایران درخواست ثبت کنید. معرفی کالای قابل عرضه، کالای موردنیاز، ارزش تقریبی، شرایط تسویه و هماهنگی مذاکره تجاری با هاب‌سورسینگ.';
+const canonical = 'https://hubsourcing.ir/barter/';
+const faqs = [
+  { q: 'تهاتر کالا به کالا چیست؟', a: 'تهاتر یعنی مبادله مستقیم تمام یا بخشی از ارزش یک کالا یا خدمت با کالای یا خدمت دیگر، بر اساس توافق طرفین و ارزیابی مشخصات و ارزش روز.' },
+  { q: 'آیا تهاتر حتماً باید بدون پرداخت پول باشد؟', a: 'خیر. می‌توان کل معامله را تهاتر کرد یا بخشی از ارزش را با کالا و مابه‌التفاوت را نقدی تسویه کرد؛ مدل نهایی باید شفاف و مکتوب توافق شود.' },
+  { q: 'چه کالاهایی برای تهاتر قابل معرفی هستند؟', a: 'محصولات کشاورزی و غذایی، مواد اولیه، محصولات پتروشیمی، فلزات، ماشین‌آلات، تجهیزات، مصالح، کالاهای مصرفی و بسیاری از محصولات مجاز قابل بررسی هستند. امکان هر معامله به کیفیت، اسناد، مقررات و شرایط طرفین بستگی دارد.' },
+  { q: 'پس از ثبت درخواست چه اتفاقی می‌افتد؟', a: 'اطلاعات اولیه بررسی می‌شود؛ در صورت تناسب، برای تکمیل مشخصات، ارزش‌گذاری اولیه، بررسی اسناد و هماهنگی مذاکره با طرف مقابل تماس گرفته خواهد شد. ثبت فرم به معنی تضمین انجام معامله نیست.' },
+  { q: 'چگونه از ریسک معامله تهاتری کم کنیم؟', a: 'هویت و اختیار طرف معامله را بررسی کنید، نمونه و کیفیت کالا را بسنجید، ارزش‌گذاری مستقل بگیرید، هزینه حمل و مالیات و مجوزها را روشن کنید و قرارداد مکتوب با زمان‌بندی و شیوه تحویل تنظیم کنید.' },
+];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description, inLanguage: 'fa-IR', about: { '@type': 'Thing', name: 'تهاتر کالا و مبادله کالا به کالا' } },
+    { '@type': 'Service', name: 'خدمات معرفی و هماهنگی تهاتر کالا', serviceType: 'B2B barter exchange facilitation', provider: { '@type': 'Organization', name: 'HubSourcing', url: 'https://hubsourcing.ir/' }, areaServed: { '@type': 'Country', name: 'Iran' }, url: canonical, description },
+    { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) },
+  ],
+};
+---
+<Layout title={title} description={description} canonical={canonical} jsonld={jsonld}>
+  <Breadcrumbs crumbs={[{ label: 'خانه', href: '/' }, { label: 'تهاتر کالا' }]} />
+  <main class="barter-page overflow-hidden bg-[#f5f7fb] text-slate-900">
+    <section class="barter-hero relative isolate overflow-hidden bg-[#071b36] text-white">
+      <div aria-hidden="true" class="barter-orb barter-orb-one"></div><div aria-hidden="true" class="barter-orb barter-orb-two"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:py-24">
+        <div class="barter-reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-200/40 bg-amber-300/10 px-4 py-2 text-xs font-black text-amber-200"><span class="barter-pulse-dot"></span> فرصت ویژه همکاری تجاری · بازار تهاتر ایران</span>
+          <h1 class="mt-6 text-3xl font-black leading-[1.8] sm:text-4xl lg:text-5xl">وقتی فروش نقدی سخت است، <span class="text-amber-300">کالا را با کالا</span> معامله کنید.</h1>
+          <p class="mt-5 max-w-2xl text-sm leading-9 text-blue-100 sm:text-base">کالای قابل عرضه‌تان را به کالای موردنیاز کسب‌وکارتان تبدیل کنید. هاب‌سورسینگ بستری برای معرفی فرصت‌های تهاتر، دریافت پیشنهاد و شروع مذاکره میان تولیدکنندگان، تأمین‌کنندگان و خریداران عمده فراهم می‌کند.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#barter-request" class="rounded-xl bg-gradient-to-l from-amber-400 to-orange-500 px-6 py-4 text-sm font-black text-[#102b4d] shadow-xl shadow-orange-950/20 transition hover:-translate-y-1">ثبت درخواست تهاتر رایگان ←</a>
+            <a href="/marketplace/?barter=1" class="rounded-xl border border-white/25 bg-white/10 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/15">مشاهده آگهی‌های بازار</a>
+          </div>
+          <p class="mt-4 text-xs leading-6 text-blue-200/75">ثبت درخواست رایگان است؛ انجام معامله، قیمت‌گذاری و پذیرش کالا منوط به توافق و بررسی مستقل طرفین است.</p>
+        </div>
+        <div class="barter-visual relative mx-auto w-full max-w-lg" aria-label="نمای مفهومی مبادله دو کالا">
+          <div class="barter-exchange-card rounded-[2rem] border border-white/15 bg-white/[.08] p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
+              <div class="rounded-2xl border border-amber-200/25 bg-amber-200/10 p-4"><span class="text-4xl">🌾</span><p class="mt-3 text-sm font-extrabold">کالای قابل عرضه</p><p class="mt-1 text-[11px] text-blue-100">محصول یا ظرفیت مازاد</p></div>
+              <span class="text-3xl text-amber-300">⇄</span>
+              <div class="rounded-2xl border border-cyan-200/25 bg-cyan-200/10 p-4"><span class="text-4xl">🏭</span><p class="mt-3 text-sm font-extrabold">کالای موردنیاز</p><p class="mt-1 text-[11px] text-blue-100">مواد اولیه یا تجهیزات</p></div>
+            </div>
+            <div class="mt-5 rounded-xl border border-white/10 bg-[#071b36]/60 p-4 text-center"><p class="text-xs font-bold text-amber-200">یک معامله هوشمندانه</p><p class="mt-2 text-sm leading-7 text-blue-100">ارزش‌گذاری شفاف · توافق روشن · تحویل قابل پیگیری</p></div>
+          </div>
+          <span class="absolute -bottom-4 -left-2 rounded-xl border border-amber-200/30 bg-amber-300 px-4 py-3 text-xs font-black text-[#102b4d] shadow-xl">B2B BARTER MARKET</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div class="mx-auto mb-10 max-w-3xl text-center"><p class="text-xs font-black tracking-widest text-orange-600">WHY BARTER EXCHANGE</p><h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">تهاتر چه کمکی به کسب‌وکار شما می‌کند؟</h2><p class="mt-3 text-sm leading-8 text-slate-600">وقتی نقدینگی محدود است یا بخشی از موجودی به‌سختی به فروش می‌رسد، مبادله حساب‌شده می‌تواند مسیر تازه‌ای برای تأمین نیاز و گردش موجودی ایجاد کند.</p></div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="barter-benefit"><span>💧</span><h3>مدیریت نقدینگی</h3><p>امکان تأمین بخشی از نیاز بدون پرداخت کامل نقدی، در صورت توافق طرفین.</p></article>
+        <article class="barter-benefit"><span>📦</span><h3>تبدیل موجودی به نیاز</h3><p>برای کالا یا ظرفیت فروش‌نرفته، فرصت مبادله با کالای کاربردی‌تر پیدا کنید.</p></article>
+        <article class="barter-benefit"><span>🤝</span><h3>همکاری B2B تازه</h3><p>با تولیدکنندگان، عمده‌فروشان و تأمین‌کنندگان حوزه‌های دیگر ارتباط بگیرید.</p></article>
+        <article class="barter-benefit"><span>⚖️</span><h3>توافق منعطف</h3><p>تهاتر کامل یا ترکیب کالا و مابه‌التفاوت نقدی را مذاکره کنید.</p></article>
+      </div>
+    </section>
+
+    <section class="border-y border-slate-200 bg-white py-14 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto mb-10 max-w-3xl text-center"><p class="text-xs font-black tracking-widest text-orange-600">HOW IT WORKS</p><h2 class="mt-3 text-2xl font-black text-[#102b4d] sm:text-3xl">فرآیند تهاتر در هاب‌سورسینگ</h2></div>
+        <ol class="grid gap-4 md:grid-cols-4">
+          <li class="barter-step"><b>۰۱</b><h3>معرفی کالای شما</h3><p>نوع، مقدار، کیفیت، محل تحویل و مدارک کالا را اعلام کنید.</p></li>
+          <li class="barter-step"><b>۰۲</b><h3>اعلام کالای درخواستی</h3><p>دقیق بنویسید چه کالا یا خدمتی و با چه شرایطی نیاز دارید.</p></li>
+          <li class="barter-step"><b>۰۳</b><h3>بررسی و مذاکره</h3><p>تناسب درخواست‌ها، ارزش تقریبی و شرایط تحویل بررسی و مذاکره می‌شود.</p></li>
+          <li class="barter-step"><b>۰۴</b><h3>توافق و قرارداد</h3><p>پس از راستی‌آزمایی و توافق، جزئیات در قرارداد مستقل ثبت می‌شود.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8 lg:py-20" id="barter-request">
+      <div class="barter-reveal">
+        <p class="text-xs font-black tracking-widest text-orange-600">START A BARTER REQUEST</p>
+        <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">فرصت تهاتر خود را ثبت کنید</h2>
+        <p class="mt-4 text-sm leading-8 text-slate-600">فرم را تا حد امکان دقیق تکمیل کنید تا بتوانیم درخواست شما را بهتر دسته‌بندی و برای مذاکره اولیه آماده کنیم.</p>
+        <ul class="mt-6 space-y-3 text-sm leading-7 text-slate-700">
+          <li>✓ نام و مشخصات فنی دقیق هر دو کالا</li><li>✓ مقدار، واحد، کیفیت و زمان آماده تحویل</li><li>✓ ارزش تقریبی و مبنای قیمت‌گذاری</li><li>✓ شهر مبدأ، مقصد و شرایط حمل</li><li>✓ امکان تهاتر کامل یا پرداخت مابه‌التفاوت</li>
+        </ul>
+        <div class="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-xs leading-7 text-amber-950"><b>نکته مهم:</b> پیش از تحویل یا پرداخت، هویت طرف مقابل، مالکیت و اصالت کالا، کیفیت، اسناد، هزینه‌های حمل و مجوزها را بررسی کنید. هاب‌سورسینگ جایگزین ارزیاب مستقل، مشاور حقوقی یا قرارداد رسمی نیست.</div>
+      </div>
+      <div class="min-w-0"><InquiryForm formTitle="فرم تخصصی درخواست تهاتر کالا" formDescription="اطلاعات تماس و شرح مبادله پیشنهادی را وارد کنید. پس از ارسال، متن درخواست برای هماهنگی اولیه در واتساپ آماده می‌شود." buttonLabel="ارسال درخواست تهاتر" barterMode={true} /></div>
+    </section>
+
+    <section class="bg-[#0b2345] py-14 text-white">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><h2 class="text-center text-2xl font-black">پیش از توافق نهایی، این موارد را مکتوب کنید</h2><div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="barter-check">ارزش‌گذاری و مبنای قیمت هر دو کالا</div><div class="barter-check">استاندارد، کیفیت و نمونه مورد تأیید</div><div class="barter-check">مقدار دقیق و تلورانس کسری یا ضایعات</div><div class="barter-check">هزینه حمل، بیمه، مالیات و مجوزها</div><div class="barter-check">زمان، محل و ترتیب تحویل</div><div class="barter-check">وجه تضمین، ضمانت اجرا و حل اختلاف</div>
+      </div></div>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20"><h2 class="text-center text-2xl font-black text-[#102b4d]">سؤالات متداول درباره تهاتر کالا</h2><div class="mt-8 space-y-3">{faqs.map((faq) => <details class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm open:border-amber-300"><summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-extrabold text-slate-900">{faq.q}<span class="text-xl text-orange-600 transition group-open:rotate-45">+</span></summary><p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">{faq.a}</p></details>)}</div></section>
+  </main>
+  <style>
+    .barter-orb{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.12);border-radius:9999rem;pointer-events:none}.barter-orb-one{width:34rem;height:34rem;top:-18rem;right:-8rem;background:radial-gradient(circle,rgba(245,158,11,.14),transparent 68%);animation:barter-drift 14s ease-in-out infinite alternate}.barter-orb-two{width:25rem;height:25rem;bottom:-15rem;left:-8rem;background:radial-gradient(circle,rgba(34,211,238,.13),transparent 70%);animation:barter-drift 18s ease-in-out infinite alternate-reverse}
+    .barter-pulse-dot{width:.5rem;height:.5rem;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 5px rgba(251,191,36,.15);animation:barter-pulse 1.8s ease-in-out infinite}
+    .barter-benefit{border:1px solid #e2e8f0;border-radius:1.25rem;background:white;padding:1.4rem;box-shadow:0 8px 25px rgba(15,35,69,.045);transition:transform .25s,border-color .25s,box-shadow .25s}.barter-benefit:hover{transform:translateY(-5px);border-color:#f3c76c;box-shadow:0 16px 35px rgba(15,35,69,.1)}.barter-benefit>span{font-size:1.8rem}.barter-benefit h3{margin-top:1rem;font-weight:900;color:#102b4d}.barter-benefit p{margin-top:.55rem;color:#64748b;font-size:.82rem;line-height:2}
+    .barter-step{position:relative;border:1px solid #e2e8f0;border-radius:1.25rem;background:#f8fafc;padding:1.35rem}.barter-step>b{display:grid;width:2.5rem;height:2.5rem;place-items:center;border-radius:.8rem;background:#102b4d;color:#fbbf24;font-size:.85rem}.barter-step h3{margin-top:1rem;font-weight:900;color:#102b4d}.barter-step p{margin-top:.5rem;color:#64748b;font-size:.8rem;line-height:2}
+    .barter-check{border:1px solid rgba(255,255,255,.13);border-radius:1rem;background:rgba(255,255,255,.07);padding:1rem;font-size:.85rem;line-height:1.9}.barter-check:before{content:'✓';display:inline-grid;width:1.5rem;height:1.5rem;place-items:center;margin-inline-end:.55rem;border-radius:50%;background:rgba(251,191,36,.18);color:#fcd34d;font-weight:900}
+    .barter-reveal{animation:barter-rise .7s both}.barter-visual{animation:barter-rise .85s .12s both}.barter-exchange-card{animation:barter-float 5s ease-in-out infinite}
+    @keyframes barter-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes barter-drift{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-24px,18px,0) scale(1.08)}}@keyframes barter-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes barter-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+    @media(prefers-reduced-motion:reduce){.barter-reveal,.barter-visual,.barter-exchange-card,.barter-orb,.barter-pulse-dot{animation:none!important}.barter-benefit{transition:none}}
+  </style>
+</Layout>
