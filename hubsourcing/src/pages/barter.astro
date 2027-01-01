@@ -4,20 +4,24 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 
 const title = 'تهاتر کالا و مبادله کالا به کالا | بازار تهاتر B2B ایران | هاب‌سورسینگ';
-const description = 'بدون پرداخت کامل نقدی، برای تهاتر کالا با کالا در ایران درخواست ثبت کنید. معرفی کالای قابل عرضه، کالای موردنیاز، ارزش تقریبی، شرایط تسویه و هماهنگی مذاکره تجاری با هاب‌سورسینگ.';
+const description = 'راهنمای تهاتر کالا به کالا در ایران برای تولیدکنندگان، عمده‌فروشان و تأمین‌کنندگان؛ ثبت پیشنهاد، تعیین ارزش و مبنای قیمت‌گذاری، شرایط تحویل و شروع مذاکره B2B در هاب‌سورسینگ.';
 const canonical = 'https://hubsourcing.ir/barter/';
 const faqs = [
   { q: 'تهاتر کالا به کالا چیست؟', a: 'تهاتر یعنی مبادله مستقیم تمام یا بخشی از ارزش یک کالا یا خدمت با کالای یا خدمت دیگر، بر اساس توافق طرفین و ارزیابی مشخصات و ارزش روز.' },
   { q: 'آیا تهاتر حتماً باید بدون پرداخت پول باشد؟', a: 'خیر. می‌توان کل معامله را تهاتر کرد یا بخشی از ارزش را با کالا و مابه‌التفاوت را نقدی تسویه کرد؛ مدل نهایی باید شفاف و مکتوب توافق شود.' },
   { q: 'چه کالاهایی برای تهاتر قابل معرفی هستند؟', a: 'محصولات کشاورزی و غذایی، مواد اولیه، محصولات پتروشیمی، فلزات، ماشین‌آلات، تجهیزات، مصالح، کالاهای مصرفی و بسیاری از محصولات مجاز قابل بررسی هستند. امکان هر معامله به کیفیت، اسناد، مقررات و شرایط طرفین بستگی دارد.' },
   { q: 'پس از ثبت درخواست چه اتفاقی می‌افتد؟', a: 'اطلاعات اولیه بررسی می‌شود؛ در صورت تناسب، برای تکمیل مشخصات، ارزش‌گذاری اولیه، بررسی اسناد و هماهنگی مذاکره با طرف مقابل تماس گرفته خواهد شد. ثبت فرم به معنی تضمین انجام معامله نیست.' },
+  { q: 'ارزش کالاها در تهاتر چگونه تعیین می‌شود؟', a: 'برای هر دو طرف معامله باید ارزش قابل مقایسه تعیین شود. مبنا می‌تواند قیمت روز بازار، نرخ رسمی یا مرجع معاملاتی معتبر، پیش‌فاکتور، فاکتور فروش یا ارزیابی مستقل باشد. تاریخ قیمت، واحد اندازه‌گیری، کیفیت، هزینه حمل و مالیات باید مشخص شود.' },
+  { q: 'آیا می‌توان بخشی از معامله را نقدی تسویه کرد؟', a: 'بله. طرفین می‌توانند بخشی از ارزش را با کالا و مابه‌التفاوت را با وجه نقد تسویه کنند. مبلغ، زمان پرداخت و روش محاسبه مابه‌التفاوت باید در توافق مکتوب درج شود.' },
+  { q: 'چه اطلاعاتی برای پیشنهاد تهاتر لازم است؟', a: 'نوع و مشخصات فنی کالای قابل عرضه، مقدار و کیفیت، کالای موردنیاز، ارزش تقریبی یا مبنای قیمت‌گذاری، محل و زمان تحویل و اطلاعات تماس کسب‌وکار را آماده کنید.' },
   { q: 'چگونه از ریسک معامله تهاتری کم کنیم؟', a: 'هویت و اختیار طرف معامله را بررسی کنید، نمونه و کیفیت کالا را بسنجید، ارزش‌گذاری مستقل بگیرید، هزینه حمل و مالیات و مجوزها را روشن کنید و قرارداد مکتوب با زمان‌بندی و شیوه تحویل تنظیم کنید.' },
 ];
 const jsonld = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description, inLanguage: 'fa-IR', about: { '@type': 'Thing', name: 'تهاتر کالا و مبادله کالا به کالا' } },
-    { '@type': 'Service', name: 'خدمات معرفی و هماهنگی تهاتر کالا', serviceType: 'B2B barter exchange facilitation', provider: { '@type': 'Organization', name: 'HubSourcing', url: 'https://hubsourcing.ir/' }, areaServed: { '@type': 'Country', name: 'Iran' }, url: canonical, description },
+    { '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description, inLanguage: 'fa-IR', dateModified: '2027-01-01', mainEntity: { '@id': canonical + '#service' }, about: [{ '@type': 'Thing', name: 'تهاتر کالا' }, { '@type': 'Thing', name: 'مبادله کالا به کالا' }, { '@type': 'Thing', name: 'بازار B2B ایران' }] },
+    { '@type': 'Service', '@id': canonical + '#service', name: 'معرفی و هماهنگی فرصت‌های تهاتر کالا', serviceType: 'B2B barter exchange facilitation', provider: { '@type': 'Organization', name: 'HubSourcing', url: 'https://hubsourcing.ir/' }, areaServed: { '@type': 'Country', name: 'Iran' }, audience: { '@type': 'BusinessAudience', audienceType: 'تولیدکنندگان، تأمین‌کنندگان، خریداران و عمده‌فروشان' }, url: canonical, description },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://hubsourcing.ir/' }, { '@type': 'ListItem', position: 2, name: 'تهاتر کالا', item: canonical }] },
     { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })) },
   ],
 };
@@ -30,8 +34,8 @@ const jsonld = {
       <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:py-24">
         <div class="barter-reveal">
           <span class="inline-flex items-center gap-2 rounded-full border border-amber-200/40 bg-amber-300/10 px-4 py-2 text-xs font-black text-amber-200"><span class="barter-pulse-dot"></span> فرصت ویژه همکاری تجاری · بازار تهاتر ایران</span>
-          <h1 class="mt-6 text-3xl font-black leading-[1.8] sm:text-4xl lg:text-5xl">وقتی فروش نقدی سخت است، <span class="text-amber-300">کالا را با کالا</span> معامله کنید.</h1>
-          <p class="mt-5 max-w-2xl text-sm leading-9 text-blue-100 sm:text-base">کالای قابل عرضه‌تان را به کالای موردنیاز کسب‌وکارتان تبدیل کنید. هاب‌سورسینگ بستری برای معرفی فرصت‌های تهاتر، دریافت پیشنهاد و شروع مذاکره میان تولیدکنندگان، تأمین‌کنندگان و خریداران عمده فراهم می‌کند.</p>
+          <h1 class="mt-6 text-3xl font-black leading-[1.55] sm:text-4xl sm:leading-[1.5] lg:text-5xl">وقتی فروش نقدی سخت است، <span class="text-amber-300">کالا را با کالا</span> معامله کنید.</h1>
+          <p class="mt-5 max-w-2xl text-base leading-8 text-blue-100 sm:text-lg sm:leading-9">تهاتر کالا یعنی مبادله تمام یا بخشی از ارزش کالا یا خدمات با کالای موردنیاز، بر پایه ارزش‌گذاری روشن و توافق دو طرف. هاب‌سورسینگ به کسب‌وکارها کمک می‌کند پیشنهاد تهاتر خود را معرفی کنند و برای مذاکره B2B با طرف‌های بالقوه ارتباط بگیرند.</p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="#barter-request" class="rounded-xl bg-gradient-to-l from-amber-400 to-orange-500 px-6 py-4 text-sm font-black text-[#102b4d] shadow-xl shadow-orange-950/20 transition hover:-translate-y-1">ثبت درخواست تهاتر رایگان ←</a>
             <a href="/marketplace/?barter=1" class="rounded-xl border border-white/25 bg-white/10 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/15">مشاهده آگهی‌های بازار</a>
@@ -41,7 +45,7 @@ const jsonld = {
         <div class="barter-visual relative mx-auto w-full max-w-lg" aria-label="نمای مفهومی مبادله دو کالا">
           <div class="barter-exchange-card rounded-[2rem] border border-white/15 bg-white/[.08] p-6 shadow-2xl backdrop-blur-xl sm:p-8">
             <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
-              <div class="rounded-2xl border border-amber-200/25 bg-amber-200/10 p-4"><span class="text-4xl">🌾</span><p class="mt-3 text-sm font-extrabold">کالای قابل عرضه</p><p class="mt-1 text-[11px] text-blue-100">محصول یا ظرفیت مازاد</p></div>
+              <div class="rounded-2xl border border-amber-200/25 bg-amber-200/10 p-4"><span class="text-4xl">🌾</span><p class="mt-3 text-sm font-extrabold">کالای قابل عرضه</p><p class="mt-1 text-xs text-blue-100">محصول یا ظرفیت مازاد</p></div>
               <span class="text-3xl text-amber-300">⇄</span>
               <div class="rounded-2xl border border-cyan-200/25 bg-cyan-200/10 p-4"><span class="text-4xl">🏭</span><p class="mt-3 text-sm font-extrabold">کالای موردنیاز</p><p class="mt-1 text-[11px] text-blue-100">مواد اولیه یا تجهیزات</p></div>
             </div>
@@ -59,6 +63,71 @@ const jsonld = {
         <article class="barter-benefit"><span>📦</span><h3>تبدیل موجودی به نیاز</h3><p>برای کالا یا ظرفیت فروش‌نرفته، فرصت مبادله با کالای کاربردی‌تر پیدا کنید.</p></article>
         <article class="barter-benefit"><span>🤝</span><h3>همکاری B2B تازه</h3><p>با تولیدکنندگان، عمده‌فروشان و تأمین‌کنندگان حوزه‌های دیگر ارتباط بگیرید.</p></article>
         <article class="barter-benefit"><span>⚖️</span><h3>توافق منعطف</h3><p>تهاتر کامل یا ترکیب کالا و مابه‌التفاوت نقدی را مذاکره کنید.</p></article>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+      <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+        <p class="text-xs font-black tracking-widest text-orange-600">راهنمای کاربردی تهاتر</p>
+        <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">تهاتر کالا چیست و چه زمانی برای کسب‌وکارها مفید است؟</h2>
+        <p class="mt-4 text-base leading-8 text-slate-700">تهاتر کالا یا مبادله کالا به کالا، توافقی تجاری است که در آن دو طرف به‌جای پرداخت تمام ارزش معامله به‌صورت نقدی، کالا یا خدمات خود را با یکدیگر مبادله می‌کنند. در بسیاری از معاملات، ارزش دو طرف دقیقاً برابر نیست؛ بنابراین می‌توان بخشی از اختلاف ارزش را طبق توافق با وجه نقد تسویه کرد. تهاتر زمانی می‌تواند مفید باشد که یک کسب‌وکار موجودی قابل عرضه، ظرفیت تولید یا کالایی در اختیار دارد و هم‌زمان برای مواد اولیه، تجهیزات یا کالای دیگری تقاضای واقعی دارد.</p>
+        <p class="mt-3 text-base leading-8 text-slate-700">تهاتر به معنی حذف هزینه یا ریسک معامله نیست. ارزش‌گذاری، کنترل کیفیت، بررسی مالکیت و اسناد، حمل‌ونقل، مالیات و تعهدات قراردادی همچنان اهمیت دارند. تصمیم درست زمانی گرفته می‌شود که ارزش خالص دریافتی و هزینه‌های اجرای مبادله برای هر دو طرف روشن باشد.</p>
+        <h3 class="mt-7 text-lg font-black text-[#102b4d]">چه کسب‌وکارهایی می‌توانند پیشنهاد تهاتر ثبت کنند؟</h3>
+        <ul class="mt-3 grid gap-3 text-sm leading-7 text-slate-700 sm:grid-cols-2">
+          <li class="rounded-xl bg-slate-50 p-4">تولیدکنندگانی که محصول یا ظرفیت مازاد قابل عرضه دارند.</li>
+          <li class="rounded-xl bg-slate-50 p-4">عمده‌فروشان و توزیع‌کنندگانی که به تنوع موجودی نیاز دارند.</li>
+          <li class="rounded-xl bg-slate-50 p-4">تأمین‌کنندگان مواد اولیه، محصولات کشاورزی و کالاهای صنعتی.</li>
+          <li class="rounded-xl bg-slate-50 p-4">کسب‌وکارهایی که برای تجهیزات، قطعات یا خدمات تولیدی نیاز مشخص دارند.</li>
+        </ul>
+        <h3 class="mt-7 text-lg font-black text-[#102b4d]">روش‌های رایج تهاتر</h3>
+        <div class="mt-3 grid gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-slate-200 p-4"><h4 class="font-extrabold text-slate-900">تهاتر کامل</h4><p class="mt-2 text-sm leading-7 text-slate-600">تمام ارزش توافق‌شده با مبادله کالا یا خدمات تسویه می‌شود و پرداخت نقدی در نظر گرفته نمی‌شود.</p></div>
+          <div class="rounded-xl border border-slate-200 p-4"><h4 class="font-extrabold text-slate-900">تهاتر همراه مابه‌التفاوت</h4><p class="mt-2 text-sm leading-7 text-slate-600">بخش اصلی معامله با کالا انجام می‌شود و اختلاف ارزش با وجه نقد تسویه خواهد شد.</p></div>
+          <div class="rounded-xl border border-slate-200 p-4"><h4 class="font-extrabold text-slate-900">مبادله چندجانبه</h4><p class="mt-2 text-sm leading-7 text-slate-600">در صورت توافق و امکان‌سنجی، بیش از دو کسب‌وکار در زنجیره مبادله مشارکت می‌کنند.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="border-y border-slate-200 bg-white py-14 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl">
+          <p class="text-xs font-black tracking-widest text-orange-600">VALUATION & DUE DILIGENCE</p>
+          <h2 class="mt-3 text-2xl font-black leading-relaxed text-[#102b4d] sm:text-3xl">ارزش‌گذاری کالا در تهاتر؛ مهم‌ترین بخش توافق</h2>
+          <p class="mt-4 text-base leading-8 text-slate-700">برای جلوگیری از اختلاف، ارزش هر دو کالا باید با یک واحد، کیفیت مشخص و تاریخ مرجع روشن مقایسه شود. قیمت اعلامی باید قابل توضیح و تا حد امکان قابل راستی‌آزمایی باشد؛ صرفاً نوشتن عبارت «توافقی» جایگزین مبنای قیمت‌گذاری نیست.</p>
+        </div>
+        <div class="mt-7 overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full min-w-[620px] text-right text-sm">
+            <thead class="bg-[#102b4d] text-white"><tr><th class="p-4">مبنای قیمت</th><th class="p-4">چه زمانی مناسب است؟</th><th class="p-4">چه چیزی ثبت شود؟</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr><td class="p-4 font-bold">قیمت روز بازار</td><td class="p-4">برای کالای دارای بازار فعال و قابل استعلام</td><td class="p-4">منبع استعلام، تاریخ، شهر و واحد</td></tr>
+              <tr><td class="p-4 font-bold">بورس کالا یا مرجع رسمی</td><td class="p-4">برای کالاهایی که نرخ مرجع معتبر دارند</td><td class="p-4">نماد یا مرجع، تاریخ و شرایط معامله</td></tr>
+              <tr><td class="p-4 font-bold">فاکتور یا پیش‌فاکتور</td><td class="p-4">برای کالای سفارشی یا معامله مشخص</td><td class="p-4">تاریخ، مقدار، مشخصات و اعتبار قیمت</td></tr>
+              <tr><td class="p-4 font-bold">ارزیابی مستقل</td><td class="p-4">برای ماشین‌آلات، تجهیزات یا کالای خاص</td><td class="p-4">نام ارزیاب، روش ارزیابی و وضعیت کالا</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-sm leading-7 text-slate-600">همچنین مشخص کنید قیمت شامل مالیات، بسته‌بندی، بارگیری، بیمه و حمل هست یا خیر. در کالاهای وزنی یا فله‌ای، تلورانس وزن، افت، ضایعات و استاندارد کیفیت را در قرارداد بیاورید.</p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div>
+          <h2 class="text-2xl font-black leading-relaxed text-[#102b4d]">چک‌لیست امن‌سازی معامله تهاتری</h2>
+          <p class="mt-3 text-base leading-8 text-slate-600">پیش از امضای توافق یا ارسال کالا، این موارد را بررسی کنید تا احتمال اختلاف درباره ارزش، کیفیت و تحویل کاهش یابد.</p>
+          <ol class="mt-5 space-y-3 text-sm leading-7 text-slate-700">
+            <li class="rounded-xl bg-white p-4 shadow-sm">۱. هویت حقوقی، شناسه ملی و اختیار امضاکننده طرف مقابل را بررسی کنید.</li>
+            <li class="rounded-xl bg-white p-4 shadow-sm">۲. مالکیت، اصالت، استاندارد، نمونه و کیفیت واقعی هر دو کالا را کنترل کنید.</li>
+            <li class="rounded-xl bg-white p-4 shadow-sm">۳. ارزش، تاریخ مرجع قیمت، واحد، مالیات و هزینه‌های جانبی را مکتوب کنید.</li>
+            <li class="rounded-xl bg-white p-4 shadow-sm">۴. محل، زمان، مسئولیت حمل، بیمه و ترتیب تحویل را دقیق تعیین کنید.</li>
+            <li class="rounded-xl bg-white p-4 shadow-sm">۵. قرارداد، ضمانت اجرا، خسارت تأخیر و روش حل اختلاف داشته باشید.</li>
+          </ol>
+        </div>
+        <div class="rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
+          <h2 class="text-xl font-black leading-relaxed text-amber-950">ملاحظات حقوقی و مالی</h2>
+          <p class="mt-3 text-sm leading-8 text-amber-950">تهاتر تجاری باید با توجه به نوع کالا، وضعیت طرفین و مقررات لازم‌الاجرا بررسی شود. بسته به ماهیت معامله ممکن است صدور صورتحساب، ثبت مالیاتی، مجوز حمل یا عرضه، استاندارد اجباری و اسناد مالکیت لازم باشد. پیش از اجرا، موضوع را با حسابدار و مشاور حقوقی آشنا به حوزه فعالیت خود بررسی کنید.</p>
+          <p class="mt-3 text-sm leading-8 text-amber-950">هاب‌سورسینگ بستر معرفی و شروع ارتباط تجاری است؛ ثبت درخواست به معنی تأیید اعتبار طرف مقابل، تضمین کیفیت کالا، ارزش‌گذاری رسمی یا تضمین انجام معامله نیست.</p>
+        </div>
       </div>
     </section>
 
@@ -88,7 +157,7 @@ const jsonld = {
         <InquiryForm formTitle="فرم تخصصی درخواست تهاتر کالا" formDescription="اطلاعات تماس و شرح مبادله پیشنهادی را وارد کنید. پس از ارسال، متن درخواست برای هماهنگی اولیه در واتساپ آماده می‌شود." buttonLabel="ارسال درخواست تهاتر" barterMode={true} />
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <h3 class="font-extrabold text-[#102b4d]">می‌خواهید آگهی تهاتر در بازار سایت منتشر شود؟</h3>
-          <p class="mt-2 text-xs leading-7 text-slate-600">برای ثبت آگهی قابل بررسی و انتشار عمومی، از فرم ثبت آگهی بازار استفاده کنید. آگهی پس از بررسی کارشناسان منتشر می‌شود.</p>
+          <p class="mt-2 text-sm leading-7 text-slate-600">برای ثبت آگهی قابل بررسی و انتشار عمومی، از فرم ثبت آگهی بازار استفاده کنید. آگهی پس از بررسی کارشناسان منتشر می‌شود.</p>
           <div class="mt-4 grid gap-3 sm:grid-cols-2">
             <a href="/marketplace/submit/?type=buy&amp;barter=1" class="rounded-xl bg-[#102b4d] px-4 py-3 text-center text-sm font-extrabold text-white transition hover:bg-orange-700">درخواست خرید تهاتری</a>
             <a href="/marketplace/submit/?type=sell&amp;barter=1" class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-center text-sm font-extrabold text-amber-900 transition hover:bg-amber-100">پیشنهاد فروش تهاتری</a>
@@ -108,9 +177,9 @@ const jsonld = {
   <style>
     .barter-orb{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.12);border-radius:9999rem;pointer-events:none}.barter-orb-one{width:34rem;height:34rem;top:-18rem;right:-8rem;background:radial-gradient(circle,rgba(245,158,11,.14),transparent 68%);animation:barter-drift 14s ease-in-out infinite alternate}.barter-orb-two{width:25rem;height:25rem;bottom:-15rem;left:-8rem;background:radial-gradient(circle,rgba(34,211,238,.13),transparent 70%);animation:barter-drift 18s ease-in-out infinite alternate-reverse}
     .barter-pulse-dot{width:.5rem;height:.5rem;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 5px rgba(251,191,36,.15);animation:barter-pulse 1.8s ease-in-out infinite}
-    .barter-benefit{border:1px solid #e2e8f0;border-radius:1.25rem;background:white;padding:1.4rem;box-shadow:0 8px 25px rgba(15,35,69,.045);transition:transform .25s,border-color .25s,box-shadow .25s}.barter-benefit:hover{transform:translateY(-5px);border-color:#f3c76c;box-shadow:0 16px 35px rgba(15,35,69,.1)}.barter-benefit>span{font-size:1.8rem}.barter-benefit h3{margin-top:1rem;font-weight:900;color:#102b4d}.barter-benefit p{margin-top:.55rem;color:#64748b;font-size:.82rem;line-height:2}
-    .barter-step{position:relative;border:1px solid #e2e8f0;border-radius:1.25rem;background:#f8fafc;padding:1.35rem}.barter-step>b{display:grid;width:2.5rem;height:2.5rem;place-items:center;border-radius:.8rem;background:#102b4d;color:#fbbf24;font-size:.85rem}.barter-step h3{margin-top:1rem;font-weight:900;color:#102b4d}.barter-step p{margin-top:.5rem;color:#64748b;font-size:.8rem;line-height:2}
-    .barter-check{border:1px solid rgba(255,255,255,.13);border-radius:1rem;background:rgba(255,255,255,.07);padding:1rem;font-size:.85rem;line-height:1.9}.barter-check:before{content:'✓';display:inline-grid;width:1.5rem;height:1.5rem;place-items:center;margin-inline-end:.55rem;border-radius:50%;background:rgba(251,191,36,.18);color:#fcd34d;font-weight:900}
+    .barter-benefit{border:1px solid #e2e8f0;border-radius:1.25rem;background:white;padding:1.4rem;box-shadow:0 8px 25px rgba(15,35,69,.045);transition:transform .25s,border-color .25s,box-shadow .25s}.barter-benefit:hover{transform:translateY(-5px);border-color:#f3c76c;box-shadow:0 16px 35px rgba(15,35,69,.1)}.barter-benefit>span{font-size:1.8rem}.barter-benefit h3{margin-top:1rem;font-weight:900;color:#102b4d}.barter-benefit p{margin-top:.55rem;color:#64748b;font-size:.9rem;line-height:1.9}
+    .barter-step{position:relative;border:1px solid #e2e8f0;border-radius:1.25rem;background:#f8fafc;padding:1.35rem}.barter-step>b{display:grid;width:2.5rem;height:2.5rem;place-items:center;border-radius:.8rem;background:#102b4d;color:#fbbf24;font-size:.85rem}.barter-step h3{margin-top:1rem;font-weight:900;color:#102b4d}.barter-step p{margin-top:.5rem;color:#64748b;font-size:.9rem;line-height:1.9}
+    .barter-check{border:1px solid rgba(255,255,255,.13);border-radius:1rem;background:rgba(255,255,255,.07);padding:1rem;font-size:.95rem;line-height:1.9}.barter-check:before{content:'✓';display:inline-grid;width:1.5rem;height:1.5rem;place-items:center;margin-inline-end:.55rem;border-radius:50%;background:rgba(251,191,36,.18);color:#fcd34d;font-weight:900}
     .barter-reveal{animation:barter-rise .7s both}.barter-visual{animation:barter-rise .85s .12s both}.barter-exchange-card{animation:barter-float 5s ease-in-out infinite}
     @keyframes barter-rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes barter-drift{from{transform:translate3d(0,0,0) scale(.95)}to{transform:translate3d(-24px,18px,0) scale(1.08)}}@keyframes barter-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes barter-pulse{0%,100%{opacity:1}50%{opacity:.45}}
     @media(prefers-reduced-motion:reduce){.barter-reveal,.barter-visual,.barter-exchange-card,.barter-orb,.barter-pulse-dot{animation:none!important}.barter-benefit{transition:none}}
