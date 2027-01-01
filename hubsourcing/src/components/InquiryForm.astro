@@ -87,8 +87,9 @@ const {
           <label class="block text-sm font-extrabold text-slate-800">مقدار کالای قابل عرضه
             <input name="barter_quantity" maxlength="100" placeholder="مثلاً ۲۰ تن، ۵۰۰ عدد یا ظرفیت ماهانه" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
           </label>
-          <label class="block text-sm font-extrabold text-slate-800">ارزش تقریبی یا مبنای قیمت‌گذاری
-            <input name="barter_value" maxlength="120" placeholder="مثلاً توافقی یا حدود ۲ میلیارد تومان" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          <label class="block text-sm font-extrabold text-slate-800">ارزش تقریبی یا مبنای قیمت‌گذاری <span class="text-rose-500">*</span>
+            <input name="barter_value" required aria-required="true" maxlength="160" placeholder="مثلاً هر کیلو ۸۵ هزار تومان، بر اساس فاکتور آذر ۱۴۰۵" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+            <span class="mt-1 block text-xs font-normal leading-6 text-slate-500">مبلغ و واحد پول را بنویسید یا مبنای قابل بررسی مانند قیمت روز بازار، نرخ بورس کالا، پیش‌فاکتور یا تاریخ فاکتور را مشخص کنید. عبارت «توافقی» به‌تنهایی کافی نیست.</span>
           </label>
           <label class="block text-sm font-extrabold text-slate-800">شهر و محل تحویل
             <input name="barter_location" maxlength="120" placeholder="مثلاً تهران، انبار شهرک صنعتی..." class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-normal text-slate-900 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
@@ -134,7 +135,7 @@ const {
     if (barterFields) barterFields.hidden = !enabled;
     barterFields?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea").forEach((field) => {
       field.disabled = !enabled;
-      if (field.name === "barter_offer" || field.name === "barter_want") field.required = enabled;
+      if (["barter_offer", "barter_want", "barter_value"].includes(field.name)) field.required = enabled;
     });
     if (barterProduct) { barterProduct.disabled = !enabled; barterProduct.required = enabled; }
     if (barterTerms) barterTerms.disabled = !enabled;
