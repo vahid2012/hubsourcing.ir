@@ -3,6 +3,7 @@ const json = (data, status = 200, origin = '*') =>
 
 const clean = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 const validEmail = (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const digits = (v) => String(v || '').replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/\D/g, '');
 const allowedType = (v) => v === 'buy' || v === 'sell';
 // Keep dynamic approved-listing URLs consistent with the public listing cards and sitemap.
 const listingSlug = (value) => String(value || 'listing').normalize('NFC').toLocaleLowerCase('fa').replace(/[^\p{Script=Arabic}\p{Letter}\p{Number}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 90) || 'listing';
@@ -130,7 +131,7 @@ export default {
       const barter_terms = barter_enabled ? clean(body.barter_terms, 24) : '';
       const location = [city, country].filter(Boolean).join(', ');
       const contact_name = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp_phone = clean(body.whatsapp_phone, 30), email = clean(body.email, 160);
-      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || whatsapp_phone.replace(/\D/g, '').length < 8 || !country || !/^[A-Z]{2}$/.test(country_code) || !city || (listing_type === 'sell' && !['supplier', 'manufacturer'].includes(supplier_type)) || (listing_type === 'buy' && supplier_type) || !validEmail(email) || (barter_enabled && (!barter_product || !['full', 'partial', 'negotiable'].includes(barter_terms)))) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
+      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || digits(phone).length < 7 || digits(whatsapp_phone).length < 8 || digits(phone).length > 15 || digits(whatsapp_phone).length > 15 || !country || !/^[A-Z]{2}$/.test(country_code) || !city || (listing_type === 'sell' && !['supplier', 'manufacturer'].includes(supplier_type)) || (listing_type === 'buy' && supplier_type) || !validEmail(email) || body.consent !== true || (barter_enabled && (!barter_product || !['full', 'partial', 'negotiable'].includes(barter_terms)))) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
       const token = clean(body.turnstileToken, 2048);
       if (!token || !await verifyTurnstile(token, env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP') || '')) return json({ error: 'Security verification failed.' }, 403, allowedOrigin);
       const id = crypto.randomUUID();
