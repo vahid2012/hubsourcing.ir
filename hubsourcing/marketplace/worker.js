@@ -36,7 +36,7 @@ export default {
     }
     const detailMatch = url.pathname.match(/^\/marketplace\/listing\/(?:([^/]+)-)?([0-9a-f-]{36})\/?$/i);
     if (detailMatch && request.method === 'GET') {
-      const item = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, locale, created_at FROM listings WHERE id = ? AND status = 'approved'").bind(detailMatch[2]).first();
+      const item = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, city, location, price_terms, barter_enabled, barter_product, barter_terms, locale, created_at FROM listings WHERE id = ? AND status = 'approved'").bind(detailMatch[2]).first();
       const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
       if (!item) return new Response('<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>آگهی پیدا نشد | هاب‌سورسینگ</title><body><main><h1>این آگهی در دسترس نیست</h1><a href="/marketplace/">بازگشت به بازار</a></main></body></html>', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
       const canonical = `https://hubsourcing.ir${listingPath(item.title, String(item.id))}`;
@@ -102,7 +102,7 @@ export default {
     }
 
     if (url.pathname === '/api/listings' && request.method === 'GET') {
-      const { results } = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, country_code, city, location, price_terms, locale, created_at, reviewed_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
+      const { results } = await env.DB.prepare("SELECT id, listing_type, supplier_type, category, title, description, quantity, unit, country, country_code, city, location, price_terms, barter_enabled, barter_product, barter_terms, locale, created_at, reviewed_at FROM listings WHERE status = 'approved' ORDER BY created_at DESC LIMIT 100").all();
       return json({ listings: results }, 200, allowedOrigin);
     }
 
@@ -125,14 +125,17 @@ export default {
       const listing_type = clean(body.listing_type, 8), category = clean(body.category, 100);
       const title = clean(body.title, 140), description = clean(body.description, 5000);
       const supplier_type = clean(body.supplier_type, 20), country = clean(body.country, 80), country_code = clean(body.country_code, 2).toUpperCase(), city = clean(body.city, 100);
+      const barter_enabled = body.barter_enabled === true || body.barter_enabled === 'true' || body.barter_enabled === 'on';
+      const barter_product = barter_enabled ? clean(body.barter_product, 160) : '';
+      const barter_terms = barter_enabled ? clean(body.barter_terms, 24) : '';
       const location = [city, country].filter(Boolean).join(', ');
       const contact_name = clean(body.contact_name, 120), phone = clean(body.phone, 30), whatsapp_phone = clean(body.whatsapp_phone, 30), email = clean(body.email, 160);
-      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || whatsapp_phone.replace(/\D/g, '').length < 8 || !country || !/^[A-Z]{2}$/.test(country_code) || !city || (listing_type === 'sell' && !['supplier', 'manufacturer'].includes(supplier_type)) || (listing_type === 'buy' && supplier_type) || !validEmail(email)) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
+      if (!allowedType(listing_type) || !category || title.length < 5 || description.length < 30 || !contact_name || phone.length < 7 || whatsapp_phone.replace(/\D/g, '').length < 8 || !country || !/^[A-Z]{2}$/.test(country_code) || !city || (listing_type === 'sell' && !['supplier', 'manufacturer'].includes(supplier_type)) || (listing_type === 'buy' && supplier_type) || !validEmail(email) || (barter_enabled && (!barter_product || !['full', 'partial', 'negotiable'].includes(barter_terms)))) return json({ error: 'Please check the required fields.' }, 422, allowedOrigin);
       const token = clean(body.turnstileToken, 2048);
       if (!token || !await verifyTurnstile(token, env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP') || '')) return json({ error: 'Security verification failed.' }, 403, allowedOrigin);
       const id = crypto.randomUUID();
-      await env.DB.prepare("INSERT INTO listings (id, listing_type, supplier_type, category, title, description, quantity, unit, country, country_code, city, location, price_terms, contact_name, company, phone, whatsapp_phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
-        .bind(id, listing_type, supplier_type || null, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), country, country_code, city, location, clean(body.price_terms, 160), contact_name, clean(body.company, 160), phone, whatsapp_phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
+      await env.DB.prepare("INSERT INTO listings (id, listing_type, supplier_type, category, title, description, quantity, unit, country, country_code, city, location, price_terms, barter_enabled, barter_product, barter_terms, contact_name, company, phone, whatsapp_phone, email, locale, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')")
+        .bind(id, listing_type, supplier_type || null, category, title, description, clean(body.quantity, 100), clean(body.unit, 40), country, country_code, city, location, clean(body.price_terms, 160), barter_enabled ? 1 : 0, barter_enabled ? barter_product : null, barter_enabled ? barter_terms : null, contact_name, clean(body.company, 160), phone, whatsapp_phone, email, clean(body.locale, 2) === 'en' ? 'en' : 'fa').run();
       await env.DB.prepare("INSERT INTO listing_events (listing_id, event_type) VALUES (?, 'submitted')").bind(id).run();
       const adminNumber = (env.ADMIN_WHATSAPP_NUMBER || '').replace(/\D/g, '');
       const summary = [
@@ -146,6 +149,7 @@ export default {
         'تلفن: ' + phone,
         'واتساپ متقاضی: ' + whatsapp_phone,
         'شرکت: ' + clean(body.company, 160),
+        'تهاتر کالا: ' + (barter_enabled ? barter_product + ' (' + barter_terms + ')' : 'ندارد'),
         'لطفاً آگهی را در پنل مدیریت بررسی کنید.'
       ].join('\n');
       const adminWhatsAppUrl = adminNumber ? 'https://wa.me/' + adminNumber + '?text=' + encodeURIComponent(summary) : null;
